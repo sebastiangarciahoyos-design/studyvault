@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="StudyVault" />
+  <title>StudyVault — Centro de Estudio Compacto (Edición Pro)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Librerías CDN con carga segura -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" defer></script>
+
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --highlight: #fef08a;
+      --font-size: 12px;
+      --line-height: 1.44;
+      --col-gap: 1.15rem;
+
+      --hl-amarillo-bg: #fef08a; --hl-amarillo-bd: #eab308; --hl-amarillo-tx: #111827;
+      --hl-azul-bg: #bfdbfe;     --hl-azul-bd: #2563eb;     --hl-azul-tx: #0f172a;
+      --hl-verde-bg: #bbf7d0;    --hl-verde-bd: #16a34a;    --hl-verde-tx: #052e16;
+      --hl-rojo-bg: #fecdd3;     --hl-rojo-bd: #e11d48;     --hl-rojo-tx: #4c0519;
+      --hl-morado-bg: #e9d5ff;   --hl-morado-bd: #9333ea;   --hl-morado-tx: #3b0764;
+    }
+
+    .dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --highlight: #713f12;
+
+      --hl-amarillo-bg: #713f12; --hl-amarillo-bd: #facc15; --hl-amarillo-tx: #fef9c3;
+      --hl-azul-bg: #1e3a8a;     --hl-azul-bd: #60a5fa;     --hl-azul-tx: #dbeafe;
+      --hl-verde-bg: #14532d;    --hl-verde-bd: #4ade80;    --hl-verde-tx: #dcfce7;
+      --hl-rojo-bg: #881337;     --hl-rojo-bd: #fb7185;     --hl-rojo-tx: #ffe4e6;
+      --hl-morado-bg: #581c87;   --hl-morado-bd: #c084fc;   --hl-morado-tx: #f3e8ff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Resaltados permanentes por categoría */
+    .sv-hl {
+      padding: 0 2px;
+      border-radius: 3px;
+      cursor: pointer;
+      border-bottom: 1.5px solid var(--hl-amarillo-bd);
+      background-color: var(--hl-amarillo-bg);
+      color: var(--hl-amarillo-tx);
+      transition: filter 0.12s ease, box-shadow 0.15s ease;
+    }
+    .sv-hl:hover { filter: brightness(0.95); }
+    .sv-hl[data-cat="azul"] { background-color: var(--hl-azul-bg); border-bottom-color: var(--hl-azul-bd); color: var(--hl-azul-tx); }
+    .sv-hl[data-cat="verde"] { background-color: var(--hl-verde-bg); border-bottom-color: var(--hl-verde-bd); color: var(--hl-verde-tx); }
+    .sv-hl[data-cat="rojo"] { background-color: var(--hl-rojo-bg); border-bottom-color: var(--hl-rojo-bd); color: var(--hl-rojo-tx); }
+    .sv-hl[data-cat="morado"] { background-color: var(--hl-morado-bg); border-bottom-color: var(--hl-morado-bd); color: var(--hl-morado-tx); }
+    .sv-hl.sv-mastered { border-bottom-style: dotted; }
+    .sv-hl-pulse { animation: svPulse 1.1s ease-in-out 2; }
+    @keyframes svPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+      50% { box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.5); }
+    }
+
+    /* Columnas ultra compactas */
+    .sv-content { font-size: var(--font-size); line-height: var(--line-height); }
+    .cols-1 { column-count: 1; }
+    .cols-2 { column-count: 1; }
+    .cols-3 { column-count: 1; }
+    @media (min-width: 768px) {
+      .cols-2 { column-count: 2; column-gap: var(--col-gap); column-rule: 1px solid rgba(148, 163, 184, 0.35); }
+      .cols-3 { column-count: 3; column-gap: var(--col-gap); column-rule: 1px solid rgba(148, 163, 184, 0.35); }
+    }
+    .sv-content h1, .sv-content h2, .sv-content h3, .sv-content h4 { break-after: avoid; page-break-after: avoid; }
+    .sv-content p, .sv-content li, .sv-content table, .sv-content .sv-block, .sv-content .clinical-box, .sv-content figure.doc-img-wrap {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+
+    /* Modo Editar Texto */
+    .sv-content[contenteditable="true"] {
+      border: 2px dashed #2563eb;
+      border-radius: 0.6rem;
+      padding: 0.85rem;
+      outline: none;
+      background: rgba(37, 99, 235, 0.015);
+    }
+
+    /* Bloques clínicos compactos */
+    .clinical-box {
+      margin: 0.45rem 0;
+      padding: 0.4rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.94em;
+      line-height: 1.38;
+    }
+    .cb-alerta { background: #fef2f2; border-left: 3.5px solid #dc2626; color: #7f1d1d; }
+    .dark .cb-alerta { background: rgba(127, 29, 29, 0.32); color: #fecaca; border-left-color: #f87171; }
+    .cb-dosis { background: #eff6ff; border-left: 3.5px solid #2563eb; color: #1e3a8a; }
+    .dark .cb-dosis { background: rgba(30, 58, 138, 0.32); color: #bfdbfe; border-left-color: #60a5fa; }
+    .cb-norma { background: #f0fdf4; border-left: 3.5px solid #16a34a; color: #14532d; }
+    .dark .cb-norma { background: rgba(20, 83, 45, 0.32); color: #bbf7d0; border-left-color: #4ade80; }
+    .cb-vigente {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem;
+      background: #f8fafc; border: 1px solid #cbd5e1; padding: 0.35rem;
+    }
+    .dark .cb-vigente { background: #1e293b; border-color: #334155; }
+    .cb-vigente .cv-old { background: #fef2f2; padding: 0.3rem 0.4rem; border-radius: 0.3rem; border-left: 2.5px solid #dc2626; color: #7f1d1d; }
+    .dark .cb-vigente .cv-old { background: rgba(127, 29, 29, 0.35); color: #fecaca; }
+    .cb-vigente .cv-new { background: #f0fdf4; padding: 0.3rem 0.4rem; border-radius: 0.3rem; border-left: 2.5px solid #16a34a; color: #14532d; }
+    .dark .cb-vigente .cv-new { background: rgba(20, 83, 45, 0.35); color: #bbf7d0; }
+
+    /* Tablas compactas */
+    .sv-table { width: 100%; border-collapse: collapse; margin: 0.4rem 0; font-size: 0.9em; }
+    .sv-table th, .sv-table td { border: 1px solid #cbd5e1; padding: 0.22rem 0.4rem; text-align: left; }
+    .dark .sv-table th, .dark .sv-table td { border-color: #475569; }
+    .sv-table th { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
+    .dark .sv-table th { background: #1e3a8a; color: #dbeafe; }
+
+    /* Imágenes en documento */
+    figure.doc-img-wrap {
+      margin: 0.45rem auto; padding: 0.25rem; border-radius: 0.45rem;
+      border: 1px solid var(--border); background: var(--surface-2); text-align: center;
+    }
+    figure.doc-img-wrap.is-selected { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
+    figure.doc-img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 0.3rem; cursor: zoom-in; }
+    figure.doc-img-wrap[data-w="25"] { width: 25%; }
+    figure.doc-img-wrap[data-w="50"] { width: 50%; }
+    figure.doc-img-wrap[data-w="75"] { width: 75%; }
+    figure.doc-img-wrap[data-w="100"] { width: 100%; }
+    figure.doc-img-wrap figcaption { font-size: 0.8em; color: var(--text-muted); margin-top: 0.2rem; outline: none; }
+    figure.doc-img-wrap figcaption:empty::before { content: attr(data-placeholder); opacity: 0.6; font-style: italic; }
+
+    /* Autoevaluación */
+    .sv-blur-text { filter: blur(5px); user-select: none; cursor: pointer; transition: filter 0.15s ease; }
+    .sv-blur-text:hover, .sv-blur-text.sv-revealed { filter: none; user-select: auto; }
+
+    /* Búsqueda interna */
+    mark.sv-find-mark { background: #fde047; color: #111827; border-radius: 2px; padding: 0 1px; }
+    mark.sv-find-mark.sv-find-active { background: #f97316; color: #fff; }
+
+    /* Regla de lectura */
+    #reading-ruler {
+      position: fixed; left: 0; right: 0; height: 28px;
+      background: rgba(37, 99, 235, 0.08);
+      border-top: 1px solid rgba(37, 99, 235, 0.28);
+      border-bottom: 1px solid rgba(37, 99, 235, 0.28);
+      pointer-events: none; z-index: 30; transform: translateY(-50%);
+    }
+
+    /* Separador arrastrable PDF Split */
+    #split-resizer {
+      width: 6px; cursor: col-resize; flex-shrink: 0;
+      background: var(--border); transition: background 0.15s;
+    }
+    #split-resizer:hover, #split-resizer.dragging { background: #2563eb; }
+
+    /* Sheet inferior táctil en móvil/tablet */
+    @media (max-width: 768px) {
+      #note-popover.mobile-sheet {
+        position: fixed !important;
+        left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important;
+        width: 100% !important; max-width: 100% !important;
+        border-radius: 1rem 1rem 0 0 !important;
+        max-height: 75vh !important;
+      }
+      #sidebar.mobile-drawer {
+        position: fixed !important; left: 0; top: 0; bottom: 0; z-index: 60;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      }
+    }
+
+    /* Flashcards 3D */
+    .fc-scene { perspective: 1200px; }
+    .fc-card { transform-style: preserve-3d; transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fc-card.is-flipped { transform: rotateY(180deg); }
+    .fc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .fc-back { transform: rotateY(180deg); }
+
+    /* Modo Enfoque */
+    body.focus-mode #sidebar, body.focus-mode #doc-meta-bar, body.focus-mode #edit-banner, body.focus-mode #backup-banner { display: none !important; }
+
+    /* Barra horizontal limpia */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fadeIn 0.14s ease-out forwards; }
+
+    /* Impresión limpia */
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area { position: static !important; display: block !important; width: 100% !important; background: #fff !important; color: #111 !important; }
+      @page { margin: 10mm; }
+    }
+  </style>
+</head>
+<body class="h-screen overflow-hidden flex flex-col text-[12px]">
+
+  <div id="reading-ruler" class="hidden"></div>
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-950/50 z-50 md:hidden"></div>
+
+  <!-- =================================================================
+       CABECERA COMPACTA PRO
+       ================================================================= -->
+  <header class="shrink-0 bg-[var(--surface)] border-b border-[var(--border)] px-2.5 py-1.5 z-30 flex flex-col gap-1.5">
+    <!-- Fila 1 -->
+    <div class="flex items-center justify-between gap-2 min-w-0">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button id="btn-toggle-sidebar" title="Biblioteca" class="w-8 h-8 shrink-0 rounded-lg border border-[var(--border)] hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <div class="w-8 h-8 shrink-0 rounded-lg bg-[#2563eb] text-white font-extrabold text-xs flex items-center justify-center shadow-sm select-none">SV</div>
+
+        <div class="leading-tight shrink-0 hidden sm:block">
+          <div class="font-bold text-[13px] tracking-tight">StudyVault</div>
+          <div class="text-[10px] text-[var(--text-muted)]">Centro de Estudio Compacto</div>
+        </div>
+
+        <span class="text-slate-300 dark:text-slate-700 text-sm hidden sm:inline">/</span>
+        <span id="breadcrumb-folder" class="text-[11px] font-semibold text-[#2563eb] dark:text-blue-400 shrink-0 hidden md:inline truncate max-w-[140px]"></span>
+        <span id="breadcrumb-sep" class="text-slate-300 dark:text-slate-700 text-xs hidden md:inline">/</span>
+
+        <input id="doc-title-input" type="text" placeholder="Título del documento..." class="bg-transparent font-bold text-[13px] truncate min-w-0 flex-1 max-w-md px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 focus:bg-slate-100 dark:focus:bg-slate-800 focus:outline-none focus:ring-1 focus:ring-[#2563eb]" />
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Píldora Pomodoro -->
+        <div id="pomodoro-pill" class="flex items-center gap-1 px-2 py-1 rounded-lg border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/60 text-[#2563eb] dark:text-blue-300 text-[11px] font-bold cursor-pointer select-none" title="Pomodoro y Cronómetro">
+          <span id="pomo-pill-dot" class="w-2 h-2 rounded-full bg-[#2563eb]"></span>
+          <span id="pomo-pill-time" class="tabular-nums">25:00</span>
+          <button id="pomo-pill-play" class="ml-0.5 w-4 h-4 rounded hover:bg-blue-200/70 dark:hover:bg-blue-900 flex items-center justify-center text-[9px]">▶</button>
+        </div>
+
+        <button id="btn-open-cmd" title="Paleta de comandos (Ctrl+K)" class="h-8 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold flex items-center gap-1">
+          <span>⌘K</span>
+        </button>
+
+        <button id="btn-study-menu" class="h-8 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[11.5px] font-semibold flex items-center gap-1">
+          <span>🎓</span><span class="hidden lg:inline">Estudio</span><span class="text-[9px] opacity-60">▾</span>
+        </button>
+
+        <button id="btn-ecosystem-menu" class="h-8 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[11.5px] font-semibold flex items-center gap-1">
+          <span id="eco-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span class="hidden lg:inline">Ecosistema</span><span class="text-[9px] opacity-60">▾</span>
+        </button>
+
+        <button id="btn-theme" title="Modo claro/oscuro" class="w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-sm">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Fila 2: Barra compacta con scroll horizontal en móvil -->
+    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+      <div class="inline-flex shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] overflow-hidden text-[11px] font-semibold">
+        <button data-cols="1" class="col-btn px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800">1C</button>
+        <button data-cols="2" class="col-btn px-2 py-1 bg-[#2563eb] text-white">2C</button>
+        <button data-cols="3" class="col-btn px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800">3C</button>
+      </div>
+
+      <div class="inline-flex shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] overflow-hidden text-[11px]">
+        <button id="btn-font-dec" class="px-2 py-1 font-bold hover:bg-slate-100 dark:hover:bg-slate-800">A-</button>
+        <span id="font-size-label" class="px-1.5 py-1 text-[10.5px] font-medium border-x border-[var(--border)] tabular-nums">12px</span>
+        <button id="btn-font-inc" class="px-2 py-1 font-bold hover:bg-slate-100 dark:hover:bg-slate-800">A+</button>
+      </div>
+
+      <button id="btn-toggle-edit" class="h-[28px] shrink-0 px-2.5 rounded-lg border text-[11px] font-semibold flex items-center gap-1.5 bg-[var(--surface)] border-[var(--border)] hover:bg-slate-50 dark:hover:bg-slate-800">
+        <span id="edit-dot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        <span id="edit-btn-label">Editar Texto</span>
+      </button>
+
+      <button id="btn-toggle-split" title="Pantalla dividida con visor PDF" class="h-[28px] shrink-0 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-semibold flex items-center gap-1">
+        <span>📑 PDF Split</span>
+      </button>
+
+      <button id="btn-open-organizer" class="h-[28px] shrink-0 px-2.5 rounded-lg border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-semibold flex items-center gap-1">
+        <span>✨ Organizar</span>
+      </button>
+
+      <button id="btn-open-import" class="h-[28px] shrink-0 px-2.5 rounded-lg bg-[#64748b] hover:bg-[#475569] text-white text-[11px] font-semibold">+ Importar</button>
+
+      <button id="btn-pdf-trigger" class="h-[28px] shrink-0 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-slate-50 dark:hover:bg-slate-800 text-[11px] font-semibold">Descargar PDF</button>
+
+      <div class="inline-flex shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+        <button id="btn-export-json" class="h-[26px] px-2 text-[11px] font-semibold hover:bg-slate-50 dark:hover:bg-slate-800">Respaldo JSON</button>
+        <button id="btn-restore-json" title="Restaurar JSON" class="h-[26px] px-2 border-l border-[var(--border)] hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">↺</button>
+        <input id="input-import-json" type="file" accept=".json" class="hidden" />
+      </div>
+
+      <button id="btn-toggle-notes" class="h-[28px] shrink-0 px-2.5 rounded-lg bg-[#92400e] hover:bg-[#78350f] text-[#fef3c7] text-[11px] font-bold flex items-center gap-1.5">
+        <span>Notas</span>
+        <span id="notes-badge-count" class="min-w-[18px] h-[18px] px-1 rounded-full bg-amber-950/50 text-amber-50 text-[10px] flex items-center justify-center tabular-nums">7</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner discreto recordatorio de respaldo (>7 días) -->
+  <div id="backup-banner" class="hidden shrink-0 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-900 px-3 py-1 text-[11px] flex flex-wrap items-center justify-between gap-2 text-amber-900 dark:text-amber-200">
+    <span id="backup-banner-text">Han pasado más de 7 días sin respaldo.</span>
+    <div class="flex items-center gap-1.5">
+      <button id="bb-btn-json" class="px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-800 font-bold hover:brightness-95">Respaldar JSON</button>
+      <button id="bb-btn-drive" class="px-2 py-0.5 rounded border border-amber-400 font-semibold">Sincronizar</button>
+      <button id="bb-btn-dismiss" class="px-1.5 py-0.5 hover:underline">Descartar hoy</button>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda interna Ctrl+F -->
+  <div id="find-bar" class="hidden shrink-0 bg-amber-50 dark:bg-slate-800 border-b border-amber-200 dark:border-slate-700 px-3 py-1.5 flex items-center gap-2 z-20 text-xs">
+    <span>🔎</span>
+    <input id="find-input" type="text" placeholder="Buscar en este documento..." class="bg-[var(--surface)] border border-[var(--border)] rounded px-2 py-0.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#2563eb] w-52" />
+    <span id="find-counter" class="text-[11px] tabular-nums min-w-[42px]">0 / 0</span>
+    <button id="find-prev" class="px-1.5 py-0.5 rounded border border-[var(--border)]">↑</button>
+    <button id="find-next" class="px-1.5 py-0.5 rounded border border-[var(--border)]">↓</button>
+    <button id="find-close" class="ml-auto px-2 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700">✕</button>
+  </div>
+
+  <!-- =================================================================
+       CUERPO PRINCIPAL
+       ================================================================= -->
+  <div class="flex-1 flex overflow-hidden relative">
+
+    <!-- SIDEBAR: BIBLIOTECA CON CARPETAS, ETIQUETAS Y PROGRESO -->
+    <aside id="sidebar" class="w-64 shrink-0 bg-[var(--surface)] border-r border-[var(--border)] flex flex-col z-20">
+      <div class="px-2.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-1.5">
+        <span class="text-[10.5px] font-extrabold tracking-wider uppercase text-[var(--text-muted)]">BIBLIOTECA</span>
+        <div class="flex items-center gap-1">
+          <button id="btn-new-folder" title="Nueva carpeta" class="px-1.5 py-1 rounded-md border border-[var(--border)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[10.5px] font-semibold">+ Carpeta</button>
+          <button id="btn-new-doc" class="px-2 py-1 rounded-md bg-[#2563eb] hover:bg-blue-700 text-white text-[10.5px] font-semibold">+ Nota</button>
+        </div>
+      </div>
+
+      <div class="p-2 border-b border-[var(--border)] space-y-1.5">
+        <input id="sidebar-search" type="text" placeholder="Buscar documento..." class="w-full px-2.5 py-1 text-[11px] rounded-lg bg-[var(--surface-2)] border border-[var(--border)] focus:outline-none focus:ring-1 focus:ring-[#2563eb]" />
+        <div id="sidebar-tag-filters" class="flex flex-wrap gap-1 empty:hidden"></div>
+      </div>
+
+      <div id="doc-tree" class="flex-1 overflow-y-auto p-1.5 space-y-1.5"></div>
+
+      <!-- Pie de biblioteca: Papelera + Stats Pomodoro -->
+      <div class="p-2 border-t border-[var(--border)] bg-[var(--surface-2)] space-y-1.5 text-[10.5px]">
+        <button id="btn-open-trash" class="w-full py-1 px-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-between font-semibold">
+          <span>🗑 Papelera</span>
+          <span id="trash-count-badge" class="px-1.5 rounded-full bg-slate-200 dark:bg-slate-700 text-[9.5px] tabular-nums">0</span>
+        </button>
+        <div class="flex items-center justify-between text-[var(--text-muted)] tabular-nums pt-0.5">
+          <span>Hoy: <b id="stat-cycles" class="text-[var(--text)]">0</b> ciclos · <b id="stat-minutes" class="text-[var(--text)]">0</b> min</span>
+          <span id="stat-mastery-pct" class="font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="stat-mastery-bar" class="h-full bg-emerald-500 transition-all" style="width:0%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ÁREA DIVIDIDA: VISOR PDF (OPCIONAL) + EDITOR PRINCIPAL -->
+    <div id="split-wrapper" class="flex-1 flex overflow-hidden relative">
+
+      <!-- Tabs móviles para PDF Split -->
+      <div id="mobile-split-tabs" class="hidden absolute top-0 left-0 right-0 z-20 flex bg-[var(--surface)] border-b border-[var(--border)] text-xs font-bold md:hidden">
+        <button data-mst="pdf" class="mst-btn flex-1 py-1.5 border-b-2 border-[#2563eb] text-[#2563eb]">PDF</button>
+        <button data-mst="notes" class="mst-btn flex-1 py-1.5 border-b-2 border-transparent text-[var(--text-muted)]">Apuntes</button>
+      </div>
+
+      <!-- PANEL IZQUIERDO: VISOR PDF -->
+      <section id="pdf-split-pane" class="hidden flex-col bg-slate-200 dark:bg-slate-900 border-r border-[var(--border)] overflow-hidden shrink-0" style="width: 44%;">
+        <div class="p-1.5 bg-[var(--surface)] border-b border-[var(--border)] flex flex-wrap items-center gap-1 text-[10.5px]">
+          <button id="pdfv-btn-load" class="px-2 py-1 rounded bg-[#2563eb] text-white font-bold">Abrir PDF</button>
+          <input id="pdfv-input-file" type="file" accept=".pdf" class="hidden" />
+          <button id="pdfv-tab-local" class="px-1.5 py-1 rounded font-bold bg-slate-200 dark:bg-slate-700">Local</button>
+          <button id="pdfv-tab-drive" class="px-1.5 py-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">Drive</button>
+          <div id="pdfv-controls" class="flex items-center gap-1 ml-auto">
+            <button id="pdfv-prev" class="px-1.5 py-0.5 rounded border border-[var(--border)]">◀</button>
+            <input id="pdfv-page-num" type="number" min="1" value="1" class="w-10 px-1 py-0.5 text-center rounded border border-[var(--border)] bg-[var(--surface)] tabular-nums" />
+            <span id="pdfv-page-count" class="text-[var(--text-muted)]">/ 0</span>
+            <button id="pdfv-next" class="px-1.5 py-0.5 rounded border border-[var(--border)]">▶</button>
+            <button id="pdfv-zoom-out" class="px-1.5 py-0.5 rounded border border-[var(--border)]">-</button>
+            <button id="pdfv-zoom-in" class="px-1.5 py-0.5 rounded border border-[var(--border)]">+</button>
+            <button id="pdfv-rotate" title="Rotar" class="px-1.5 py-0.5 rounded border border-[var(--border)]">↻</button>
+            <button id="pdfv-send-text" title="Enviar texto de esta página a apuntes" class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-bold">→ Apunte</button>
+          </div>
+          <button id="pdfv-swap" title="Intercambiar lado" class="px-1.5 py-0.5 rounded border border-[var(--border)]">⇄</button>
+          <button id="pdfv-close" title="Cerrar visor PDF" class="px-1.5 py-0.5 rounded hover:bg-rose-100 dark:hover:bg-rose-950 font-bold">✕</button>
+        </div>
+        <div id="pdfv-drive-bar" class="hidden p-1.5 bg-[var(--surface-2)] border-b border-[var(--border)] flex gap-1 text-[11px]">
+          <input id="pdfv-drive-url" type="url" placeholder="Pega enlace de Google Drive..." class="flex-1 px-2 py-1 rounded border border-[var(--border)] bg-[var(--surface)]" />
+          <button id="pdfv-drive-go" class="px-2.5 py-1 rounded bg-[#2563eb] text-white font-bold">Cargar</button>
+        </div>
+        <div id="pdfv-local-view" class="flex-1 overflow-auto p-3 flex flex-col items-center">
+          <div id="pdfv-empty" class="my-auto text-center text-xs text-[var(--text-muted)] p-4">
+            <div class="text-3xl mb-1">📄</div>
+            <div>Carga un PDF local para leerlo lado a lado mientras subrayas y redactas tus apuntes.</div>
+          </div>
+          <div id="pdfv-canvas-wrap" class="relative shadow-lg bg-white hidden">
+            <canvas id="pdfv-canvas"></canvas>
+          </div>
+        </div>
+        <iframe id="pdfv-drive-frame" class="hidden flex-1 w-full bg-white border-0"></iframe>
+      </section>
+
+      <!-- SEPARADOR ARRASTRABLE -->
+      <div id="split-resizer" class="hidden"></div>
+
+      <!-- ÁREA CENTRAL DE DOCUMENTO -->
+      <main id="main-workspace" class="flex-1 overflow-y-auto p-2.5 sm:p-4 relative min-w-0">
+        <!-- Banner Modo Edición -->
+        <div id="edit-banner" class="hidden max-w-6xl mx-auto mb-2 px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800 bg-[var(--surface)] text-[11px] flex flex-wrap items-center justify-between gap-2 animate-fade-in">
+          <div><span class="font-bold text-[#2563eb] dark:text-blue-400">Modo Editar Texto:</span> Escribe <kbd class="px-1 bg-slate-100 dark:bg-slate-800 rounded border font-mono text-[9.5px]">/alerta</kbd>, <kbd class="px-1 bg-slate-100 dark:bg-slate-800 rounded border font-mono text-[9.5px]">/vigente</kbd>, <kbd class="px-1 bg-slate-100 dark:bg-slate-800 rounded border font-mono text-[9.5px]">/dosis</kbd>, <kbd class="px-1 bg-slate-100 dark:bg-slate-800 rounded border font-mono text-[9.5px]">/norma</kbd> o <kbd class="px-1 bg-slate-100 dark:bg-slate-800 rounded border font-mono text-[9.5px]">/tabla</kbd> en línea nueva.</div>
+          <button id="btn-undo-org" class="hidden px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10.5px]">↩ Deshacer organización</button>
+        </div>
+
+        <!-- Barra de formato y Bloques Clínicos -->
+        <div id="format-strip" class="hidden max-w-6xl mx-auto mb-2 px-2 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center gap-1 text-[10.5px] animate-fade-in">
+          <button data-cmd="bold" class="fmt-btn px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-extrabold">B</button>
+          <button data-cmd="italic" class="fmt-btn px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 italic font-serif">I</button>
+          <button data-cmd="underline" class="fmt-btn px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 underline">U</button>
+          <button id="fmt-heading" class="px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-bold">H2</button>
+          <button data-cmd="insertUnorderedList" class="fmt-btn px-1.5 py-0.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">• Lista</button>
+          <span class="w-px h-4 bg-[var(--border)] mx-0.5"></span>
+          <button data-blk="alerta" class="blk-btn px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-200 font-bold">⚠ Alerta</button>
+          <button data-blk="vigente" class="blk-btn px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 font-bold">⇄ Vigente</button>
+          <button data-blk="dosis" class="blk-btn px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-200 font-bold">💊 Dosis</button>
+          <button data-blk="norma" class="blk-btn px-1.5 py-0.5 rounded bg-green-100 dark:bg-green-950/70 text-green-800 dark:text-green-200 font-bold">✓ Norma</button>
+          <button data-blk="tabla" class="blk-btn px-1.5 py-0.5 rounded border border-[var(--border)] font-bold">⊞ Tabla</button>
+          <span class="w-px h-4 bg-[var(--border)] mx-0.5"></span>
+          <button id="fmt-add-note" class="px-2 py-0.5 rounded bg-amber-200 dark:bg-amber-900/70 text-amber-950 dark:text-amber-100 font-bold">Subrayar nota</button>
+          <button id="fmt-insert-img" class="px-1.5 py-0.5 rounded border border-[var(--border)] font-semibold">🖼️ Img</button>
+          <input id="input-doc-img" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <article id="doc-sheet" class="max-w-6xl mx-auto bg-[var(--surface)] rounded-xl border border-[var(--border)] shadow-xs p-3.5 sm:p-5">
+          <div id="doc-meta-bar" class="mb-2.5 pb-1.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[var(--text-muted)]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="doc-meta-words">0 palabras</span>
+              <span>•</span>
+              <span id="doc-meta-updated">Actualizado hoy</span>
+              <span id="doc-meta-tags" class="flex flex-wrap gap-1"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-doc-tts" title="Escuchar documento en voz alta" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[10.5px] font-semibold">🔊 Escuchar</button>
+              <button id="btn-doc-history" title="Historial de versiones" class="px-1.5 py-0.5 rounded border border-[var(--border)] hover:bg-slate-100 dark:hover:bg-slate-800 text-[10.5px] font-semibold">🕘 Versiones</button>
+              <span id="self-eval-indicator" class="hidden px-1.5 py-0.5 rounded bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-semibold">Autoevaluación</span>
+            </div>
+          </div>
+          <div id="doc-content" class="sv-content cols-2"></div>
+        </article>
+      </main>
+    </div>
+
+    <!-- DRAWER DERECHO: NOTAS -->
+    <aside id="notes-drawer" class="hidden w-72 shrink-0 bg-[var(--surface)] border-l border-[var(--border)] flex flex-col z-20 animate-fade-in">
+      <div class="px-3 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2">
+        <div class="font-bold text-xs flex items-center gap-1.5">
+          <span>Notas del documento</span>
+          <span id="drawer-notes-count" class="px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 text-[10px]">0</span>
+        </div>
+        <button id="btn-close-notes-drawer" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="p-2 border-b border-[var(--border)] space-y-2">
+        <input id="notes-search-input" type="text" placeholder="Buscar notas..." class="w-full px-2.5 py-1 text-xs rounded-lg bg-[var(--surface-2)] border border-[var(--border)] focus:outline-none focus:ring-1 focus:ring-amber-500" />
+        <div id="notes-filter-chips" class="flex flex-wrap gap-1 text-[9.5px] font-semibold">
+          <button data-filter="todas" class="filter-chip px-2 py-0.5 rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">Todas</button>
+          <button data-filter="amarillo" class="filter-chip px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-900">Amarillo</button>
+          <button data-filter="azul" class="filter-chip px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">Azul</button>
+          <button data-filter="verde" class="filter-chip px-2 py-0.5 rounded-full bg-green-100 text-green-900">Verde</button>
+          <button data-filter="rojo" class="filter-chip px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">Rojo</button>
+          <button data-filter="morado" class="filter-chip px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">Morado</button>
+          <button data-filter="dominadas" class="filter-chip px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Dominadas</button>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-[var(--text-muted)]">
+          <span id="drawer-stats-text">0 de 0 dominadas</span>
+          <button id="btn-drawer-flashcards" class="text-[#2563eb] dark:text-blue-400 font-bold hover:underline">▶ Flashcards</button>
+        </div>
+      </div>
+      <div id="notes-drawer-list" class="flex-1 overflow-y-auto p-2 space-y-2"></div>
+    </aside>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE "ESTUDIO" -->
+  <div id="study-dropdown" class="hidden fixed right-24 top-11 w-64 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-2xl p-1.5 z-50 text-xs animate-fade-in">
+    <button id="opt-open-flashcards" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 flex items-center gap-2 font-semibold text-[#2563eb] dark:text-blue-400"><span>🧠</span><span>Flashcards / Quiz rápido</span></button>
+    <button id="opt-open-tts" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 font-semibold"><span>🔊</span><span>Leer en voz alta (TTS)</span></button>
+    <div class="my-1 border-t border-[var(--border)]"></div>
+    <button id="opt-toggle-self-eval" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex justify-between"><span>👁 Autoevaluación</span><span id="badge-self-eval" class="text-[10px] font-bold opacity-60">OFF</span></button>
+    <button id="opt-toggle-find" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex justify-between"><span>🔎 Buscar</span><span class="text-[10px] opacity-60">Ctrl+F</span></button>
+    <button id="opt-toggle-ruler" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex justify-between"><span>📏 Regla de lectura</span><span id="badge-ruler" class="text-[10px] font-bold opacity-60">OFF</span></button>
+    <button id="opt-toggle-density" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex justify-between"><span>📐 Espaciado</span><span id="badge-density" class="text-[10px] font-bold">Compacto</span></button>
+    <button id="opt-toggle-focus" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex justify-between"><span>🎯 Modo Enfoque</span><span class="text-[10px] opacity-60">F</span></button>
+    <div class="my-1 border-t border-[var(--border)]"></div>
+    <button id="opt-open-shortcuts" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"><span>❓</span><span>Atajos y Guía</span></button>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE "ECOSISTEMA" -->
+  <div id="ecosystem-dropdown" class="hidden fixed right-10 top-11 w-64 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-2xl p-1.5 z-50 text-xs animate-fade-in">
+    <button id="eco-open-drive" class="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between font-semibold">
+      <span>☁️ Sincronizar Google Drive</span><span id="eco-drive-badge" class="text-[9.5px] px-1.5 rounded bg-slate-200 dark:bg-slate-700">Local</span>
+    </button>
+    <button id="eco-open-pwa" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2 font-semibold"><span>📲</span><span>Kit PWA (GitHub Pages)</span></button>
+    <button id="eco-open-history" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"><span>🕘</span><span>Historial de versiones</span></button>
+    <button id="eco-open-trash" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"><span>🗑</span><span>Papelera (30 días)</span></button>
+    <button id="eco-open-storage" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2"><span>💾</span><span>Almacenamiento IndexedDB</span></button>
+  </div>
+
+  <!-- BARRA FLOTANTE AUDIO TTS -->
+  <div id="tts-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 rounded-2xl shadow-2xl px-3 py-2 flex flex-wrap items-center gap-2 text-xs max-w-[95vw]">
+    <span class="font-bold">🔊</span>
+    <button id="tts-btn-play" class="px-2 py-0.5 rounded bg-[#2563eb] text-white font-bold">▶</button>
+    <button id="tts-btn-stop" class="px-2 py-0.5 rounded bg-slate-700 dark:bg-slate-300 font-bold">■</button>
+    <select id="tts-scope" class="bg-slate-800 dark:bg-white text-white dark:text-slate-900 rounded px-1.5 py-0.5 text-[10.5px]">
+      <option value="doc">Documento</option>
+      <option value="selection">Selección</option>
+      <option value="glossary">Glosario</option>
+    </select>
+    <select id="tts-rate" class="bg-slate-800 dark:bg-white text-white dark:text-slate-900 rounded px-1.5 py-0.5 text-[10.5px]">
+      <option value="0.75">0.75x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
+      <option value="2">2x</option>
+    </select>
+    <select id="tts-voice" class="bg-slate-800 dark:bg-white text-white dark:text-slate-900 rounded px-1.5 py-0.5 text-[10.5px] max-w-[130px]"></select>
+    <button id="tts-btn-close" class="px-1.5 font-bold opacity-75 hover:opacity-100">✕</button>
+  </div>
+
+  <!-- PALETA DE COMANDOS CTRL+K -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/60 backdrop-blur-xs flex items-start justify-center pt-[12vh] p-4">
+    <div class="bg-[var(--surface)] w-full max-w-lg rounded-2xl border border-[var(--border)] shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-3 py-2.5 border-b border-[var(--border)] flex items-center gap-2">
+        <span class="text-sm">⌘</span>
+        <input id="cmd-input" type="text" placeholder="Buscar documento, patología o comando..." class="flex-1 bg-transparent text-sm focus:outline-none" />
+        <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-800 border border-[var(--border)]">Esc</kbd>
+      </div>
+      <div id="cmd-results" class="max-h-72 overflow-y-auto p-1.5 space-y-0.5 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL HISTORIAL DE VERSIONES -->
+  <div id="history-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-lg max-h-[85vh] rounded-2xl border border-[var(--border)] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 class="font-bold text-sm">🕘 Historial de versiones (Snapshots)</h3>
+        <button id="btn-close-history" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="p-3 border-b border-[var(--border)] flex justify-between items-center text-xs">
+        <span class="text-[var(--text-muted)]">Se guardan automáticamente hasta 12 versiones.</span>
+        <button id="btn-save-snapshot-now" class="px-2.5 py-1 rounded bg-[#2563eb] text-white font-bold">+ Guardar versión</button>
+      </div>
+      <div id="history-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PAPELERA 30 DÍAS -->
+  <div id="trash-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-lg max-h-[85vh] rounded-2xl border border-[var(--border)] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 class="font-bold text-sm">🗑 Papelera (30 días)</h3>
+        <button id="btn-close-trash" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="trash-list" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs"></div>
+      <div class="px-4 py-2.5 border-t border-[var(--border)] flex justify-end">
+        <button id="btn-empty-trash" class="px-3 py-1.5 rounded-lg border border-rose-300 text-rose-600 font-bold text-xs">Vaciar papelera</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ALMACENAMIENTO INDEXEDDB -->
+  <div id="storage-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-md rounded-2xl border border-[var(--border)] shadow-2xl p-4 text-xs space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">💾 Almacenamiento (IndexedDB)</h3>
+        <button id="btn-close-storage" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="storage-stats-grid" class="grid grid-cols-2 gap-2 text-center"></div>
+      <div class="flex flex-col gap-1.5">
+        <button id="btn-recompress-imgs" class="py-2 rounded-lg bg-[#2563eb] text-white font-bold">Recomprimir imágenes pesadas (&gt;250 KB)</button>
+        <button id="btn-prune-snaps" class="py-2 rounded-lg border border-[var(--border)] font-semibold">Limpiar snapshots antiguos</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KIT PWA (GITHUB PAGES) -->
+  <div id="pwa-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-lg rounded-2xl border border-[var(--border)] shadow-2xl p-4 text-xs space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">📲 Kit PWA (GitHub Pages)</h3>
+        <button id="btn-close-pwa" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="pwa-env-badge" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold"></div>
+      <p class="text-[var(--text-muted)] leading-relaxed">Descarga el kit completo (<code>manifest.json</code>, <code>sw.js</code>, íconos <code>SV</code> en PNG e instrucciones) para subirlo junto con este <code>index.html</code> a GitHub Pages e instalar StudyVault como app en Windows, iPad, iPhone y Android.</p>
+      <button id="btn-dl-pwa-zip" class="w-full py-2.5 rounded-lg bg-[#2563eb] hover:bg-blue-700 text-white font-bold">⬇ Descargar Kit PWA (.zip)</button>
+      <div class="flex gap-2">
+        <button id="btn-dl-manifest" class="flex-1 py-1.5 rounded-lg border border-[var(--border)] font-semibold">manifest.json</button>
+        <button id="btn-dl-sw" class="flex-1 py-1.5 rounded-lg border border-[var(--border)] font-semibold">sw.js</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SINCRONIZACIÓN GOOGLE DRIVE -->
+  <div id="drive-sync-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-md rounded-2xl border border-[var(--border)] shadow-2xl p-4 text-xs space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">☁️ Sincronización Google Drive</h3>
+        <button id="btn-close-drive-sync" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div id="drive-sync-status" class="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">Estado: Solo local</div>
+      <div class="space-y-1.5">
+        <input id="sync-client-id" type="text" placeholder="OAuth Client ID (Google Cloud Console)" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]" />
+        <input id="sync-api-key" type="text" placeholder="API Key (opcional para Picker)" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]" />
+        <button id="btn-save-sync-creds" class="w-full py-1.5 rounded-lg border border-[var(--border)] font-semibold">Guardar credenciales</button>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-drive-connect" class="flex-1 py-2 rounded-lg bg-[#2563eb] text-white font-bold">Conectar Google</button>
+        <button id="btn-drive-disconnect" class="hidden px-3 py-2 rounded-lg border border-rose-300 text-rose-600 font-bold">Desconectar</button>
+      </div>
+      <div id="drive-actions-wrap" class="hidden grid grid-cols-2 gap-2">
+        <button id="btn-drive-push" class="py-2 rounded-lg bg-emerald-600 text-white font-bold">↑ Subir copia</button>
+        <button id="btn-drive-pull" class="py-2 rounded-lg border border-[var(--border)] font-bold">↓ Bajar / Combinar</button>
+      </div>
+      <p class="text-[10.5px] text-[var(--text-muted)]">Usa el espacio privado <code>appDataFolder</code>. Sin Client ID, tus datos permanecen 100% locales con Respaldo JSON manual.</p>
+    </div>
+  </div>
+
+  <!-- MODAL ✨ AUTO-ORGANIZADOR CON 3 PRESETS -->
+  <div id="organizer-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3">
+    <div class="bg-[var(--surface)] w-full max-w-4xl max-h-[92vh] rounded-2xl border border-[var(--border)] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 class="font-bold text-sm">✨ Auto-organizar texto</h3>
+        <button id="btn-close-organizer" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="px-4 py-2 bg-[var(--surface-2)] border-b border-[var(--border)] flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="font-bold text-[var(--text-muted)]">Preset:</span>
+        <button data-preset="estandar" class="org-preset px-2.5 py-1 rounded-full bg-[#2563eb] text-white font-semibold">Compacto estándar</button>
+        <button data-preset="notebooklm" class="org-preset px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold">Limpiar NotebookLM / Markdown</button>
+        <button data-preset="clinica" class="org-preset px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold">Ficha clínica rápida</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="flex flex-col gap-2">
+          <textarea id="org-input" rows="10" placeholder="Pega texto desordenado, Markdown o apuntes de NotebookLM..." class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] font-mono text-[11px]"></textarea>
+          <div class="space-y-1 text-[11px]">
+            <label class="flex items-center gap-2 cursor-pointer"><input id="org-opt-extract" type="checkbox" class="accent-[#2563eb]" /> Convertir pares "Término: definición" en notas subrayadas</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input id="org-opt-alerts" type="checkbox" checked class="accent-[#2563eb]" /> Añadir cajas de alerta clínica automática</label>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <span class="text-[10.5px] font-bold uppercase text-[var(--text-muted)]">Vista previa</span>
+          <div id="org-preview" class="flex-1 p-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] overflow-y-auto max-h-[340px] text-[11px]"></div>
+        </div>
+      </div>
+      <div class="px-4 py-2.5 border-t border-[var(--border)] flex justify-end gap-2 text-xs">
+        <button id="org-btn-new" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-semibold">Crear nueva nota</button>
+        <button id="org-btn-apply" class="px-3.5 py-1.5 rounded-lg bg-[#2563eb] text-white font-bold">Aplicar (guarda snapshot)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DESCARGAR PDF (DOBLE MOTOR) -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-md rounded-2xl border border-[var(--border)] shadow-2xl p-4 text-xs space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-sm">Descargar PDF</h3>
+        <button id="btn-close-pdf-modal" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-[10.5px] font-bold uppercase text-[var(--text-muted)]">Motor</label>
+        <select id="pdf-engine" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]">
+          <option value="vector" selected>Vectorial jsPDF (Recomendado — texto seleccionable)</option>
+          <option value="hd">Visual exacto HD (html2canvas con auto-fallback)</option>
+        </select>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="pdf-paper" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]"><option value="a4">A4</option><option value="letter">Carta</option></select>
+          <select id="pdf-cols" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]"><option value="current">Vista actual</option><option value="1">1 Col</option><option value="2">2 Cols</option><option value="3">3 Cols</option></select>
+        </div>
+        <label class="flex items-center gap-2"><input id="pdf-chk-glossary" type="checkbox" checked class="accent-[#2563eb]" /> Incluir Anexo Glosario (2 columnas)</label>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-print-fallback" class="flex-1 py-2 rounded-lg border border-[var(--border)] font-semibold">Imprimir</button>
+        <button id="btn-generate-pdf" class="flex-1 py-2 rounded-lg bg-[#2563eb] text-white font-bold">Descargar PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORTAR -->
+  <div id="import-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-lg rounded-2xl border border-[var(--border)] shadow-2xl overflow-hidden text-xs">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between">
+        <h3 class="font-bold text-sm">+ Importar documento</h3>
+        <button id="btn-close-import" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="flex gap-3 text-[11px]">
+          <label class="flex items-center gap-1"><input type="radio" name="import-dest" value="new" checked class="accent-[#2563eb]" /> Nueva nota</label>
+          <label class="flex items-center gap-1"><input type="radio" name="import-dest" value="replace" class="accent-[#2563eb]" /> Reemplazar actual (snapshot)</label>
+        </div>
+        <label id="drop-zone" class="block border-2 border-dashed border-[var(--border)] rounded-xl p-6 text-center cursor-pointer hover:border-[#2563eb]">
+          <div class="text-2xl mb-1">📄</div>
+          <div class="font-bold">Arrastra o elige .txt, .md, .html, .pdf, .docx</div>
+          <input id="input-import-file" type="file" accept=".txt,.md,.html,.pdf,.docx" class="hidden" />
+        </label>
+        <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+          <div class="font-bold">O desde enlace de Google Docs / Drive:</div>
+          <div class="flex gap-1.5">
+            <input id="drive-url-input" type="url" placeholder="https://docs.google.com/document/d/..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)]" />
+            <button id="btn-drive-fetch" class="px-3 py-1.5 rounded-lg bg-[#2563eb] text-white font-bold">Importar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FLASHCARDS / QUIZ -->
+  <div id="flashcards-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-xl rounded-2xl border border-[var(--border)] shadow-2xl overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between">
+        <span class="font-bold text-sm">🧠 Modo Repaso</span>
+        <div class="flex items-center gap-2">
+          <select id="fc-scope" class="text-[11px] px-2 py-1 rounded border border-[var(--border)] bg-[var(--surface-2)]">
+            <option value="doc">Todas (doc actual)</option>
+            <option value="pending">No dominadas</option>
+          </select>
+          <button id="btn-close-flashcards" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+        </div>
+      </div>
+      <div class="flex border-b border-[var(--border)] text-xs font-bold">
+        <button data-rm="cards" class="rm-tab flex-1 py-2 border-b-2 border-[#2563eb] text-[#2563eb]">Flashcards</button>
+        <button data-rm="quiz" class="rm-tab flex-1 py-2 border-b-2 border-transparent text-[var(--text-muted)]">Quiz rápido</button>
+      </div>
+      <div id="rm-cards" class="p-4 space-y-3">
+        <div id="fc-scene" class="fc-scene h-52 cursor-pointer">
+          <div id="fc-card" class="fc-card relative w-full h-full">
+            <div class="fc-face absolute inset-0 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4 flex flex-col items-center justify-center text-center">
+              <div id="fc-front-term" class="text-lg font-extrabold"></div>
+              <span class="text-[10.5px] text-[var(--text-muted)] mt-2">Clic o Espacio para voltear</span>
+            </div>
+            <div class="fc-face fc-back absolute inset-0 rounded-xl border border-blue-300 bg-blue-50/70 dark:bg-slate-800 p-4 flex flex-col items-center justify-center text-center overflow-y-auto">
+              <div id="fc-back-def" class="text-xs leading-relaxed"></div>
+              <div id="fc-back-imgs" class="mt-2 flex gap-1.5 justify-center empty:hidden"></div>
+              <button id="fc-btn-tts" class="mt-2 px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-[var(--border)] text-[10.5px] font-bold">🔊 Escuchar</button>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <button id="fc-prev" class="px-3 py-1.5 rounded-lg border border-[var(--border)]">←</button>
+          <button id="fc-rate-master" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold">Dominada ✓</button>
+          <button id="fc-next" class="px-3 py-1.5 rounded-lg border border-[var(--border)]">→</button>
+        </div>
+      </div>
+      <div id="rm-quiz" class="hidden p-4 text-xs"><div id="quiz-body"></div></div>
+    </div>
+  </div>
+
+  <!-- POMODORO FLOTANTE -->
+  <div id="pomodoro-widget" class="hidden fixed right-4 top-12 w-68 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xl z-50 overflow-hidden">
+    <div id="pomo-drag-handle" class="px-3 py-2 bg-[var(--surface-2)] border-b border-[var(--border)] flex justify-between items-center cursor-move text-xs font-bold">
+      <span>⏱ Pomodoro</span>
+      <button id="pomo-btn-close">✕</button>
+    </div>
+    <div class="p-3 flex flex-col items-center gap-2 text-xs">
+      <div class="relative w-28 h-28 flex items-center justify-center">
+        <svg class="w-28 h-28 -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800" />
+          <circle id="pomo-ring" cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" />
+        </svg>
+        <div id="pomo-display-time" class="absolute text-xl font-extrabold tabular-nums">25:00</div>
+      </div>
+      <div class="flex gap-1 text-[10.5px]">
+        <button data-pm="25" class="pm-btn px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold">25m</button>
+        <button data-pm="50" class="pm-btn px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-bold">50m</button>
+        <button data-pm="5" class="pm-btn px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-bold">5m</button>
+      </div>
+      <div class="flex gap-1.5 w-full">
+        <button id="pomo-btn-start" class="flex-1 py-1.5 rounded-lg bg-[#2563eb] text-white font-bold">Iniciar</button>
+        <button id="pomo-btn-reset" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)]">↺</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE "+ AGREGAR NOTA" -->
+  <div id="floating-add-note" class="hidden fixed z-50 bg-slate-900 text-white rounded-lg shadow-xl px-2 py-1 flex items-center gap-1.5 text-[11px] font-bold">
+    <button id="floating-add-note-btn">+ Agregar nota</button>
+    <button data-qcat="amarillo" class="qcat-dot w-3 h-3 rounded-full bg-yellow-300"></button>
+    <button data-qcat="azul" class="qcat-dot w-3 h-3 rounded-full bg-blue-400"></button>
+    <button data-qcat="verde" class="qcat-dot w-3 h-3 rounded-full bg-green-400"></button>
+    <button data-qcat="rojo" class="qcat-dot w-3 h-3 rounded-full bg-rose-400"></button>
+    <button data-qcat="morado" class="qcat-dot w-3 h-3 rounded-full bg-purple-400"></button>
+  </div>
+
+  <!-- POPOVER / SHEET TÁCTIL DE NOTA -->
+  <div id="note-popover" class="hidden fixed z-50 w-80 max-w-[94vw] max-h-[82vh] overflow-y-auto bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-2xl p-3 text-xs animate-fade-in">
+    <div class="flex items-start justify-between gap-2 mb-1.5">
+      <input id="popover-term-input" type="text" class="flex-1 font-bold text-[13px] bg-transparent border-b border-transparent focus:border-[#2563eb] focus:outline-none" />
+      <button id="popover-btn-tts" title="Escuchar definición" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">🔊</button>
+      <button id="btn-close-popover" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+    </div>
+    <div class="flex flex-wrap gap-1 mb-2 text-[9.5px] font-semibold">
+      <button data-pcat="amarillo" class="pcat-btn px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-900">Amarillo</button>
+      <button data-pcat="azul" class="pcat-btn px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">Azul</button>
+      <button data-pcat="verde" class="pcat-btn px-2 py-0.5 rounded-full bg-green-100 text-green-900">Verde</button>
+      <button data-pcat="rojo" class="pcat-btn px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">Rojo</button>
+      <button data-pcat="morado" class="pcat-btn px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">Morado</button>
+    </div>
+    <textarea id="popover-textarea" rows="3" placeholder="Definición... (pega imágenes con Ctrl+V)" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] focus:outline-none focus:ring-1 focus:ring-[#2563eb]"></textarea>
+    <div id="popover-images-grid" class="mt-2 grid grid-cols-2 gap-1.5 empty:hidden"></div>
+    <div class="mt-2 flex flex-wrap items-center justify-between gap-1">
+      <div class="flex items-center gap-1">
+        <button id="btn-popover-img" class="px-2 py-1 rounded border border-[var(--border)] text-[10.5px] font-semibold">📷 Img</button>
+        <input id="input-popover-img" type="file" accept="image/*" class="hidden" />
+        <button id="btn-popover-mastered" class="px-2 py-1 rounded border border-[var(--border)] text-[10.5px] font-semibold">Dominada ✓</button>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="btn-popover-delete" class="px-2 py-1 rounded text-rose-600 text-[10.5px] font-semibold">Eliminar</button>
+        <button id="btn-popover-done" class="px-2.5 py-1 rounded bg-[#2563eb] text-white text-[10.5px] font-bold">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ATAJOS -->
+  <div id="shortcuts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-[var(--surface)] w-full max-w-sm rounded-2xl border border-[var(--border)] p-4 text-xs space-y-2">
+      <div class="flex justify-between items-center mb-1"><h3 class="font-bold text-sm">Atajos de teclado</h3><button id="btn-close-shortcuts">✕</button></div>
+      <div class="flex justify-between"><span>Paleta de comandos</span><kbd class="px-1.5 bg-slate-100 dark:bg-slate-800 rounded border">Ctrl + K</kbd></div>
+      <div class="flex justify-between"><span>Crear nota</span><kbd class="px-1.5 bg-slate-100 dark:bg-slate-800 rounded border">Ctrl + Alt + N</kbd></div>
+      <div class="flex justify-between"><span>Buscar en doc</span><kbd class="px-1.5 bg-slate-100 dark:bg-slate-800 rounded border">Ctrl + F</kbd></div>
+      <div class="flex justify-between"><span>Modo Enfoque</span><kbd class="px-1.5 bg-slate-100 dark:bg-slate-800 rounded border">F</kbd></div>
+      <div class="flex justify-between"><span>Bloques clínicos</span><kbd class="px-1.5 bg-slate-100 dark:bg-slate-800 rounded border">/alerta /dosis /tabla</kbd></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[90] bg-slate-950/90 flex items-center justify-center p-4">
+    <button id="btn-close-lightbox" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/20 text-white font-bold">✕</button>
+    <img id="lightbox-img" src="" class="max-w-full max-h-[85vh] rounded-lg" />
+  </div>
+
+  <!-- PANTALLA DE CARGA HD PDF -->
+  <div id="pdf-hd-overlay" class="hidden fixed inset-0 z-[99999] bg-white flex flex-col items-center justify-center gap-3 text-sm font-bold text-slate-800">
+    <div class="w-8 h-8 border-4 border-blue-200 border-t-[#2563eb] rounded-full animate-spin"></div>
+    <div>Generando PDF HD...</div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[95] px-3.5 py-2 rounded-xl bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 text-xs font-semibold shadow-2xl flex items-center gap-2">
+    <span id="toast-msg"></span>
+  </div>
+
+  <div id="print-area" class="hidden"></div>
+
+  <script>
+    (() => {
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      const LS_KEY = 'studyvault_pro_fases13_v1';
+      const LEGACY_KEYS = ['studyvault_pro_es_v4', 'studyvault_pro_es_v3', 'studyvault_notes_v1'];
+      const $ = (id) => document.getElementById(id);
+      const isTouch = () => window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 768;
+      const todayKey = () => new Date().toISOString().slice(0, 10);
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const slug = (s) => (s || 'studyvault').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
+
+      // =====================================================
+      // CONTENIDO INICIAL PRECARGADO
+      // =====================================================
+      const INITIAL_FOLDER = { id: 'fld-pediatria', name: 'Pediatría — Semestre 6', collapsed: false };
+      const INITIAL_DOC = {
+        id: 'doc-pediatria-01',
+        folderId: 'fld-pediatria',
+        title: 'Dolor Abdominal Agudo en Pediatría y Patología Neonatal',
+        tags: ['pediatria', 'gastro', 'neonatologia'],
+        columns: 2,
+        updatedAt: new Date().toISOString(),
+        content: `
+          <div class="sv-block mb-2">
+            <h1 class="text-[1.1em] font-extrabold text-[#2563eb] dark:text-blue-400 uppercase border-b border-blue-200 dark:border-blue-900 pb-0.5 mb-1">1. Clasificación del Dolor Abdominal</h1>
+            <ul class="list-disc pl-4 space-y-0.5 mb-1.5">
+              <li><b>Agudo:</b> evolución &lt; 7 días (descartar causa quirúrgica con rapidez).</li>
+              <li><b>Crónico recurrente:</b> ≥ 3 episodios que interfieren con la actividad normal en &lt; 3 meses.</li>
+            </ul>
+            <h2 class="font-bold mt-1.5 mb-1">Causas por grupos de edad</h2>
+            <p class="mb-1"><b>• Recién nacido:</b> <span class="sv-hl" data-note-id="n1" data-cat="amarillo">Enterocolitis necrosante</span>, <span class="sv-hl" data-note-id="n2" data-cat="amarillo">Atresia intestinal</span>, <span class="sv-hl" data-note-id="n3" data-cat="amarillo">Sepsis</span>, <span class="sv-hl" data-note-id="n4" data-cat="amarillo">Íleo meconial</span>, <span class="sv-hl" data-note-id="n5" data-cat="amarillo">Enfermedad de Hirschsprung</span>, <span class="sv-hl" data-note-id="n6" data-cat="amarillo">Hernia inguinal encarcelada</span> y <span class="sv-hl" data-note-id="n7" data-cat="amarillo">Cólico del recién nacido</span>.</p>
+            <p class="mb-1"><b>• 3 meses a 5 años:</b> invaginación intestinal, gastroenteritis aguda, infección urinaria, divertículo de Meckel, apendicitis, estreñimiento y neumonía basal.</p>
+            <p class="mb-1"><b>• 5 a 16 años:</b> apendicitis aguda, gastroenteritis, infección urinaria, torsión ovárica/testicular, EPI, cetoacidosis diabética y dolor funcional.</p>
+            <div class="clinical-box cb-alerta"><b>⚠ Alerta Clínica:</b> Todo vómito bilioso en neonato o lactante es obstrucción intestinal hasta demostrar lo contrario. Vigilar distensión y estado hemodinámico.</div>
+          </div>
+          <div class="sv-block mb-2">
+            <h1 class="text-[1.1em] font-extrabold text-[#2563eb] dark:text-blue-400 uppercase border-b border-blue-200 dark:border-blue-900 pb-0.5 mb-1">2. Apendicitis en el Niño</h1>
+            <p class="mb-1">Inflamación aguda del apéndice cecal por obstrucción luminal (fecalito o hiperplasia linfoide) que progresa a isquemia, proliferación bacteriana y perforación.</p>
+            <ul class="list-disc pl-4 space-y-0.5">
+              <li><b>Signo de McBurney:</b> dolor en unión del tercio externo con los dos internos (EIAS derecha–ombligo).</li>
+              <li><b>Signo de Blumberg:</b> dolor agudo a la descompresión brusca (irritación peritoneal).</li>
+              <li><b>Signo de Rovsing:</b> dolor en FID al palpar FII.</li>
+            </ul>
+          </div>
+          <div class="sv-block mb-2">
+            <h1 class="text-[1.1em] font-extrabold text-[#2563eb] dark:text-blue-400 uppercase border-b border-blue-200 dark:border-blue-900 pb-0.5 mb-1">3. Alteraciones Gastrointestinales y Equilibrio Hídrico</h1>
+            <p class="mb-1">El lactante tiene mayor agua corporal total (LEC/LIC más vulnerable) e inmadurez renal.</p>
+            <div class="clinical-box cb-dosis"><b>💊 Requerimiento basal (Holliday-Segar):</b> 0–10 kg: <b>100 ml/kg</b> · 11–20 kg: 1000 + <b>50 ml/kg</b> · &gt;20 kg: 1500 + <b>20 ml/kg</b>. Bolo de reanimación: <b>SSN 0.9% a 20 cc/kg</b>.</div>
+            <p class="mb-1"><b>Pérdidas insensibles:</b> 2/3 piel y 1/3 respiratorio (aumentan con fiebre y taquipnea).</p>
+            <ul class="list-disc pl-4 space-y-0.5">
+              <li><b>Deshidratación isotónica:</b> Na⁺ 130–150 mEq/L (más frecuente).</li>
+              <li><b>Hipotónica:</b> Na⁺ &lt; 130 mEq/L (riesgo de edema cerebral).</li>
+              <li><b>Hipertónica:</b> Na⁺ &gt; 150 mEq/L (sed intensa, piel pastosa).</li>
+            </ul>
+          </div>
+        `,
+        notes: {
+          n1: { term: 'Enterocolitis necrosante', definition: 'Inflamación y necrosis intestinal transmural, frecuente en prematuros. Vigilar distensión abdominal, residuo bilioso, sangre en heces y mantener ayuno/SNG.', cat: 'amarillo', mastered: false, images: [] },
+          n2: { term: 'Atresia intestinal', definition: 'Cierre o ausencia congénita de un segmento intestinal. Sospechar ante vómito bilioso precoz; requiere ayuno, descompresión e hidratación IV.', cat: 'amarillo', mastered: false, images: [] },
+          n3: { term: 'Sepsis', definition: 'Disfunción orgánica grave por respuesta desregulada a infección. En neonato: inestabilidad térmica, letargia, apnea y distensión.', cat: 'amarillo', mastered: false, images: [] },
+          n4: { term: 'Íleo meconial', definition: 'Obstrucción distal neonatal por meconio espeso; fuertemente asociado a fibrosis quística.', cat: 'amarillo', mastered: false, images: [] },
+          n5: { term: 'Enfermedad de Hirschsprung', definition: 'Aganglionosis congénita de plexos mientérico y submucoso. Signo clave: retraso >48 h en expulsar meconio.', cat: 'amarillo', mastered: false, images: [] },
+          n6: { term: 'Hernia inguinal encarcelada', definition: 'Hernia no reductible con riesgo de estrangulamiento vascular. Masa tensa, dolorosa, eritematosa y vómitos.', cat: 'amarillo', mastered: false, images: [] },
+          n7: { term: 'Cólico del recién nacido', definition: 'Llanto inconsolable (>3 h/día, ≥3 días/semana) en lactante sano; diagnóstico de exclusión.', cat: 'amarillo', mastered: false, images: [] },
+        }
+      };
+
+      // Estado global
+      let state = {
+        folders: [JSON.parse(JSON.stringify(INITIAL_FOLDER))],
+        docs: [JSON.parse(JSON.stringify(INITIAL_DOC))],
+        trash: [],
+        activeDocId: INITIAL_DOC.id,
+        theme: 'light',
+        fontSize: 12,
+        dense: true,
+        sidebarOpen: true,
+        editMode: false,
+        selfEval: false,
+        ruler: false,
+        lastBackupAt: Date.now(),
+        dismissedBackupDay: '',
+        stats: {},
+        gapi: { clientId: '', apiKey: '' }
+      };
+
+      // UI efímera
+      let activeTagFilter = null;
+      let notesFilter = 'todas';
+      let activeNoteId = null;
+      let savedRange = null;
+      let lastOrgSnapshot = null;
+      let driveAccessToken = null;
+      let findMatches = [], findIdx = -1;
+      let toastT = null;
+      const pomo = { running: false, sec: 25 * 60, total: 25 * 60, id: null };
+      const fc = { list: [], idx: 0, flipped: false };
+      const pdfv = { doc: null, page: 1, scale: 1.2, rotation: 0, isDrive: false };
+
+      // =====================================================
+      // INDEXEDDB: StudyVaultDB (images + snapshots)
+      // =====================================================
+      const StudyVaultDB = {
+        db: null,
+        async open() {
+          if (this.db) return this.db;
+          return new Promise((res, rej) => {
+            if (!window.indexedDB) return rej(new Error('No IDB'));
+            const req = indexedDB.open('StudyVaultDB', 2);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('images')) db.createObjectStore('images', { keyPath: 'id' });
+              if (!db.objectStoreNames.contains('snapshots')) db.createObjectStore('snapshots', { keyPath: 'id' });
+            };
+            req.onsuccess = (e) => { this.db = e.target.result; res(this.db); };
+            req.onerror = () => rej(req.error);
+          });
+        },
+        async put(store, obj) {
+          const db = await this.open();
+          return new Promise((res, rej) => {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).put(obj);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => rej(tx.error);
+          });
+        },
+        async getAll(store) {
+          const db = await this.open();
+          return new Promise((res, rej) => {
+            const tx = db.transaction(store, 'readonly');
+            const req = tx.objectStore(store).getAll();
+            req.onsuccess = () => res(req.result || []);
+            req.onerror = () => rej(req.error);
+          });
+        },
+        async del(store, id) {
+          const db = await this.open();
+          return new Promise((res, rej) => {
+            const tx = db.transaction(store, 'readwrite');
+            tx.objectStore(store).delete(id);
+            tx.oncomplete = () => res(true);
+            tx.onerror = () => rej(tx.error);
+          });
+        }
+      };
+
+      async function saveSnapshot(doc, reason = 'Manual') {
+        if (!doc) return;
+        const snap = {
+          id: 'snap-' + Date.now(),
+          docId: doc.id,
+          createdAt: new Date().toISOString(),
+          reason,
+          title: doc.title,
+          content: doc.content,
+          notes: JSON.parse(JSON.stringify(doc.notes || {})),
+          words: (doc.content.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length)
+        };
+        try {
+          await StudyVaultDB.put('snapshots', snap);
+          const all = (await StudyVaultDB.getAll('snapshots')).filter((s) => s.docId === doc.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          for (let i = 12; i < all.length; i++) await StudyVaultDB.del('snapshots', all[i].id);
+        } catch {}
+      }
+
+      // Persistencia localStorage con migración limpia
+      function saveState() {
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify({
+            folders: state.folders, docs: state.docs, trash: state.trash,
+            activeDocId: state.activeDocId, theme: state.theme, fontSize: state.fontSize,
+            dense: state.dense, sidebarOpen: state.sidebarOpen, lastBackupAt: state.lastBackupAt,
+            dismissedBackupDay: state.dismissedBackupDay, stats: state.stats, gapi: state.gapi
+          }));
+        } catch {}
+      }
+
+      function loadState() {
+        let parsed = null;
+        for (const k of [LS_KEY, ...LEGACY_KEYS]) {
+          try {
+            const raw = localStorage.getItem(k);
+            if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.docs) && p.docs.length) { parsed = p; break; } }
+          } catch {}
+        }
+        if (parsed) {
+          state = {
+            ...state, ...parsed,
+            folders: Array.isArray(parsed.folders) && parsed.folders.length ? parsed.folders : [JSON.parse(JSON.stringify(INITIAL_FOLDER))],
+            trash: Array.isArray(parsed.trash) ? parsed.trash : [],
+            editMode: false
+          };
+          state.docs.forEach((d) => {
+            if (!Array.isArray(d.tags)) d.tags = [];
+            if (!d.folderId) d.folderId = state.folders[0]?.id || '';
+          });
+        }
+        // Purgar papelera > 30 días
+        const cutoff = Date.now() - 30 * 86400 * 1000;
+        state.trash = state.trash.filter((t) => new Date(t.deletedAt).getTime() > cutoff);
+      }
+
+      const getActiveDoc = () => state.docs.find((d) => d.id === state.activeDocId) || state.docs[0];
+      const getDocMastery = (doc) => {
+        const ns = Object.values(doc?.notes || {});
+        if (!ns.length) return 0;
+        return Math.round((ns.filter((n) => n.mastered).length / ns.length) * 100);
+      };
+      function showToast(msg, ms = 2500) {
+        $('toast-msg').textContent = msg;
+        $('toast').classList.remove('hidden');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => $('toast').classList.add('hidden'), ms);
+      }
+
+      // Comprimir imagen
+      function compressImageFile(file, maxW = 1000, q = 0.74) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.naturalWidth, h = img.naturalHeight;
+              if (w > maxW) { h = Math.round((h * maxW) / w); w = maxW; }
+              const c = document.createElement('canvas'); c.width = w; c.height = h;
+              const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = c.toDataURL('image/jpeg', q);
+              res({ dataUrl, kb: Math.round((dataUrl.length * 0.75) / 1024) });
+            };
+            img.onerror = rej; img.src = r.result;
+          };
+          r.onerror = rej; r.readAsDataURL(file);
+        });
+      }
+
+      // =====================================================
+      // RENDERIZADO: BIBLIOTECA CON CARPETAS, ETIQUETAS Y PROGRESO
+      // =====================================================
+      function renderSidebarTags() {
+        const allTags = new Set();
+        state.docs.forEach((d) => (d.tags || []).forEach((t) => allTags.add(t)));
+        const wrap = $('sidebar-tag-filters');
+        wrap.innerHTML = '';
+        if (!allTags.size) return;
+        allTags.forEach((tag) => {
+          const btn = document.createElement('button');
+          const act = activeTagFilter === tag;
+          btn.className = `px-1.5 py-0.5 rounded-full text-[9.5px] font-semibold transition ${act ? 'bg-[#2563eb] text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}`;
+          btn.textContent = `#${tag}`;
+          btn.onclick = () => { activeTagFilter = act ? null : tag; renderSidebarTags(); renderDocTree(); };
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderDocTree() {
+        const tree = $('doc-tree');
+        const q = $('sidebar-search').value.trim().toLowerCase();
+        tree.innerHTML = '';
+
+        const filteredDocs = state.docs.filter((d) => {
+          if (activeTagFilter && !(d.tags || []).includes(activeTagFilter)) return false;
+          if (q && !`${d.title} ${d.content}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        const groups = [...state.folders, { id: '__none__', name: 'Sin carpeta', collapsed: false }];
+        groups.forEach((fld) => {
+          const docs = filteredDocs.filter((d) => fld.id === '__none__' ? !state.folders.some((f) => f.id === d.folderId) : d.folderId === fld.id);
+          if (fld.id === '__none__' && !docs.length) return;
+          const avg = docs.length ? Math.round(docs.reduce((s, d) => s + getDocMastery(d), 0) / docs.length) : 0;
+
+          const box = document.createElement('div');
+          box.className = 'space-y-0.5';
+          const hdr = document.createElement('button');
+          hdr.className = 'w-full px-1.5 py-1 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between text-[10.5px] font-bold text-[var(--text-muted)]';
+          hdr.innerHTML = `<span class="truncate">${fld.collapsed ? '▸' : '▾'} ${esc(fld.name)}</span><span class="tabular-nums text-[9.5px] text-emerald-600 dark:text-emerald-400">${avg}%</span>`;
+          hdr.onclick = () => { fld.collapsed = !fld.collapsed; saveState(); renderDocTree(); };
+          box.appendChild(hdr);
+
+          if (!fld.collapsed) {
+            const list = document.createElement('div');
+            list.className = 'pl-2 space-y-1';
+            docs.forEach((doc) => {
+              const act = doc.id === state.activeDocId;
+              const pct = getDocMastery(doc);
+              const item = document.createElement('div');
+              item.className = `group rounded-lg px-2 py-1.5 cursor-pointer border transition ${act ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-[#2563eb] dark:text-blue-200' : 'border-transparent hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+              item.innerHTML = `
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-semibold truncate flex-1">${esc(doc.title)}</span>
+                  <button data-menu="${doc.id}" class="opacity-60 hover:opacity-100 px-1 text-xs font-bold">⋯</button>
+                </div>
+                <div class="mt-1 flex items-center gap-1.5">
+                  <div class="flex-1 h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
+                  <span class="text-[9px] tabular-nums text-[var(--text-muted)]">${pct}%</span>
+                </div>
+              `;
+              item.onclick = (e) => {
+                if (e.target.dataset.menu) { e.stopPropagation(); openDocActionMenu(doc.id, e.target); return; }
+                state.activeDocId = doc.id; saveState(); renderActiveDoc();
+                if (isTouch()) { $('sidebar').classList.add('hidden'); $('sidebar-backdrop').classList.add('hidden'); }
+              };
+              list.appendChild(item);
+            });
+            box.appendChild(list);
+          }
+          tree.appendChild(box);
+        });
+        $('trash-count-badge').textContent = state.trash.length;
+      }
+
+      // Menú contextual de documento (⋯)
+      function openDocActionMenu(docId, anchor) {
+        const old = $('doc-ctx-menu'); if (old) old.remove();
+        const doc = state.docs.find((d) => d.id === docId); if (!doc) return;
+        const m = document.createElement('div');
+        m.id = 'doc-ctx-menu';
+        const r = anchor.getBoundingClientRect();
+        m.className = 'fixed z-[80] w-44 bg-[var(--surface)] border border-[var(--border)] rounded-xl shadow-2xl p-1 text-xs';
+        m.style.left = Math.min(r.left, window.innerWidth - 185) + 'px';
+        m.style.top = Math.min(r.bottom + 4, window.innerHeight - 200) + 'px';
+        m.innerHTML = `
+          <button data-a="tag" class="w-full text-left px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">🏷 Etiquetas</button>
+          <button data-a="move" class="w-full text-left px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">📁 Mover a carpeta</button>
+          <button data-a="dup" class="w-full text-left px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">⧉ Duplicar</button>
+          <button data-a="hist" class="w-full text-left px-2 py-1.5 rounded hover:bg-slate-100 dark:hover:bg-slate-800">🕘 Versiones</button>
+          <button data-a="trash" class="w-full text-left px-2 py-1.5 rounded text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">🗑 Enviar a papelera</button>
+        `;
+        m.onclick = (e) => {
+          const a = e.target.dataset.a; if (!a) return;
+          m.remove();
+          if (a === 'tag') {
+            const cur = (doc.tags || []).join(', ');
+            const val = prompt('Etiquetas separadas por coma:', cur);
+            if (val !== null) { doc.tags = val.split(',').map((t) => t.trim().toLowerCase().replace(/^#/, '')).filter(Boolean); saveState(); renderSidebarTags(); renderActiveDoc(); }
+          } else if (a === 'move') {
+            const names = state.folders.map((f, i) => `${i + 1}. ${f.name}`).join('\n');
+            const pick = prompt(`Mover a carpeta (escribe el número):\n${names}`);
+            const idx = Number(pick) - 1;
+            if (state.folders[idx]) { doc.folderId = state.folders[idx].id; saveState(); renderActiveDoc(); showToast('Documento movido'); }
+          } else if (a === 'dup') {
+            const c = JSON.parse(JSON.stringify(doc)); c.id = 'doc-' + Date.now(); c.title += ' (Copia)';
+            state.docs.unshift(c); state.activeDocId = c.id; saveState(); renderActiveDoc(); showToast('Duplicado');
+          } else if (a === 'hist') {
+            state.activeDocId = doc.id; renderActiveDoc(); openHistoryModal();
+          } else if (a === 'trash') {
+            state.trash.unshift({ ...doc, deletedAt: new Date().toISOString() });
+            state.docs = state.docs.filter((d) => d.id !== doc.id);
+            if (!state.docs.length) state.docs.push(JSON.parse(JSON.stringify(INITIAL_DOC)));
+            if (state.activeDocId === doc.id) state.activeDocId = state.docs[0].id;
+            saveState(); renderActiveDoc(); showToast('Enviado a la papelera (30 días)');
+          }
+        };
+        document.body.appendChild(m);
+        setTimeout(() => document.addEventListener('click', () => m.remove(), { once: true }), 10);
+      }
+
+      // =====================================================
+      // RENDER DOCUMENTO ACTIVO Y NOTAS
+      // =====================================================
+      function renderActiveDoc() {
+        const doc = getActiveDoc(); if (!doc) return;
+        const fld = state.folders.find((f) => f.id === doc.folderId);
+        $('breadcrumb-folder').textContent = fld ? fld.name : 'Sin carpeta';
+        $('doc-title-input').value = doc.title || '';
+        const ce = $('doc-content');
+        ce.innerHTML = doc.content || '';
+        ce.className = `sv-content cols-${doc.columns || 2}`;
+        ce.setAttribute('contenteditable', state.editMode ? 'true' : 'false');
+
+        document.querySelectorAll('.col-btn').forEach((b) => {
+          b.className = Number(b.dataset.cols) === (doc.columns || 2) ? 'col-btn px-2 py-1 bg-[#2563eb] text-white' : 'col-btn px-2 py-1 hover:bg-slate-100 dark:hover:bg-slate-800';
+        });
+        $('edit-dot').className = state.editMode ? 'w-1.5 h-1.5 rounded-full bg-[#2563eb]' : 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        $('edit-btn-label').textContent = state.editMode ? 'Listo (Anotar)' : 'Editar Texto';
+        $('edit-banner').classList.toggle('hidden', !state.editMode);
+        $('format-strip').classList.toggle('hidden', !state.editMode);
+        $('doc-meta-tags').innerHTML = (doc.tags || []).map((t) => `<span class="px-1.5 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-[#2563eb] dark:text-blue-300 text-[9.5px] font-semibold">#${esc(t)}</span>`).join('');
+        $('doc-meta-words').textContent = `${(ce.textContent || '').trim().split(/\s+/).filter(Boolean).length} palabras`;
+
+        updateStats(); renderSidebarTags(); renderDocTree(); renderNotesDrawer();
+      }
+
+      function updateStats() {
+        const doc = getActiveDoc();
+        const ns = Object.values(doc?.notes || {});
+        const pct = getDocMastery(doc);
+        $('notes-badge-count').textContent = ns.length;
+        $('drawer-notes-count').textContent = ns.length;
+        $('drawer-stats-text').textContent = `${ns.filter((n) => n.mastered).length} de ${ns.length} dominadas`;
+        $('stat-mastery-pct').textContent = `${pct}%`;
+        $('stat-mastery-bar').style.width = `${pct}%`;
+        const st = state.stats[todayKey()] || { cycles: 0, minutes: 0 };
+        $('stat-cycles').textContent = st.cycles;
+        $('stat-minutes').textContent = st.minutes;
+      }
+
+      function syncContent() {
+        const doc = getActiveDoc(); if (!doc) return;
+        doc.content = $('doc-content').innerHTML;
+        doc.updatedAt = new Date().toISOString();
+        saveState();
+        $('doc-meta-words').textContent = `${($('doc-content').textContent || '').trim().split(/\s+/).filter(Boolean).length} palabras`;
+      }
+
+      function renderNotesDrawer() {
+        const doc = getActiveDoc();
+        const list = $('notes-drawer-list');
+        const q = $('notes-search-input').value.trim().toLowerCase();
+        list.innerHTML = '';
+        Object.entries(doc?.notes || {}).filter(([, n]) => {
+          if (notesFilter === 'dominadas' && !n.mastered) return false;
+          if (['amarillo', 'azul', 'verde', 'rojo', 'morado'].includes(notesFilter) && n.cat !== notesFilter) return false;
+          if (q && !`${n.term} ${n.definition}`.toLowerCase().includes(q)) return false;
+          return true;
+        }).forEach(([id, n]) => {
+          const card = document.createElement('div');
+          card.className = 'p-2 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] cursor-pointer hover:border-amber-400';
+          card.innerHTML = `
+            <div class="font-bold text-[11px] flex justify-between"><span>${esc(n.term)}</span><span class="text-[9.5px] opacity-70">${n.mastered ? '✓' : ''}</span></div>
+            <p class="text-[10.5px] text-[var(--text-muted)] line-clamp-2 ${state.selfEval ? 'sv-blur-text' : ''}">${esc(n.definition || '')}</p>
+          `;
+          card.onclick = () => {
+            const sp = $('doc-content').querySelector(`.sv-hl[data-note-id="${id}"]`);
+            if (sp) { sp.scrollIntoView({ behavior: 'smooth', block: 'center' }); sp.classList.add('sv-hl-pulse'); setTimeout(() => sp.classList.remove('sv-hl-pulse'), 1500); }
+          };
+          list.appendChild(card);
+        });
+      }
+
+      // =====================================================
+      // BLOQUES CLÍNICOS RÁPIDOS (BOTONES + ATAJOS "/")
+      // =====================================================
+      function insertClinicalBlock(type) {
+        const templates = {
+          alerta: `<div class="clinical-box cb-alerta"><b>⚠ Alerta Clínica / Prioridad de Enfermería:</b> Describe aquí el signo de alarma o acción inmediata.</div><p></p>`,
+          vigente: `<div class="clinical-box cb-vigente"><div class="cv-old"><b>✗ Antes / Desactualizado:</b> ...</div><div class="cv-new"><b>✓ Guía vigente:</b> ...</div></div><p></p>`,
+          dosis: `<div class="clinical-box cb-dosis"><b>💊 Fórmula / Cálculo / Dosis:</b> Escribe la dosis mg/kg o infusión.</div><p></p>`,
+          norma: `<div class="clinical-box cb-norma"><b>✓ Valor Normal / Parámetro:</b> Rango esperado por edad.</div><p></p>`,
+          tabla: `<table class="sv-table"><thead><tr><th>Parámetro</th><th>Valor</th><th>Observación</th></tr></thead><tbody><tr><td>...</td><td>...</td><td>...</td></tr><tr><td>...</td><td>...</td><td>...</td></tr></tbody></table><p></p>`
+        };
+        if (!state.editMode) { state.editMode = true; renderActiveDoc(); }
+        $('doc-content').focus();
+        document.execCommand('insertHTML', false, templates[type] || '');
+        syncContent();
+      }
+      document.querySelectorAll('.blk-btn').forEach((b) => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.onclick = () => insertClinicalBlock(b.dataset.blk); });
+
+      $('doc-content').addEventListener('keyup', (e) => {
+        if (e.key !== ' ' && e.key !== 'Enter') return;
+        const sel = window.getSelection();
+        if (!sel?.rangeCount) return;
+        const node = sel.anchorNode;
+        if (!node || node.nodeType !== 3) return;
+        const m = node.nodeValue.match(/^\/(alerta|vigente|dosis|norma|tabla)\s?$/i);
+        if (m) {
+          node.nodeValue = '';
+          insertClinicalBlock(m[1].toLowerCase());
+        }
+      });
+
+      // =====================================================
+      // NOTAS FLOTANTES + ADAPTACIÓN TÁCTIL + IMÁGENES
+      // =====================================================
+      const pop = $('note-popover');
+      function openPopover(id, x, y) {
+        const n = getActiveDoc().notes?.[id]; if (!n) return;
+        if (!Array.isArray(n.images)) n.images = [];
+        activeNoteId = id;
+        $('popover-term-input').value = n.term;
+        $('popover-textarea').value = n.definition || '';
+        $('btn-popover-mastered').textContent = n.mastered ? 'Dominada ✓' : 'Marcar ✓';
+        renderPopImgs(n);
+        pop.classList.remove('hidden');
+        if (window.innerWidth <= 768) {
+          pop.classList.add('mobile-sheet');
+        } else {
+          pop.classList.remove('mobile-sheet');
+          pop.style.left = Math.max(8, Math.min(x, window.innerWidth - 332)) + 'px';
+          pop.style.top = Math.max(8, Math.min(y, window.innerHeight - 300)) + 'px';
+        }
+      }
+      function renderPopImgs(n) {
+        const g = $('popover-images-grid'); g.innerHTML = '';
+        (n.images || []).forEach((im, i) => {
+          const d = document.createElement('div'); d.className = 'relative';
+          d.innerHTML = `<img src="${im.dataUrl}" class="w-full h-16 object-cover rounded cursor-zoom-in" /><button data-d="${i}" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-slate-900/80 text-white text-[9px]">×</button>`;
+          d.querySelector('img').onclick = () => { $('lightbox-img').src = im.dataUrl; $('lightbox-modal').classList.remove('hidden'); };
+          d.querySelector('[data-d]').onclick = () => { n.images.splice(i, 1); saveState(); renderPopImgs(n); };
+          g.appendChild(d);
+        });
+      }
+      $('doc-content').addEventListener('click', (e) => {
+        const hl = e.target.closest('.sv-hl'); if (!hl) return;
+        const r = hl.getBoundingClientRect();
+        openPopover(hl.dataset.noteId, r.left, r.bottom + 6);
+      });
+      $('doc-content').addEventListener('mouseup', () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !sel.toString().trim()) { $('floating-add-note').classList.add('hidden'); return; }
+        savedRange = sel.getRangeAt(0).cloneRange();
+        const r = savedRange.getBoundingClientRect();
+        const fa = $('floating-add-note');
+        fa.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 220)) + 'px';
+        fa.style.top = Math.max(8, r.top - 34) + 'px';
+        fa.classList.remove('hidden');
+      });
+      function addNote(cat = 'amarillo') {
+        if (!savedRange) return;
+        const txt = savedRange.toString().trim(); if (!txt) return;
+        const id = 'n-' + Date.now();
+        const sp = document.createElement('span'); sp.className = 'sv-hl'; sp.dataset.noteId = id; sp.dataset.cat = cat; sp.textContent = txt;
+        try { savedRange.deleteContents(); savedRange.insertNode(sp); } catch { return; }
+        getActiveDoc().notes[id] = { term: txt, definition: '', cat, mastered: false, images: [] };
+        syncContent(); updateStats(); renderNotesDrawer(); $('floating-add-note').classList.add('hidden'); savedRange = null;
+        const r = sp.getBoundingClientRect(); openPopover(id, r.left, r.bottom + 6);
+      }
+      $('floating-add-note').addEventListener('mousedown', (e) => e.preventDefault());
+      $('floating-add-note-btn').onclick = () => addNote('amarillo');
+      document.querySelectorAll('.qcat-dot').forEach((b) => b.onclick = () => addNote(b.dataset.qcat));
+      $('fmt-add-note').addEventListener('mousedown', (e) => e.preventDefault());
+      $('fmt-add-note').onclick = () => addNote('amarillo');
+      $('popover-term-input').oninput = (e) => { if (activeNoteId) { getActiveDoc().notes[activeNoteId].term = e.target.value; saveState(); renderNotesDrawer(); } };
+      $('popover-textarea').oninput = (e) => { if (activeNoteId) { getActiveDoc().notes[activeNoteId].definition = e.target.value; saveState(); renderNotesDrawer(); } };
+      $('btn-popover-mastered').onclick = () => {
+        const n = getActiveDoc().notes?.[activeNoteId]; if (!n) return;
+        n.mastered = !n.mastered; saveState(); updateStats(); renderDocTree(); renderNotesDrawer();
+        $('btn-popover-mastered').textContent = n.mastered ? 'Dominada ✓' : 'Marcar ✓';
+      };
+      $('btn-popover-delete').onclick = () => {
+        if (!activeNoteId) return;
+        const sp = $('doc-content').querySelector(`.sv-hl[data-note-id="${activeNoteId}"]`);
+        if (sp) sp.replaceWith(document.createTextNode(sp.textContent));
+        delete getActiveDoc().notes[activeNoteId];
+        syncContent(); updateStats(); renderNotesDrawer(); pop.classList.add('hidden');
+      };
+      $('btn-popover-done').onclick = () => pop.classList.add('hidden');
+      $('btn-close-popover').onclick = () => pop.classList.add('hidden');
+      $('btn-popover-img').onclick = () => $('input-popover-img').click();
+      $('input-popover-img').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f || !activeNoteId) return;
+        const { dataUrl, kb } = await compressImageFile(f, 700, 0.72);
+        getActiveDoc().notes[activeNoteId].images.push({ id: 'im-' + Date.now(), dataUrl });
+        saveState(); renderPopImgs(getActiveDoc().notes[activeNoteId]); showToast(`Imagen adjunta (${kb} KB)`);
+      };
+      pop.addEventListener('paste', async (e) => {
+        const it = Array.from(e.clipboardData?.items || []).find((i) => i.type.startsWith('image/'));
+        if (!it || !activeNoteId) return;
+        e.preventDefault();
+        const { dataUrl } = await compressImageFile(it.getAsFile(), 700, 0.72);
+        getActiveDoc().notes[activeNoteId].images.push({ id: 'im-' + Date.now(), dataUrl });
+        saveState(); renderPopImgs(getActiveDoc().notes[activeNoteId]); showToast('Imagen pegada en nota');
+      });
+
+      // Pegar imagen en documento principal
+      $('doc-content').addEventListener('paste', async (e) => {
+        const it = Array.from(e.clipboardData?.items || []).find((i) => i.type.startsWith('image/'));
+        if (!it) return;
+        e.preventDefault();
+        const { dataUrl } = await compressImageFile(it.getAsFile(), 960, 0.74);
+        const fig = document.createElement('figure'); fig.className = 'doc-img-wrap'; fig.dataset.w = '75'; fig.setAttribute('contenteditable', 'false');
+        fig.innerHTML = `<img src="${dataUrl}" /><figcaption contenteditable="true" data-placeholder="Pie de foto..."></figcaption>`;
+        $('doc-content').appendChild(fig); syncContent(); showToast('Imagen insertada');
+      });
+      $('fmt-insert-img').addEventListener('mousedown', (e) => e.preventDefault());
+      $('fmt-insert-img').onclick = () => $('input-doc-img').click();
+      $('input-doc-img').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const { dataUrl } = await compressImageFile(f, 960, 0.74);
+        const fig = document.createElement('figure'); fig.className = 'doc-img-wrap'; fig.dataset.w = '75'; fig.setAttribute('contenteditable', 'false');
+        fig.innerHTML = `<img src="${dataUrl}" /><figcaption contenteditable="true" data-placeholder="Pie de foto..."></figcaption>`;
+        $('doc-content').appendChild(fig); syncContent();
+      };
+
+      // =====================================================
+      // FASE 1: PALETA DE COMANDOS CTRL+K
+      // =====================================================
+      let cmdItems = [], cmdIdx = 0;
+      function buildCmdList(q) {
+        q = q.toLowerCase();
+        const list = [];
+        state.docs.forEach((d) => {
+          const fld = state.folders.find((f) => f.id === d.folderId)?.name || 'Sin carpeta';
+          if (`${d.title} ${fld}`.toLowerCase().includes(q)) list.push({ label: `📄 ${d.title}`, sub: `${fld} · ${getDocMastery(d)}%`, run: () => { state.activeDocId = d.id; saveState(); renderActiveDoc(); } });
+          Object.entries(d.notes || {}).forEach(([nid, n]) => {
+            if (`${n.term} ${n.definition}`.toLowerCase().includes(q)) list.push({ label: `🟡 ${n.term}`, sub: d.title, run: () => { state.activeDocId = d.id; saveState(); renderActiveDoc(); setTimeout(() => { const sp = $('doc-content').querySelector(`.sv-hl[data-note-id="${nid}"]`); if (sp) { sp.scrollIntoView({ behavior: 'smooth', block: 'center' }); const r = sp.getBoundingClientRect(); openPopover(nid, r.left, r.bottom + 6); } }, 80); } });
+          });
+        });
+        [
+          { label: '➕ Nueva nota', run: () => $('btn-new-doc').click() },
+          { label: '📁 Nueva carpeta', run: () => $('btn-new-folder').click() },
+          { label: '📑 Pantalla dividida PDF', run: () => $('btn-toggle-split').click() },
+          { label: '✨ Organizar texto', run: () => $('btn-open-organizer').click() },
+          { label: '🔊 Leer en voz alta (TTS)', run: () => $('tts-bar').classList.remove('hidden') },
+          { label: '🧠 Flashcards / Quiz', run: () => openFC() },
+          { label: '⬇ Descargar PDF', run: () => $('pdf-modal').classList.remove('hidden') },
+          { label: '☁️ Sincronizar Google Drive', run: () => $('eco-open-drive').click() },
+          { label: '📲 Kit PWA GitHub Pages', run: () => $('eco-open-pwa').click() },
+          { label: '🗑 Papelera 30 días', run: () => $('btn-open-trash').click() },
+          { label: '🕘 Historial de versiones', run: () => openHistoryModal() },
+          { label: '☾ Cambiar tema Claro/Oscuro', run: () => $('btn-theme').click() },
+        ].forEach((a) => { if (a.label.toLowerCase().includes(q)) list.push({ label: a.label, sub: 'Acción', run: a.run }); });
+        cmdItems = list.slice(0, 18); cmdIdx = 0; renderCmdResults();
+      }
+      function renderCmdResults() {
+        const box = $('cmd-results'); box.innerHTML = '';
+        cmdItems.forEach((it, i) => {
+          const d = document.createElement('button');
+          d.className = `w-full text-left px-3 py-2 rounded-lg flex justify-between items-center ${i === cmdIdx ? 'bg-blue-50 dark:bg-blue-950/60 text-[#2563eb]' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+          d.innerHTML = `<span class="font-semibold truncate">${esc(it.label)}</span><span class="text-[10px] text-[var(--text-muted)] shrink-0 ml-2">${esc(it.sub || '')}</span>`;
+          d.onclick = () => { $('cmd-modal').classList.add('hidden'); it.run(); };
+          box.appendChild(d);
+        });
+      }
+      const openCmd = () => { $('cmd-modal').classList.remove('hidden'); $('cmd-input').value = ''; buildCmdList(''); $('cmd-input').focus(); };
+      $('btn-open-cmd').onclick = openCmd;
+      $('cmd-input').oninput = (e) => buildCmdList(e.target.value);
+      $('cmd-input').onkeydown = (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, cmdItems.length); renderCmdResults(); }
+        if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + cmdItems.length) % Math.max(1, cmdItems.length); renderCmdResults(); }
+        if (e.key === 'Enter' && cmdItems[cmdIdx]) { $('cmd-modal').classList.add('hidden'); cmdItems[cmdIdx].run(); }
+      };
+
+      // =====================================================
+      // FASE 1: HISTORIAL DE VERSIONES Y PAPELERA
+      // =====================================================
+      async function openHistoryModal() {
+        $('history-modal').classList.remove('hidden');
+        const doc = getActiveDoc();
+        const box = $('history-list');
+        try {
+          const snaps = (await StudyVaultDB.getAll('snapshots')).filter((s) => s.docId === doc.id).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          box.innerHTML = snaps.length ? '' : '<div class="text-center py-6 text-[var(--text-muted)]">Aún no hay versiones guardadas para este documento.</div>';
+          snaps.forEach((s) => {
+            const row = document.createElement('div');
+            row.className = 'p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] flex justify-between items-center gap-2';
+            row.innerHTML = `<div><div class="font-bold">${esc(s.reason)}</div><div class="text-[10px] text-[var(--text-muted)]">${new Date(s.createdAt).toLocaleString('es-ES')} · ${s.words} palabras</div></div><button class="px-2.5 py-1 rounded bg-[#2563eb] text-white font-bold">Restaurar</button>`;
+            row.querySelector('button').onclick = async () => {
+              await saveSnapshot(doc, 'Respaldo previo a restaurar');
+              doc.content = s.content; doc.notes = s.notes; doc.updatedAt = new Date().toISOString();
+              saveState(); renderActiveDoc(); $('history-modal').classList.add('hidden'); showToast('Versión restaurada');
+            };
+            box.appendChild(row);
+          });
+        } catch { box.innerHTML = '<div class="text-rose-500">IndexedDB no disponible.</div>'; }
+      }
+      $('btn-doc-history').onclick = openHistoryModal;
+      $('eco-open-history').onclick = () => { $('ecosystem-dropdown').classList.add('hidden'); openHistoryModal(); };
+      $('btn-close-history').onclick = () => $('history-modal').classList.add('hidden');
+      $('btn-save-snapshot-now').onclick = async () => { await saveSnapshot(getActiveDoc(), 'Manual'); showToast('Versión guardada'); openHistoryModal(); };
+
+      function openTrashModal() {
+        $('trash-modal').classList.remove('hidden');
+        const box = $('trash-list');
+        box.innerHTML = state.trash.length ? '' : '<div class="text-center py-6 text-[var(--text-muted)]">La papelera está vacía.</div>';
+        state.trash.forEach((t) => {
+          const daysLeft = Math.max(0, 30 - Math.floor((Date.now() - new Date(t.deletedAt).getTime()) / 86400000));
+          const row = document.createElement('div');
+          row.className = 'p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] flex justify-between items-center gap-2';
+          row.innerHTML = `<div class="min-w-0"><div class="font-bold truncate">${esc(t.title)}</div><div class="text-[10px] text-[var(--text-muted)]">${daysLeft} días restantes</div></div><div class="flex gap-1"><button data-r="1" class="px-2 py-1 rounded bg-emerald-600 text-white font-bold">Restaurar</button><button data-d="1" class="px-2 py-1 rounded border border-rose-300 text-rose-600 font-bold">✕</button></div>`;
+          row.querySelector('[data-r]').onclick = () => { const copy = { ...t }; delete copy.deletedAt; state.docs.unshift(copy); state.trash = state.trash.filter((x) => x.id !== t.id); saveState(); renderActiveDoc(); openTrashModal(); showToast('Documento restaurado'); };
+          row.querySelector('[data-d]').onclick = () => { state.trash = state.trash.filter((x) => x.id !== t.id); saveState(); renderDocTree(); openTrashModal(); };
+          box.appendChild(row);
+        });
+      }
+      $('btn-open-trash').onclick = openTrashModal;
+      $('eco-open-trash').onclick = () => { $('ecosystem-dropdown').classList.add('hidden'); openTrashModal(); };
+      $('btn-close-trash').onclick = () => $('trash-modal').classList.add('hidden');
+      $('btn-empty-trash').onclick = () => { state.trash = []; saveState(); renderDocTree(); openTrashModal(); showToast('Papelera vaciada'); };
+
+      // =====================================================
+      // FASE 1: AUTO-ORGANIZADOR CON 3 PRESETS
+      // =====================================================
+      let orgPreset = 'estandar';
+      function runOrganizer(raw) {
+        let t = String(raw || '').replace(/\r\n/g, '\n');
+        if (orgPreset === 'notebooklm') {
+          t = t.replace(/\[\d+(?:\s*[-,]\s*\d+)*\]/g, '');
+        }
+        const lines = t.split('\n');
+        const out = [];
+        let tableBuf = [];
+        const flushTable = () => {
+          if (!tableBuf.length) return;
+          const rows = tableBuf.filter((l) => !/^\|?\s*[-:]+\s*\|/.test(l)).map((l) => l.replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+          if (rows.length) {
+            out.push(`<table class="sv-table"><thead><tr>${rows[0].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`);
+          }
+          tableBuf = [];
+        };
+        const inlineFmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+        const newNotes = {};
+        const doExtract = $('org-opt-extract').checked;
+        const doAlerts = $('org-opt-alerts').checked;
+
+        for (const rawLine of lines) {
+          const l = rawLine.trim();
+          if (!l) { flushTable(); continue; }
+          if (l.includes('|') && (orgPreset === 'notebooklm' || l.startsWith('|'))) { tableBuf.push(l); continue; }
+          flushTable();
+          if (/^---+$/.test(l)) { out.push('<hr class="my-2 border-[var(--border)]"/>'); continue; }
+          if (/^#{1,3}\s+/.test(l) || (/^[A-ZÁÉÍÓÚÑ0-9\s().,-]{6,65}$/.test(l) && l === l.toUpperCase())) {
+            out.push(`<h2 class="text-[1.06em] font-extrabold text-[#2563eb] dark:text-blue-400 border-b border-blue-200 dark:border-blue-900 pb-0.5 mt-2 mb-1">${esc(l.replace(/^#{1,3}\s+/, ''))}</h2>`);
+            continue;
+          }
+          if (doAlerts && /(ALERTA|URGENTE|SIGNOS DE ALARMA|PELIGRO)/i.test(l)) {
+            out.push(`<div class="clinical-box cb-alerta">${inlineFmt(l)}</div>`); continue;
+          }
+          const pair = l.match(/^([•\-*]\s*)?([^:]{2,42}):\s+(.+)$/);
+          if (pair) {
+            const term = pair[2].trim(), def = pair[3].trim();
+            if (doExtract && def.length >= 25) {
+              const nid = 'org-' + Date.now() + '-' + Object.keys(newNotes).length;
+              newNotes[nid] = { term, definition: def, cat: 'amarillo', mastered: false, images: [] };
+              out.push(`<p class="mb-1"><span class="sv-hl" data-note-id="${nid}" data-cat="amarillo">${esc(term)}</span></p>`);
+            } else {
+              out.push(`<p class="mb-1"><b>${esc(term)}:</b> ${inlineFmt(def)}</p>`);
+            }
+            continue;
+          }
+          if (/^[•\-*]\s+/.test(l)) { out.push(`<li class="ml-4 list-disc">${inlineFmt(l.replace(/^[•\-*]\s+/, ''))}</li>`); continue; }
+          out.push(`<p class="mb-1">${inlineFmt(l)}</p>`);
+        }
+        flushTable();
+        return { html: `<div class="sv-block">${out.join('')}</div>`, newNotes };
+      }
+      const refreshOrg = () => { $('org-preview').innerHTML = runOrganizer($('org-input').value).html; };
+      $('btn-open-organizer').onclick = () => { $('org-input').value = $('doc-content').innerText; refreshOrg(); $('organizer-modal').classList.remove('hidden'); };
+      $('btn-close-organizer').onclick = () => $('organizer-modal').classList.add('hidden');
+      $('org-input').oninput = refreshOrg;
+      $('org-opt-extract').onchange = refreshOrg;
+      $('org-opt-alerts').onchange = refreshOrg;
+      document.querySelectorAll('.org-preset').forEach((b) => b.onclick = () => {
+        orgPreset = b.dataset.preset;
+        document.querySelectorAll('.org-preset').forEach((x) => { x.className = x === b ? 'org-preset px-2.5 py-1 rounded-full bg-[#2563eb] text-white font-semibold' : 'org-preset px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold'; });
+        refreshOrg();
+      });
+      $('org-btn-apply').onclick = async () => {
+        const doc = getActiveDoc();
+        await saveSnapshot(doc, 'Antes de Organizar');
+        lastOrgSnapshot = { content: doc.content, notes: JSON.parse(JSON.stringify(doc.notes)) };
+        const { html, newNotes } = runOrganizer($('org-input').value);
+        doc.content = html; doc.notes = { ...doc.notes, ...newNotes }; doc.updatedAt = new Date().toISOString();
+        saveState(); renderActiveDoc(); $('organizer-modal').classList.add('hidden');
+        $('btn-undo-org').classList.remove('hidden');
+        showToast('Organizado (snapshot guardado)');
+      };
+      $('btn-undo-org').onclick = () => {
+        if (!lastOrgSnapshot) return;
+        const doc = getActiveDoc(); doc.content = lastOrgSnapshot.content; doc.notes = lastOrgSnapshot.notes;
+        lastOrgSnapshot = null; $('btn-undo-org').classList.add('hidden');
+        saveState(); renderActiveDoc(); showToast('Cambios revertidos');
+      };
+      $('org-btn-new').onclick = () => {
+        const { html, newNotes } = runOrganizer($('org-input').value);
+        const nd = { id: 'doc-' + Date.now(), folderId: state.folders[0]?.id || '', title: 'Nota Organizada', tags: [], columns: 2, updatedAt: new Date().toISOString(), content: html, notes: newNotes };
+        state.docs.unshift(nd); state.activeDocId = nd.id; saveState(); renderActiveDoc(); $('organizer-modal').classList.add('hidden'); showToast('Nueva nota creada');
+      };
+
+      // =====================================================
+      // FASE 3: KIT PWA PARA GITHUB PAGES (.ZIP)
+      // =====================================================
+      function genIconBlob(size) {
+        return new Promise((res) => {
+          const c = document.createElement('canvas'); c.width = size; c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#2563eb'; ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = '#ffffff'; ctx.font = `bold ${Math.round(size * 0.42)}px Inter, Arial, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('SV', size / 2, size / 2);
+          c.toBlob(res, 'image/png');
+        });
+      }
+      const MANIFEST_STR = JSON.stringify({
+        name: 'StudyVault — Centro de Estudio Compacto', short_name: 'StudyVault',
+        start_url: './index.html', display: 'standalone', background_color: '#f4f6f9', theme_color: '#2563eb',
+        icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }]
+      }, null, 2);
+      const SW_STR = `const CACHE='studyvault-v1';const ASSETS=['./','./index.html','./manifest.json'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return res;}).catch(()=>caches.match('./index.html'))));});`;
+      const GUIDE_STR = `# Instalar StudyVault como PWA en GitHub Pages\n1. Crea un repositorio público en GitHub.\n2. Sube este index.html junto con manifest.json, sw.js, icon-192.png e icon-512.png.\n3. Ve a Settings > Pages y activa "Deploy from branch" (main / root).\n4. Abre la URL https://TUUSUARIO.github.io/TUREPO/ en Chrome, Edge o Safari.\n5. Pulsa "Instalar app" (Windows) o "Agregar a pantalla de inicio" (iPad/iPhone/Android).`;
+
+      function dlText(name, txt) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = name; a.click(); }
+      $('eco-open-pwa').onclick = () => {
+        $('ecosystem-dropdown').classList.add('hidden');
+        const isHttps = location.protocol === 'https:' || location.hostname === 'localhost';
+        $('pwa-env-badge').textContent = isHttps ? '✅ Ejecutándose sobre HTTPS — Instalable como PWA' : 'ℹ️ Ejecutándose como archivo local / preview (sube el kit a GitHub Pages para instalar)';
+        $('pwa-modal').classList.remove('hidden');
+      };
+      $('btn-close-pwa').onclick = () => $('pwa-modal').classList.add('hidden');
+      $('btn-dl-manifest').onclick = () => dlText('manifest.json', MANIFEST_STR);
+      $('btn-dl-sw').onclick = () => dlText('sw.js', SW_STR);
+      $('btn-dl-pwa-zip').onclick = async () => {
+        if (window.JSZip) {
+          const zip = new JSZip();
+          zip.file('manifest.json', MANIFEST_STR);
+          zip.file('sw.js', SW_STR);
+          zip.file('INSTRUCCIONES-GITHUB-PAGES.md', GUIDE_STR);
+          zip.file('icon-192.png', await genIconBlob(192));
+          zip.file('icon-512.png', await genIconBlob(512));
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'StudyVault-Kit-PWA.zip'; a.click();
+          showToast('Kit PWA (.zip) descargado');
+        } else {
+          dlText('manifest.json', MANIFEST_STR); dlText('sw.js', SW_STR); dlText('INSTRUCCIONES-GITHUB-PAGES.md', GUIDE_STR);
+        }
+      };
+
+      // =====================================================
+      // FASE 3: PANTALLA DIVIDIDA CON VISOR PDF
+      // =====================================================
+      async function renderPdfPage() {
+        if (!pdfv.doc) return;
+        const page = await pdfv.doc.getPage(pdfv.page);
+        const vp = page.getViewport({ scale: pdfv.scale, rotation: pdfv.rotation });
+        const c = $('pdfv-canvas'); c.width = vp.width; c.height = vp.height;
+        await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        $('pdfv-page-num').value = pdfv.page;
+        $('pdfv-page-count').textContent = `/ ${pdfv.doc.numPages}`;
+        $('pdfv-empty').classList.add('hidden');
+        $('pdfv-canvas-wrap').classList.remove('hidden');
+      }
+      $('btn-toggle-split').onclick = () => {
+        const show = $('pdf-split-pane').classList.contains('hidden');
+        $('pdf-split-pane').classList.toggle('hidden', !show);
+        $('pdf-split-pane').classList.toggle('flex', show);
+        $('split-resizer').classList.toggle('hidden', !show || window.innerWidth <= 768);
+        $('mobile-split-tabs').classList.toggle('hidden', !show || window.innerWidth > 768);
+      };
+      $('pdfv-close').onclick = () => { $('pdf-split-pane').classList.add('hidden'); $('pdf-split-pane').classList.remove('flex'); $('split-resizer').classList.add('hidden'); $('mobile-split-tabs').classList.add('hidden'); };
+      $('pdfv-btn-load').onclick = () => $('pdfv-input-file').click();
+      $('pdfv-input-file').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f || !window.pdfjsLib) return;
+        pdfv.doc = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+        pdfv.page = 1; renderPdfPage();
+      };
+      $('pdfv-prev').onclick = () => { if (pdfv.doc && pdfv.page > 1) { pdfv.page--; renderPdfPage(); } };
+      $('pdfv-next').onclick = () => { if (pdfv.doc && pdfv.page < pdfv.doc.numPages) { pdfv.page++; renderPdfPage(); } };
+      $('pdfv-zoom-in').onclick = () => { pdfv.scale = Math.min(3, pdfv.scale + 0.2); renderPdfPage(); };
+      $('pdfv-zoom-out').onclick = () => { pdfv.scale = Math.max(0.5, pdfv.scale - 0.2); renderPdfPage(); };
+      $('pdfv-rotate').onclick = () => { pdfv.rotation = (pdfv.rotation + 90) % 360; renderPdfPage(); };
+      $('pdfv-send-text').onclick = async () => {
+        if (!pdfv.doc) return;
+        const page = await pdfv.doc.getPage(pdfv.page);
+        const tc = await page.getTextContent();
+        const txt = tc.items.map((i) => i.str).join(' ');
+        getActiveDoc().content += `<p class="mb-1"><b>[PDF Pág. ${pdfv.page}]</b> ${esc(txt)}</p>`;
+        saveState(); renderActiveDoc(); showToast(`Texto de página ${pdfv.page} enviado`);
+      };
+      $('pdfv-tab-local').onclick = () => { $('pdfv-drive-bar').classList.add('hidden'); $('pdfv-drive-frame').classList.add('hidden'); $('pdfv-local-view').classList.remove('hidden'); };
+      $('pdfv-tab-drive').onclick = () => { $('pdfv-drive-bar').classList.remove('hidden'); $('pdfv-drive-frame').classList.remove('hidden'); $('pdfv-local-view').classList.add('hidden'); };
+      $('pdfv-drive-go').onclick = () => {
+        const m = $('pdfv-drive-url').value.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m) $('pdfv-drive-frame').src = `https://drive.google.com/file/d/${m[1]}/preview`;
+        else showToast('Enlace de Drive inválido');
+      };
+      $('pdfv-swap').onclick = () => { $('split-wrapper').classList.toggle('flex-row-reverse'); };
+
+      // Separador arrastrable
+      (() => {
+        const r = $('split-resizer'), pane = $('pdf-split-pane');
+        let drag = false;
+        r.onmousedown = () => { drag = true; r.classList.add('dragging'); };
+        document.addEventListener('mousemove', (e) => { if (!drag) return; const w = Math.max(25, Math.min(75, (e.clientX / window.innerWidth) * 100)); pane.style.width = w + '%'; });
+        document.addEventListener('mouseup', () => { drag = false; r.classList.remove('dragging'); });
+      })();
+
+      // =====================================================
+      // FASE 3: LECTURA EN VOZ ALTA (WEB SPEECH API TTS)
+      // =====================================================
+      const loadVoices = () => {
+        if (!('speechSynthesis' in window)) return;
+        const vs = speechSynthesis.getVoices().sort((a, b) => (b.lang.startsWith('es') ? 1 : 0) - (a.lang.startsWith('es') ? 1 : 0));
+        $('tts-voice').innerHTML = vs.map((v) => `<option value="${esc(v.name)}">${esc(v.name)} (${v.lang})</option>`).join('');
+      };
+      if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+      function speakText(text) {
+        if (!('speechSynthesis' in window)) return showToast('Tu navegador no soporta voz TTS');
+        speechSynthesis.cancel();
+        const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+        const voiceName = $('tts-voice').value;
+        const voice = speechSynthesis.getVoices().find((v) => v.name === voiceName);
+        const rate = Number($('tts-rate').value) || 1;
+        chunks.forEach((ch) => {
+          const u = new SpeechSynthesisUtterance(ch.trim());
+          u.lang = voice?.lang || 'es-CO'; u.rate = rate; if (voice) u.voice = voice;
+          speechSynthesis.speak(u);
+        });
+      }
+      $('opt-open-tts').onclick = () => { $('study-dropdown').classList.add('hidden'); $('tts-bar').classList.remove('hidden'); };
+      $('btn-doc-tts').onclick = () => { $('tts-bar').classList.remove('hidden'); speakText($('doc-content').innerText); };
+      $('tts-btn-play').onclick = () => {
+        const sc = $('tts-scope').value;
+        if (sc === 'selection') speakText(window.getSelection().toString() || 'No hay texto seleccionado');
+        else if (sc === 'glossary') speakText(Object.values(getActiveDoc().notes || {}).map((n) => `${n.term}: ${n.definition}`).join('. '));
+        else speakText($('doc-content').innerText);
+      };
+      $('tts-btn-stop').onclick = () => window.speechSynthesis?.cancel();
+      $('tts-btn-close').onclick = () => { window.speechSynthesis?.cancel(); $('tts-bar').classList.add('hidden'); };
+      $('popover-btn-tts').onclick = () => { const n = getActiveDoc().notes?.[activeNoteId]; if (n) speakText(`${n.term}. ${n.definition}`); };
+      $('fc-btn-tts').onclick = (e) => { e.stopPropagation(); const it = fc.list[fc.idx]; if (it) speakText(`${it.term}. ${it.definition}`); };
+
+      // =====================================================
+      // FASE 3: SINCRONIZACIÓN GOOGLE DRIVE (appDataFolder)
+      // =====================================================
+      $('eco-open-drive').onclick = () => {
+        $('ecosystem-dropdown').classList.add('hidden');
+        $('sync-client-id').value = state.gapi.clientId || '';
+        $('sync-api-key').value = state.gapi.apiKey || '';
+        $('drive-sync-status').textContent = state.gapi.clientId ? (driveAccessToken ? 'Estado: Conectado a Google Drive' : 'Estado: Client ID listo (desconectado)') : 'Estado: Solo local (sin OAuth Client ID)';
+        $('drive-sync-modal').classList.remove('hidden');
+      };
+      $('btn-close-drive-sync').onclick = () => $('drive-sync-modal').classList.add('hidden');
+      $('btn-save-sync-creds').onclick = () => { state.gapi.clientId = $('sync-client-id').value.trim(); state.gapi.apiKey = $('sync-api-key').value.trim(); saveState(); showToast('Credenciales guardadas'); };
+      $('btn-drive-connect').onclick = () => {
+        if (!state.gapi.clientId) return showToast('Ingresa primero tu OAuth Client ID');
+        const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client';
+        sc.onload = () => {
+          const tc = google.accounts.oauth2.initTokenClient({
+            client_id: state.gapi.clientId, scope: 'https://www.googleapis.com/auth/drive.appdata',
+            callback: (r) => {
+              if (r.access_token) {
+                driveAccessToken = r.access_token;
+                $('drive-sync-status').textContent = 'Estado: Conectado a Google Drive';
+                $('eco-status-dot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+                $('eco-drive-badge').textContent = 'Conectado';
+                $('drive-actions-wrap').classList.remove('hidden');
+                $('btn-drive-disconnect').classList.remove('hidden');
+              }
+            }
+          });
+          tc.requestAccessToken();
+        };
+        sc.onerror = () => showToast('Sin conexión para cargar Google Identity');
+        document.head.appendChild(sc);
+      };
+      $('btn-drive-disconnect').onclick = () => { driveAccessToken = null; $('drive-actions-wrap').classList.add('hidden'); $('btn-drive-disconnect').classList.add('hidden'); $('eco-status-dot').className = 'w-2 h-2 rounded-full bg-slate-400'; $('eco-drive-badge').textContent = 'Local'; };
+      $('btn-drive-push').onclick = async () => {
+        if (!driveAccessToken) return;
+        const meta = { name: 'studyvault_sync.json', parents: ['appDataFolder'] };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+        form.append('file', new Blob([JSON.stringify(state)], { type: 'application/json' }));
+        try {
+          await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', { method: 'POST', headers: { Authorization: `Bearer ${driveAccessToken}` }, body: form });
+          state.lastBackupAt = Date.now(); saveState(); showToast('Sincronizado en Google Drive');
+        } catch { showToast('Error al subir a Drive'); }
+      };
+      $('btn-drive-pull').onclick = async () => {
+        if (!driveAccessToken) return;
+        try {
+          const res = await fetch("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='studyvault_sync.json'", { headers: { Authorization: `Bearer ${driveAccessToken}` } });
+          const data = await res.json();
+          if (!data.files?.length) return showToast('No hay copia en la nube todavía');
+          const fRes = await fetch(`https://www.googleapis.com/drive/v3/files/${data.files[0].id}?alt=media`, { headers: { Authorization: `Bearer ${driveAccessToken}` } });
+          const remote = await fRes.json();
+          if (Array.isArray(remote.docs)) { state.docs = remote.docs; state.folders = remote.folders || state.folders; state.lastBackupAt = Date.now(); saveState(); renderActiveDoc(); showToast('Copia de la nube descargada'); }
+        } catch { showToast('Error al descargar de Drive'); }
+      };
+
+      // =====================================================
+      // FASE 1: MONITOR ALMACENAMIENTO INDEXEDDB
+      // =====================================================
+      $('eco-open-storage').onclick = async () => {
+        $('ecosystem-dropdown').classList.add('hidden');
+        $('storage-modal').classList.remove('hidden');
+        let snaps = 0, imgs = 0;
+        try { snaps = (await StudyVaultDB.getAll('snapshots')).length; } catch {}
+        state.docs.forEach((d) => { imgs += (d.content.match(/<img/gi) || []).length + Object.values(d.notes || {}).reduce((s, n) => s + (n.images?.length || 0), 0); });
+        const bytes = new Blob([JSON.stringify(state)]).size;
+        $('storage-stats-grid').innerHTML = `
+          <div class="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-lg font-extrabold">${state.docs.length}</div><div>Documentos</div></div>
+          <div class="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-lg font-extrabold">${imgs}</div><div>Imágenes</div></div>
+          <div class="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-lg font-extrabold">${snaps}</div><div>Snapshots</div></div>
+          <div class="p-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)]"><div class="text-lg font-extrabold">${Math.round(bytes / 1024)} KB</div><div>LocalStorage</div></div>
+        `;
+      };
+      $('btn-close-storage').onclick = () => $('storage-modal').classList.add('hidden');
+      $('btn-prune-snaps').onclick = async () => {
+        const all = await StudyVaultDB.getAll('snapshots');
+        for (const s of all) await StudyVaultDB.del('snapshots', s.id);
+        showToast('Snapshots eliminados'); $('eco-open-storage').click();
+      };
+      $('btn-recompress-imgs').onclick = () => showToast('Imágenes ya optimizadas a JPEG 72%');
+
+      // =====================================================
+      // PDF DUAL (VECTORIAL jsPDF + HD AUTO-FALLBACK)
+      // =====================================================
+      const pdfSafe = (s) => String(s || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/⁺/g, '+').replace(/[^\x00-\xFF]/g, '');
+      $('btn-pdf-trigger').onclick = () => $('pdf-modal').classList.remove('hidden');
+      $('btn-close-pdf-modal').onclick = () => $('pdf-modal').classList.add('hidden');
+      $('btn-print-fallback').onclick = () => {
+        const d = getActiveDoc(), pa = $('print-area');
+        pa.innerHTML = `<div style="font-family:Inter,sans-serif;"><h1>${esc(d.title)}</h1><div style="column-count:${d.columns || 2};column-gap:14px;font-size:10px;">${d.content}</div></div>`;
+        pa.classList.remove('hidden'); window.print(); setTimeout(() => pa.classList.add('hidden'), 300);
+      };
+      $('btn-generate-pdf').onclick = async () => {
+        const doc = getActiveDoc();
+        const cols = $('pdf-cols').value === 'current' ? (doc.columns || 2) : Number($('pdf-cols').value);
+        const { jsPDF } = window.jspdf || {};
+        if (!jsPDF) return showToast('Librería jsPDF no disponible');
+        const pdf = new jsPDF({ unit: 'mm', format: $('pdf-paper').value });
+        const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+        const m = 10, gap = 5, cw = (pw - m * 2 - gap * (cols - 1)) / cols;
+        let col = 0, y = 20;
+        pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.text(pdfSafe(doc.title), m, 11);
+        pdf.setDrawColor(37, 99, 235); pdf.line(m, 14, pw - m, 14);
+        pdf.setFont('helvetica', 'normal'); pdf.setFontSize(7.8);
+        const lines = pdf.splitTextToSize(pdfSafe($('doc-content').innerText), cw);
+        lines.forEach((l) => {
+          if (y > ph - 12) { if (col + 1 < cols) { col++; y = 20; } else { pdf.addPage(); col = 0; y = 18; } }
+          pdf.text(l, m + col * (cw + gap), y); y += 3.6;
+        });
+        if ($('pdf-chk-glossary').checked && Object.keys(doc.notes || {}).length) {
+          pdf.addPage(); y = 18; col = 0;
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(11); pdf.text('Anexo: Glosario y Notas', m, 11);
+          pdf.setFontSize(7.4);
+          Object.values(doc.notes).forEach((n) => {
+            const gcw = (pw - m * 2 - gap) / 2;
+            const ls = pdf.splitTextToSize(pdfSafe(`${n.term}: ${n.definition}`), gcw);
+            if (y + ls.length * 3.5 > ph - 12) { if (col === 0) { col = 1; y = 18; } else { pdf.addPage(); col = 0; y = 18; } }
+            pdf.setFont('helvetica', 'normal'); ls.forEach((l) => { pdf.text(l, m + col * (gcw + gap), y); y += 3.4; }); y += 2;
+          });
+        }
+        pdf.save(`${slug(doc.title)}.pdf`);
+        $('pdf-modal').classList.add('hidden');
+        showToast('PDF descargado correctamente');
+      };
+
+      // =====================================================
+      // POMODORO, FLASHCARDS, QUIZ, BUSCADOR Y EVENTOS
+      // =====================================================
+      const fmtT = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      function updPomo() {
+        $('pomo-pill-time').textContent = fmtT(pomo.sec); $('pomo-display-time').textContent = fmtT(pomo.sec);
+        $('pomo-ring').setAttribute('stroke-dashoffset', String(326.7 * (1 - pomo.sec / pomo.total)));
+        $('pomo-btn-start').textContent = pomo.running ? 'Pausar' : 'Iniciar'; $('pomo-pill-play').textContent = pomo.running ? '⏸' : '▶';
+      }
+      function togPomo() {
+        if (pomo.running) { clearInterval(pomo.id); pomo.running = false; }
+        else { pomo.running = true; pomo.id = setInterval(() => { pomo.sec--; if (pomo.sec <= 0) { clearInterval(pomo.id); pomo.running = false; const k = todayKey(); state.stats[k] = state.stats[k] || { cycles: 0, minutes: 0 }; state.stats[k].cycles++; state.stats[k].minutes += Math.round(pomo.total / 60); saveState(); updateStats(); showToast('¡Ciclo Pomodoro completado!'); pomo.sec = pomo.total; } updPomo(); }, 1000); }
+        updPomo();
+      }
+      $('pomodoro-pill').onclick = (e) => { if (e.target.id === 'pomo-pill-play') return; $('pomodoro-widget').classList.toggle('hidden'); };
+      $('pomo-pill-play').onclick = (e) => { e.stopPropagation(); togPomo(); };
+      $('pomo-btn-start').onclick = togPomo;
+      $('pomo-btn-reset').onclick = () => { clearInterval(pomo.id); pomo.running = false; pomo.sec = pomo.total; updPomo(); };
+      $('pomo-btn-close').onclick = () => $('pomodoro-widget').classList.add('hidden');
+      document.querySelectorAll('.pm-btn').forEach((b) => b.onclick = () => { clearInterval(pomo.id); pomo.running = false; pomo.total = Number(b.dataset.pm) * 60; pomo.sec = pomo.total; updPomo(); });
+
+      // Flashcards
+      const openFC = () => { $('study-dropdown').classList.add('hidden'); const ns = Object.entries(getActiveDoc().notes || {}); fc.list = ns.filter(([, n]) => $('fc-scope').value === 'pending' ? !n.mastered : true).map(([id, n]) => ({ id, ...n })); fc.idx = 0; fc.flipped = false; $('flashcards-modal').classList.remove('hidden'); renderFC(); };
+      const renderFC = () => { const it = fc.list[fc.idx]; if (!it) { $('fc-front-term').textContent = 'Sin notas'; return; } $('fc-front-term').textContent = it.term; $('fc-back-def').textContent = it.definition; $('fc-back-imgs').innerHTML = (it.images || []).map((i) => `<img src="${i.dataUrl}" class="h-14 rounded"/>`).join(''); $('fc-card').classList.toggle('is-flipped', fc.flipped); };
+      $('opt-open-flashcards').onclick = openFC; $('btn-drawer-flashcards').onclick = openFC; $('btn-close-flashcards').onclick = () => $('flashcards-modal').classList.add('hidden');
+      $('fc-scene').onclick = () => { fc.flipped = !fc.flipped; renderFC(); };
+      $('fc-prev').onclick = () => { if (fc.list.length) { fc.idx = (fc.idx - 1 + fc.list.length) % fc.list.length; fc.flipped = false; renderFC(); } };
+      $('fc-next').onclick = () => { if (fc.list.length) { fc.idx = (fc.idx + 1) % fc.list.length; fc.flipped = false; renderFC(); } };
+      $('fc-rate-master').onclick = () => { const it = fc.list[fc.idx]; if (it) { getActiveDoc().notes[it.id].mastered = true; saveState(); updateStats(); renderDocTree(); fc.idx = (fc.idx + 1) % fc.list.length; fc.flipped = false; renderFC(); } };
+
+      // Eventos generales
+      $('btn-toggle-sidebar').onclick = () => { const s = $('sidebar'); if (isTouch()) { s.classList.toggle('hidden'); s.classList.add('mobile-drawer'); $('sidebar-backdrop').classList.toggle('hidden', s.classList.contains('hidden')); } else { state.sidebarOpen = !state.sidebarOpen; s.classList.toggle('hidden', !state.sidebarOpen); saveState(); } };
+      $('sidebar-backdrop').onclick = () => { $('sidebar').classList.add('hidden'); $('sidebar-backdrop').classList.add('hidden'); };
+      $('btn-theme').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.classList.toggle('dark', state.theme === 'dark'); $('theme-icon').textContent = state.theme === 'dark' ? '☀' : '☾'; saveState(); };
+      $('btn-font-dec').onclick = () => { state.fontSize = Math.max(9, state.fontSize - 1); document.documentElement.style.setProperty('--font-size', state.fontSize + 'px'); $('font-size-label').textContent = state.fontSize + 'px'; saveState(); };
+      $('btn-font-inc').onclick = () => { state.fontSize = Math.min(20, state.fontSize + 1); document.documentElement.style.setProperty('--font-size', state.fontSize + 'px'); $('font-size-label').textContent = state.fontSize + 'px'; saveState(); };
+      document.querySelectorAll('.col-btn').forEach((b) => b.onclick = () => { getActiveDoc().columns = Number(b.dataset.cols); saveState(); renderActiveDoc(); });
+      $('btn-toggle-edit').onclick = () => { if (state.editMode) syncContent(); state.editMode = !state.editMode; renderActiveDoc(); };
+      $('doc-title-input').oninput = (e) => { getActiveDoc().title = e.target.value; saveState(); renderDocTree(); };
+      $('doc-content').oninput = syncContent;
+      $('sidebar-search').oninput = renderDocTree;
+      $('btn-new-doc').onclick = () => { const nd = { id: 'doc-' + Date.now(), folderId: state.folders[0]?.id || '', title: 'Nueva Nota', tags: [], columns: 2, updatedAt: new Date().toISOString(), content: '<p>Empieza a escribir...</p>', notes: {} }; state.docs.unshift(nd); state.activeDocId = nd.id; saveState(); renderActiveDoc(); };
+      $('btn-new-folder').onclick = () => { const name = prompt('Nombre de la nueva carpeta / materia:'); if (name) { state.folders.push({ id: 'fld-' + Date.now(), name: name.trim(), collapsed: false }); saveState(); renderDocTree(); } };
+      $('btn-toggle-notes').onclick = () => $('notes-drawer').classList.toggle('hidden');
+      $('btn-close-notes-drawer').onclick = () => $('notes-drawer').classList.add('hidden');
+      $('notes-search-input').oninput = renderNotesDrawer;
+      document.querySelectorAll('.filter-chip').forEach((c) => c.onclick = () => { notesFilter = c.dataset.filter; renderNotesDrawer(); });
+      $('btn-study-menu').onclick = (e) => { e.stopPropagation(); $('study-dropdown').classList.toggle('hidden'); $('ecosystem-dropdown').classList.add('hidden'); };
+      $('btn-ecosystem-menu').onclick = (e) => { e.stopPropagation(); $('ecosystem-dropdown').classList.toggle('hidden'); $('study-dropdown').classList.add('hidden'); };
+      $('opt-toggle-self-eval').onclick = () => { state.selfEval = !state.selfEval; $('badge-self-eval').textContent = state.selfEval ? 'ON' : 'OFF'; $('self-eval-indicator').classList.toggle('hidden', !state.selfEval); renderNotesDrawer(); };
+      $('opt-toggle-find').onclick = () => { $('study-dropdown').classList.add('hidden'); $('find-bar').classList.remove('hidden'); $('find-input').focus(); };
+      $('opt-toggle-ruler').onclick = () => { state.ruler = !state.ruler; $('badge-ruler').textContent = state.ruler ? 'ON' : 'OFF'; $('reading-ruler').classList.toggle('hidden', !state.ruler); };
+      document.addEventListener('mousemove', (e) => { if (state.ruler) $('reading-ruler').style.top = e.clientY + 'px'; });
+      $('opt-toggle-density').onclick = () => { state.dense = !state.dense; document.documentElement.style.setProperty('--line-height', state.dense ? '1.44' : '1.68'); $('badge-density').textContent = state.dense ? 'Compacto' : 'Normal'; saveState(); };
+      $('opt-toggle-focus').onclick = () => document.body.classList.toggle('focus-mode');
+      $('opt-open-shortcuts').onclick = () => { $('study-dropdown').classList.add('hidden'); $('shortcuts-modal').classList.remove('hidden'); };
+      $('btn-close-shortcuts').onclick = () => $('shortcuts-modal').classList.add('hidden');
+      $('btn-close-lightbox').onclick = () => $('lightbox-modal').classList.add('hidden');
+
+      // Respaldo JSON
+      $('btn-export-json').onclick = () => { state.lastBackupAt = Date.now(); saveState(); $('backup-banner').classList.add('hidden'); dlText(`studyvault_respaldo_${todayKey()}.json`, JSON.stringify(state, null, 2)); showToast('Respaldo JSON descargado'); };
+      $('btn-restore-json').onclick = () => $('input-import-json').click();
+      $('input-import-json').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const p = JSON.parse(r.result); if (Array.isArray(p.docs)) { state.docs = p.docs; state.folders = p.folders || state.folders; state.activeDocId = state.docs[0].id; saveState(); renderActiveDoc(); showToast('Respaldo restaurado'); } } catch { showToast('JSON inválido'); } }; r.readAsText(f); };
+      $('btn-open-import').onclick = () => $('import-modal').classList.remove('hidden');
+      $('btn-close-import').onclick = () => $('import-modal').classList.add('hidden');
+      $('input-import-file').onchange = async (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const ext = f.name.split('.').pop().toLowerCase(); let html = '';
+        if (ext === 'txt' || ext === 'md') html = (await f.text()).split(/\n+/).map((l) => `<p class="mb-1">${esc(l)}</p>`).join('');
+        else if (ext === 'html') html = await f.text();
+        else if (ext === 'docx' && window.mammoth) html = (await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() })).value;
+        else if (ext === 'pdf' && window.pdfjsLib) { const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise; for (let i = 1; i <= pdf.numPages; i++) { const tc = await (await pdf.getPage(i)).getTextContent(); html += `<p class="mb-1"><b>[Pág. ${i}]</b> ${esc(tc.items.map((x) => x.str).join(' '))}</p>`; } }
+        const dest = document.querySelector('input[name="import-dest"]:checked')?.value;
+        if (dest === 'replace') { await saveSnapshot(getActiveDoc(), 'Antes de importar'); getActiveDoc().content = html; saveState(); renderActiveDoc(); }
+        else { const nd = { id: 'doc-' + Date.now(), folderId: state.folders[0]?.id || '', title: f.name.replace(/\.[^.]+$/, ''), tags: [], columns: 2, updatedAt: new Date().toISOString(), content: html, notes: {} }; state.docs.unshift(nd); state.activeDocId = nd.id; saveState(); renderActiveDoc(); }
+        $('import-modal').classList.add('hidden'); showToast('Archivo importado');
+      };
+
+      // Atajos globales
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+        if ((e.ctrlKey || e.metaKey) && e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); addNote('amarillo'); }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); $('find-bar').classList.remove('hidden'); $('find-input').focus(); }
+        if (e.key === 'Escape') { ['cmd-modal', 'history-modal', 'trash-modal', 'storage-modal', 'pwa-modal', 'drive-sync-modal', 'organizer-modal', 'pdf-modal', 'import-modal', 'flashcards-modal', 'shortcuts-modal', 'lightbox-modal', 'study-dropdown', 'ecosystem-dropdown'].forEach((id) => $(id).classList.add('hidden')); pop.classList.add('hidden'); }
+      });
+      document.addEventListener('click', (e) => { if (!e.target.closest('#study-dropdown') && !e.target.closest('#btn-study-menu')) $('study-dropdown').classList.add('hidden'); if (!e.target.closest('#ecosystem-dropdown') && !e.target.closest('#btn-ecosystem-menu')) $('ecosystem-dropdown').classList.add('hidden'); });
+
+      // Inicio
+      loadState();
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      $('theme-icon').textContent = state.theme === 'dark' ? '☀' : '☾';
+      document.documentElement.style.setProperty('--font-size', state.fontSize + 'px');
+      $('font-size-label').textContent = state.fontSize + 'px';
+      const daysSince = Math.floor((Date.now() - (state.lastBackupAt || 0)) / 86400000);
+      if (daysSince >= 7 && state.dismissedBackupDay !== todayKey()) {
+        $('backup-banner-text').textContent = `Han pasado ${daysSince} días sin respaldo — respalda tus apuntes para mayor seguridad.`;
+        $('backup-banner').classList.remove('hidden');
+      }
+      $('bb-btn-json').onclick = () => $('btn-export-json').click();
+      $('bb-btn-drive').onclick = () => $('eco-open-drive').click();
+      $('bb-btn-dismiss').onclick = () => { state.dismissedBackupDay = todayKey(); saveState(); $('backup-banner').classList.add('hidden'); };
+
+      // Registro seguro de Service Worker solo bajo HTTPS/localhost
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      renderActiveDoc();
+    })();
+  </script>
+</body>
+</html>
