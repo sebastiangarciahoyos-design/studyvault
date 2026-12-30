@@ -2881,13 +2881,50 @@
       updatePomoUI();
     })();
   </script>
-```html
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = "https://kaxsphuppagzchgsfklq.supabase.co";
+  const SUPABASE_URL = "https://kaxsphuppagczhgsfklq.supabase.co";
   const SUPABASE_KEY = "sb_publishable_T-I15qDAIH2ev1hOwvFuHw_iDLkCXQt";
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let timerGuardado = null;
+  let ultimoSyncMs = 0;
+
+  async function guardarEnNube() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session?.user) {
+      console.warn("Sin sesión activa: solo guardado local.");
+      return;
+    }
+
+    const payload = obtenerEstadoLocal(); // tu función actual de notas/carpetas
+    const ahoraIso = new Date().toISOString();
+
+    const { error } = await sb
+      .from("studyvault_state")
+      .upsert(
+        {
+          user_id: session.user.id,
+          state_json: payload,
+          updated_at: ahoraIso
+        },
+        { onConflict: "user_id" }
+      );
+
+    if (error) {
+      console.error("Error al guardar en Supabase:", error.message);
+      return;
+    }
+    ultimoSyncMs = Date.now();
+  }
+
+  function programarAutoguardado() {
+    // 1. Respaldo inmediato en localStorage / IndexedDB
+    clearTimeout(timerGuardado);
+    timerGuardado = setTimeout(() => {
+      guardarEnNube();
+    }, 1800);
+  }
 </script>
-```
 
 </body></html>
