@@ -536,6 +536,27 @@
         </label>
         <button id="btnDictateDoc" class="px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-semibold whitespace-nowrap hover:bg-indigo-100 transition" title="Dictar en la posición del cursor">🎙️ Dictar</button>
         <button id="btnOpenOrganizerInline" class="px-2 py-0.5 rounded-md border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 font-semibold whitespace-nowrap hover:bg-violet-100 transition">✨ Organizar</button>
+   <!-- Tamaño de letra para el texto seleccionado en modo edición -->
+<div class="flex items-center gap-1 shrink-0 ml-1 pl-2 border-l border-slate-200 dark:border-slate-700">
+  <span class="text-[10px] text-slate-400">Texto:</span>
+  <select id="selFontSizeEdit" title="Cambiar tamaño del texto seleccionado"
+    class="px-1.5 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[11px] font-semibold">
+    <option value="">Tamaño…</option>
+    <option value="1">Muy pequeño</option>
+    <option value="2">Pequeño</option>
+    <option value="3">Normal</option>
+    <option value="4">Mediano</option>
+    <option value="5">Grande</option>
+    <option value="6">Muy grande</option>
+  </select>
+</div>
+
+<!-- Botón Limpiar formato (rayitas rosadas, listas rotas, espacios) -->
+<button id="btnCleanFormatInline" type="button"
+  title="Quitar subrayados vacíos, borrar ítems vacíos y unir palabras partidas"
+  class="px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-semibold whitespace-nowrap hover:bg-emerald-100 transition">
+  🧹 Limpiar
+</button>
         <span class="hidden xl:inline text-[10px] text-slate-400 ml-auto whitespace-nowrap">Selecciona texto para crear anotación o pulsa Ctrl+V para pegar imágenes</span>
       </div>
 
@@ -768,6 +789,20 @@
     </div>
   </div>
 
+  <!-- Barra flotante para modificar tablas en modo edición -->
+<div id="tableEditBar" class="hidden fixed z-50 bg-slate-900 text-white rounded-xl shadow-float px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap text-[11px] animate-in max-w-[95vw]">
+  <span class="font-bold whitespace-nowrap">📊 Tabla</span>
+  <button data-tbl="addRow" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600">+ Fila</button>
+  <button data-tbl="delRow" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-rose-600">− Fila</button>
+  <button data-tbl="addCol" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600">+ Col</button>
+  <button data-tbl="delCol" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-rose-600">− Col</button>
+  <span class="text-slate-600">|</span>
+  <span class="text-[10px] text-slate-300">Ancho:</span>
+  <button data-tblw="50%" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">50%</button>
+  <button data-tblw="75%" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">75%</button>
+  <button data-tblw="100%" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">100%</button>
+  <button id="tableEditClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
+</div>
   <!-- Lightbox de imágenes -->
   <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/92 flex items-center justify-center p-4 cursor-zoom-out">
     <img id="lightboxImg" src="" alt="Vista ampliada" class="max-w-full max-h-full rounded-xl shadow-2xl">
@@ -3754,6 +3789,135 @@
       window.addEventListener('pagehide', flushPendingSave);
       document.addEventListener('visibilitychange', () => { if (document.hidden) flushPendingSave(); });
 
+      /* ----------------------- 1. MODIFICAR TABLAS (FILAS, COLUMNAS Y ANCHO) ----------------------- */
+let activeEditTable = null;
+let activeEditCell = null;
+
+function openTableEditBar(table, cell) {
+  activeEditTable = table;
+  activeEditCell = cell;
+  const bar = document.getElementById('tableEditBar');
+  if (!bar) return;
+  bar.classList.remove('hidden');
+  const r = table.getBoundingClientRect();
+  const bw = bar.offsetWidth || 340;
+  bar.style.top = `${Math.max(58, Math.min(window.innerHeight - 60, r.top - 46))}px`;
+  bar.style.left = `${Math.max(10, Math.min(window.innerWidth - bw - 10, r.left))}px`;
+}
+
+docContent.addEventListener('click', (e) => {
+  if (!isEditing) { document.getElementById('tableEditBar')?.classList.add('hidden'); return; }
+  const cell = e.target.closest('td, th');
+  const table = e.target.closest('table');
+  if (table && docContent.contains(table)) {
+    openTableEditBar(table, cell);
+  } else {
+    document.getElementById('tableEditBar')?.classList.add('hidden');
+  }
+});
+
+document.getElementById('tableEditClose')?.addEventListener('click', () => {
+  document.getElementById('tableEditBar').classList.add('hidden');
+  activeEditTable = null; activeEditCell = null;
+});
+
+document.querySelectorAll('#tableEditBar [data-tbl]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!activeEditTable) return;
+    const act = btn.dataset.tbl;
+    const rows = activeEditTable.rows;
+    const rIdx = activeEditCell?.parentElement?.rowIndex ?? (rows.length - 1);
+    const cIdx = activeEditCell?.cellIndex ?? 0;
+
+    if (act === 'addRow') {
+      const refRow = rows[rIdx] || rows[rows.length - 1];
+      const newRow = activeEditTable.insertRow(Math.min(rIdx + 1, rows.length));
+      const cols = refRow ? refRow.cells.length : 3;
+      for (let i = 0; i < cols; i++) {
+        const td = newRow.insertCell(i);
+        td.textContent = 'Nuevo';
+      }
+    } else if (act === 'delRow' && rows.length > 1) {
+      activeEditTable.deleteRow(rIdx);
+    } else if (act === 'addCol') {
+      for (const row of rows) {
+        const isHead = row.parentElement.tagName === 'THEAD';
+        const cell = document.createElement(isHead ? 'th' : 'td');
+        cell.textContent = isHead ? 'Columna' : 'Dato';
+        if (row.cells[cIdx + 1]) row.insertBefore(cell, row.cells[cIdx + 1]);
+        else row.appendChild(cell);
+      }
+    } else if (act === 'delCol' && rows[0]?.cells.length > 1) {
+      for (const row of rows) {
+        if (row.cells[cIdx]) row.deleteCell(cIdx);
+      }
+    }
+    syncActiveDocFromDOM();
+  });
+});
+
+document.querySelectorAll('#tableEditBar [data-tblw]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!activeEditTable) return;
+    activeEditTable.style.width = btn.dataset.tblw;
+    syncActiveDocFromDOM();
+  });
+});
+
+/* ----------------------- 2. TAMAÑO DE LETRA AL TEXTO SELECCIONADO ----------------------- */
+document.getElementById('selFontSizeEdit')?.addEventListener('change', (e) => {
+  const val = e.target.value;
+  if (!val || !isEditing) return;
+  docContent.focus();
+  if (savedEditorRange) {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedEditorRange);
+  }
+  document.execCommand('fontSize', false, val);
+  syncActiveDocFromDOM();
+  e.target.value = '';
+});
+
+/* ----------------------- 3. LIMPIAR FORMATO Y QUITAR RAYITAS ROSADAS ----------------------- */
+document.getElementById('btnCleanFormatInline')?.addEventListener('click', async () => {
+  await createSnapshot('Antes de limpiar formato');
+
+  // 1. Quita rayitas rosadas (subrayados/marcas vacías)
+  docContent.querySelectorAll('mark.sv-mark, span[style*="background"]').forEach(el => {
+    if (el.textContent.replace(/\u00a0/g, '').trim() === '') el.remove();
+  });
+
+  // 2. Quita ítems de lista (8.) o párrafos vacíos
+  docContent.querySelectorAll('li, p').forEach(el => {
+    if (!el.querySelector('img, svg, iframe') && el.textContent.replace(/\u00a0/g, '').trim() === '') el.remove();
+  });
+
+  // 3. Une palabras partidas en listas (ej: "1. ST" + "2. REPTOCOCCUS...")
+  docContent.querySelectorAll('ol, ul').forEach(lista => {
+    const items = Array.from(lista.querySelectorAll(':scope > li'));
+    for (let i = 0; i < items.length - 1; i++) {
+      const actual = items[i];
+      const siguiente = items[i + 1];
+      const tActual = actual.textContent.trim();
+      const tSig = siguiente.textContent.trim();
+      if (tActual.length > 0 && tActual.length <= 3 && !/[.:;]$/.test(tActual)) {
+        actual.innerHTML = actual.innerHTML.trim() + tSig;
+        siguiente.remove();
+        items.splice(i + 1, 1);
+        i--;
+      }
+    }
+  });
+
+  // 4. Quita saltos de línea repetidos
+  docContent.innerHTML = docContent.innerHTML
+    .replace(/(<br\s*\/?>\s*){3,}/gi, '<br><br>')
+    .replace(/&nbsp;\s*&nbsp;/g, ' ');
+
+  syncActiveDocFromDOM();
+  toast('Formato limpiado (respaldo guardado en Historial).', 'success');
+});
       /* ----------------------- Inicialización ----------------------- */
       purgeExpiredTrash();
       applyTheme();
@@ -3761,6 +3925,7 @@
       openDocument(state.activeDocId, { skipFlush: true });
       updatePomoUI();
     })();
+  
   </script>
 
   <!-- ==================== SINCRONIZACIÓN EN LA NUBE (SUPABASE + STORAGE IMÁGENES) ==================== -->
