@@ -2370,93 +2370,64 @@
         }
       }
 
-      function createNoteFromSelection(colorOverride = null) {
-        const sel = window.getSelection();
-        const range = (sel && sel.rangeCount && !sel.isCollapsed && document.getElementById('docContent').contains(sel.anchorNode))
-          ? sel.getRangeAt(0)
-          : lastSelectionRange;
-        if (!range) return;
-        const text = range.toString().trim();
-        if (!text) return;
-        const color = colorOverride || state.activeColor || 'yellow';
-        const doc = getActiveDoc();
-        const note = { id: uid('n'), term: text, color, text: '', mastered: false, images: [], imageSizes: {}, updatedAt: Date.now() };
-        const mark = document.createElement('mark');
-        mark.className = 'sv-mark'; mark.dataset.noteId = note.id; mark.dataset.color = color;
-        try { range.surroundContents(mark); }
-        catch { const frag = range.extractContents(); mark.appendChild(frag); range.insertNode(mark); }
-        doc.notes = doc.notes || [];
-        doc.notes.unshift(note);
-        sel && sel.removeAllRanges();
-        lastSelectionRange = null;
-        document.getElementById('selectionBar').classList.add('hidden');
-        syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
-        openNotePopover(note.id, mark);
-      }
+function createNoteFromSelection(colorOverride = null) {
+  const sel = window.getSelection();
+  const range = (sel && sel.rangeCount && !sel.isCollapsed && document.getElementById('docContent').contains(sel.anchorNode))
+    ? sel.getRangeAt(0)
+    : lastSelectionRange;
+  if (!range) return;
+  const text = range.toString().trim();
+  if (!text) return;
 
-      function createManualAnnotation() {
-        const doc = getActiveDoc();
-        const note = { id: uid('n'), term: 'Nuevo concepto', color: state.activeColor || 'yellow', text: '', mastered: false, images: [], imageSizes: {}, updatedAt: Date.now() };
-        doc.notes = doc.notes || [];
-        doc.notes.unshift(note);
-        saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
-        openNotePopover(note.id, null);
-        setTimeout(() => { const ti = document.getElementById('popTitleInput'); if (ti) { ti.focus(); ti.select(); } }, 60);
-      }
+  if (typeof pushUndoState === 'function') pushUndoState(); // Guarda para Ctrl+Z
 
-      let popImagesRenderToken = 0;
-      function persistPopoverDraft() {
-        if (!currentNoteId) return null;
-        const note = (getActiveDoc().notes || []).find(n => n.id === currentNoteId);
-        if (!note) return null;
-        const ta = document.getElementById('popTextarea');
-        const ti = document.getElementById('popTitleInput');
-        if (ti && ti.value.trim() && ti.value.trim() !== note.term) { note.term = ti.value.trim(); note.updatedAt = Date.now(); }
-        if (ta && ta.value !== (note.text || '')) { note.text = ta.value; note.updatedAt = Date.now(); }
-        return note;
-      }
+  const color = colorOverride || state.activeColor || 'yellow';
+  const doc = getActiveDoc();
+  const note = { id: uid('n'), term: text.slice(0, 120), color, text: '', mastered: false, images: [], imageSizes: {}, updatedAt: Date.now() };
 
-      async function renderPopoverImages(note) {
-        const myTok = ++popImagesRenderToken;
-        const wrap = document.getElementById('popImagesWrap');
-        wrap.innerHTML = '';
-        note.imageSizes = note.imageSizes || {};
-        for (const imgId of (note.images || [])) {
-          const rec = await idbGet('images', imgId);
-          if (myTok !== popImagesRenderToken) return;
-          if (!rec) continue;
-          const sz = Number(note.imageSizes[imgId]) || 100;
-          const box = document.createElement('div');
-          box.className = 'p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 space-y-1';
-          box.innerHTML = `
-            <div class="relative text-center">
-              <img src="${rec.dataUrl}" style="width:${sz}%" class="max-w-full inline-block rounded-lg border border-slate-300 cursor-zoom-in" />
-              <button type="button" title="Quitar imagen" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">×</button>
-            </div>
-            <div class="flex items-center gap-1.5 text-[10px] text-slate-500">
-              <span>Tamaño</span>
-              <input type="range" min="25" max="100" value="${sz}" class="flex-1 accent-indigo-600" />
-              <span class="tabular-nums w-7 text-right">${sz}%</span>
-            </div>`;
-          const im = box.querySelector('img');
-          const rng = box.querySelector('input[type="range"]');
-          const lbl = box.querySelector('span.tabular-nums');
-          im.addEventListener('click', () => showLightbox(rec.dataUrl));
-          rng.addEventListener('input', () => {
-            const v = Number(rng.value);
-            im.style.width = `${v}%`; lbl.textContent = `${v}%`;
-            note.imageSizes[imgId] = v; saveState();
-          });
-          box.querySelector('button').addEventListener('click', async () => {
-            persistPopoverDraft();
-            note.images = (note.images || []).filter(x => x !== imgId);
-            delete note.imageSizes[imgId];
-            saveState(); renderNotesDrawer(); renderPopoverImages(note);
-            await gcOrphanImages([imgId]);
-            toast('Imagen quitada.', 'info');
-          });
-          wrap.appendChild(box);
-        }
+  // Recorre todos los nodos de texto dentro de la selección para poder subrayar títulos + listas sin romper el HTML
+  const root = range.commonAncestorContainer.nodeType === 1
+    ? range.commonAncestorContainer
+    : range.commonAncestorContainer.parentNode;
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+
+  const nodes = [];
+  let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+
+  let firstMark = null;
+  for (const tn of nodes) {
+    const subRange = document.createRange();
+    const start = (tn === range.startContainer) ? range.startOffset : 0;
+    const end = (tn === range.endContainer) ? range.endOffset : tn.nodeValue.length;
+    if (start >= end) continue;
+    subRange.setStart(tn, start);
+    subRange.setEnd(tn, end);
+
+    const mark = document.createElement('mark');
+    mark.className = 'sv-mark';
+    mark.dataset.noteId = note.id;
+    mark.dataset.color = color;
+    try {
+      subRange.surroundContents(mark);
+      if (!firstMark) firstMark = mark;
+    } catch {}
+  }
+
+  doc.notes = doc.notes || [];
+  doc.notes.unshift(note);
+  sel && sel.removeAllRanges();
+  lastSelectionRange = null;
+  document.getElementById('selectionBar').classList.add('hidden');
+  syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
+  openNotePopover(note.id, firstMark);
+}
       }
 
       function refreshNotePopoverMeta(note, opts = {}) {
@@ -3917,6 +3888,78 @@ document.getElementById('btnCleanFormatInline')?.addEventListener('click', async
 
   syncActiveDocFromDOM();
   toast('Formato limpiado (respaldo guardado en Historial).', 'success');
+});
+    /* ----------------------- HISTORIAL CTRL+Z (HASTA 50 RETROCESOS) ----------------------- */
+const svUndoStack = [];
+let svLastUndoSnap = '';
+
+function pushUndoState() {
+  const dc = document.getElementById('docContent');
+  if (!dc) return;
+  const html = dc.innerHTML;
+  if (html === svLastUndoSnap) return;
+  svUndoStack.push(html);
+  if (svUndoStack.length > 50) svUndoStack.shift();
+  svLastUndoSnap = html;
+}
+
+docContent.addEventListener('input', () => {
+  clearTimeout(window._svUndoTimer);
+  window._svUndoTimer = setTimeout(pushUndoState, 500);
+});
+
+document.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (svUndoStack.length > 0) {
+      e.preventDefault();
+      const prevHtml = svUndoStack.pop();
+      svLastUndoSnap = prevHtml;
+      docContent.innerHTML = prevHtml;
+      syncActiveDocFromDOM();
+      toast('Deshecho (Ctrl+Z)', 'info');
+    }
+  }
+});
+
+/* ----------------------- AJUSTAR ANCHO DE COLUMNAS EN TABLAS (TIPO GOOGLE DOCS) ----------------------- */
+let colResizing = null;
+
+docContent.addEventListener('mousemove', (e) => {
+  if (!isEditing) return;
+  if (colResizing) {
+    const dx = e.clientX - colResizing.startX;
+    const newW = Math.max(40, colResizing.startW + dx);
+    colResizing.cell.style.width = `${newW}px`;
+    return;
+  }
+  const cell = e.target.closest('th, td');
+  if (!cell) return;
+  const r = cell.getBoundingClientRect();
+  const nearRightEdge = Math.abs(r.right - e.clientX) <= 6;
+  cell.style.cursor = nearRightEdge ? 'col-resize' : '';
+});
+
+docContent.addEventListener('mousedown', (e) => {
+  if (!isEditing) return;
+  const cell = e.target.closest('th, td');
+  if (!cell) return;
+  const r = cell.getBoundingClientRect();
+  if (Math.abs(r.right - e.clientX) <= 6) {
+    e.preventDefault();
+    pushUndoState();
+    colResizing = { cell, startX: e.clientX, startW: r.width };
+    const table = cell.closest('table');
+    if (table) table.style.tableLayout = 'fixed';
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (colResizing) {
+    colResizing = null;
+    syncActiveDocFromDOM();
+  }
 });
       /* ----------------------- Inicialización ----------------------- */
       purgeExpiredTrash();
