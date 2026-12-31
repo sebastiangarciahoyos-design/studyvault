@@ -2926,5 +2926,85 @@
     }, 1800);
   }
 </script>
+<!-- Botón flotante / modal de acceso a Supabase -->
+<button id="sv-auth-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;cursor:pointer;">
+  Nube: Iniciar sesión
+</button>
 
+<div id="sv-auth-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;">
+  <div style="background:#111827;color:#f9fafb;padding:20px;border-radius:12px;width:320px;border:1px solid #374151;">
+    <h3 style="margin:0 0 12px;">Iniciar sesión en StudyVault</h3>
+    <input id="sv-email" type="email" placeholder="Correo" style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
+    <input id="sv-pass" type="password" placeholder="Contraseña" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button id="sv-close" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #4b5563;background:transparent;color:#e5e7eb;cursor:pointer;">Cerrar</button>
+      <button id="sv-login" type="button" style="padding:6px 12px;border-radius:6px;border:none;background:#10b981;color:#052e16;font-weight:600;cursor:pointer;">Entrar</button>
+    </div>
+    <p id="sv-auth-msg" style="margin:10px 0 0;font-size:12px;color:#fca5a5;"></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const btn = document.getElementById("sv-auth-btn");
+    const modal = document.getElementById("sv-auth-modal");
+    const closeBtn = document.getElementById("sv-close");
+    const loginBtn = document.getElementById("sv-login");
+    const msg = document.getElementById("sv-auth-msg");
+
+    if (!btn || !modal || typeof sb === "undefined") return;
+
+    async function refrescarEstadoAuth() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        btn.textContent = "Nube: " + session.user.email.split("@")[0] + " (Salir)";
+      } else {
+        btn.textContent = "Nube: Iniciar sesión";
+      }
+    }
+
+    btn.addEventListener("click", async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) {
+        await sb.auth.signOut();
+        msg.textContent = "";
+        refrescarEstadoAuth();
+        return;
+      }
+      msg.textContent = "";
+      modal.style.display = "flex";
+    });
+
+    closeBtn.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    loginBtn.addEventListener("click", async () => {
+      const email = document.getElementById("sv-email").value.trim();
+      const password = document.getElementById("sv-pass").value;
+      msg.style.color = "#93c5fd";
+      msg.textContent = "Entrando...";
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.style.color = "#fca5a5";
+        msg.textContent = error.message;
+        return;
+      }
+      msg.style.color = "#86efac";
+      msg.textContent = "Sesión iniciada: " + data.user.email;
+      modal.style.display = "none";
+      refrescarEstadoAuth();
+      if (typeof guardarEnNube === "function") {
+        await guardarEnNube();
+      }
+    });
+
+    sb.auth.onAuthStateChange(() => {
+      refrescarEstadoAuth();
+    });
+
+    refrescarEstadoAuth();
+  })();
+</script>
 </body></html>
