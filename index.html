@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" class="light" style="--doc-font-size: 12px;"><head>
+<html lang="es" class="light" style="--doc-font-size: 12px;">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>StudyVault — Centro de Estudio Compacto (Pro v3)</title>
@@ -22,7 +23,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Librerías CDN para PDF, DOCX, ZIP y canvas -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
@@ -53,7 +54,6 @@
     ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.35); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.55); }
 
-    /* Columnas compactas reales estilo Google Docs */
     .doc-columns {
       font-size: var(--doc-font-size);
       line-height: var(--doc-line-height);
@@ -129,7 +129,6 @@
     mark.sv-mark.mastered { text-decoration: none; border-bottom-style: dashed; }
     mark.sv-mark.sv-pulse { box-shadow: 0 0 0 3px rgba(37,99,235,0.65); }
 
-    /* Modo Autoevaluación táctil y escritorio */
     .self-assess-mode mark.sv-mark:not(.revealed) {
       filter: blur(4px);
       background-color: #cbd5e1 !important;
@@ -139,67 +138,30 @@
     .self-assess-mode mark.sv-mark.revealed,
     .self-assess-mode mark.sv-mark:hover { filter: blur(0px); }
 
-    /* Buscador Ctrl+F */
     .sv-find-hit { background: rgba(250, 204, 21, 0.6); color: #0f172a; border-radius: 2px; padding: 0 1px; }
     .sv-find-hit.active { background: #f97316; color: #ffffff; box-shadow: 0 0 0 1.5px rgba(234,88,12,0.55); }
 
-    /* TTS resaltado en vivo */
     .sv-tts-sent { background: rgba(59, 130, 246, 0.2) !important; border-radius: 3px; box-shadow: 0 0 0 1px rgba(59,130,246,0.35); }
     .sv-tts-word { background: rgba(245, 158, 11, 0.6) !important; color: #0f172a !important; border-radius: 2px; padding: 0 1px; }
 
     .editing-active { outline: 2px dashed #3b82f6; outline-offset: 6px; border-radius: 8px; background: rgba(239, 246, 255, 0.25); }
     .dark .editing-active { background: rgba(30, 58, 138, 0.12); }
 
-    /* Contenedor de imagen con soporte de alineación flotante y fijado */
     .sv-img-wrap {
-      display: block;
-      margin: 5px auto;
-      text-align: center;
-      break-inside: avoid;
-      max-width: 100%;
+      display: block; margin: 5px auto; text-align: center; break-inside: avoid; max-width: 100%;
     }
-    .sv-img-wrap.sv-float-left {
-      float: left;
-      margin: 2px 12px 6px 0;
-      text-align: left;
-      clear: left;
-    }
-    .sv-img-wrap.sv-float-right {
-      float: right;
-      margin: 2px 0 6px 12px;
-      text-align: right;
-      clear: right;
-    }
-    .sv-img-wrap.sv-float-center {
-      float: none;
-      display: block;
-      margin: 6px auto;
-      text-align: center;
-      clear: both;
-    }
-    .sv-img-wrap.sv-img-pinned img {
-      outline: 2px solid #2563eb !important;
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
-    }
+    .sv-img-wrap.sv-float-left { float: left; margin: 2px 12px 6px 0; text-align: left; clear: left; }
+    .sv-img-wrap.sv-float-right { float: right; margin: 2px 0 6px 12px; text-align: right; clear: right; }
+    .sv-img-wrap.sv-float-center { float: none; display: block; margin: 6px auto; text-align: center; clear: both; }
+    .sv-img-wrap.sv-img-pinned img { outline: 2px solid #2563eb !important; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
     .sv-img-wrap img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      border: 1px solid rgba(148,163,184,0.4);
-      cursor: zoom-in;
-      display: inline-block;
-      transition: outline 0.15s, box-shadow 0.15s;
+      max-width: 100%; height: auto; border-radius: 6px;
+      border: 1px solid rgba(148,163,184,0.4); cursor: zoom-in; display: inline-block;
     }
     .editing-active .sv-img-wrap img { cursor: nwse-resize; outline: 1px dashed rgba(59,130,246,0.45); }
     .sv-img-caption { font-size: 0.85em; color: #64748b; margin-top: 2px; font-style: italic; }
     img[data-idb-img]:not([src]), img[data-idb-img][src=""] { min-height: 44px; min-width: 120px; background: rgba(148, 163, 184, 0.16); border: 1px dashed #94a3b8; }
-
-    /* Clearfix para el contenedor del documento cuando hay imágenes flotantes */
-    .doc-columns::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
+    .doc-columns::after { content: ""; display: table; clear: both; }
 
     #readingRuler {
       position: fixed; left: 0; right: 0; height: 28px;
@@ -227,7 +189,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: fadeIn 0.18s ease-out; }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.right-0{right:0px}.bottom-2{bottom:0.5rem}.bottom-4{bottom:1rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-5{right:1.25rem}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-40{z-index:40}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.mx-0\.5{margin-left:0.125rem;margin-right:0.125rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mb-3{margin-bottom:0.75rem}.ml-auto{margin-left:auto}.mb-1{margin-bottom:0.25rem}.mr-auto{margin-right:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-screen{height:100vh}.h-1\.5{height:0.375rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-full{height:100%}.h-28{height:7rem}.h-1{height:0.25rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.max-h-\[60vh\]{max-height:60vh}.max-h-\[90vh\]{max-height:90vh}.max-h-full{max-height:100%}.min-h-full{min-height:100%}.w-4{width:1rem}.w-56{width:14rem}.w-60{width:15rem}.w-64{width:16rem}.w-7{width:1.75rem}.w-\[42\%\]{width:42%}.w-full{width:100%}.w-20{width:5rem}.w-28{width:7rem}.w-72{width:18rem}.w-8{width:2rem}.w-80{width:20rem}.w-2{width:0.5rem}.w-3{width:0.75rem}.min-w-\[110px\]{min-width:110px}.min-w-\[90px\]{min-width:90px}.max-w-\[180px\]{max-width:180px}.max-w-\[200px\]{max-width:200px}.max-w-\[260px\]{max-width:260px}.max-w-2xl{max-width:42rem}.max-w-\[300px\]{max-width:300px}.max-w-\[95vw\]{max-width:95vw}.max-w-full{max-width:100%}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-move{cursor:move}.cursor-zoom-out{cursor:zoom-out}.cursor-not-allowed{cursor:not-allowed}.select-none{-webkit-user-select:none;user-select:none}.select-text{-webkit-user-select:text;user-select:text}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-0\.5{gap:0.125rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}.border{border-width:1px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-violet-300{--tw-border-opacity:1;border-color:rgb(196 181 253 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-700{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.bg-amber-900\/70{background-color:rgb(120 53 15 / 0.7)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/70{background-color:rgb(238 242 255 / 0.7)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-600{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-violet-50\/70{background-color:rgb(245 243 255 / 0.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100\/70{background-color:rgb(241 245 249 / 0.7)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/95{background-color:rgb(15 23 42 / 0.95)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/90{background-color:rgb(2 6 23 / 0.9)}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pt-0\.5{padding-top:0.125rem}.pb-2{padding-bottom:0.5rem}.pt-1{padding-top:0.25rem}.pl-0\.5{padding-left:0.125rem}.pl-2{padding-left:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-amber-50{--tw-text-opacity:1;color:rgb(255 251 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-brand-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-brand-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.accent-blue-500{accent-color:#3b82f6}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-slate-900{--tw-ring-opacity:1;--tw-ring-color:rgb(15 23 42 / var(--tw-ring-opacity, 1))}.backdrop-blur-\[1px\]{--tw-backdrop-blur:blur(1px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-800:hover{--tw-bg-opacity:1;background-color:rgb(146 64 14 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-brand-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-brand-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-violet-100:hover{--tw-bg-opacity:1;background-color:rgb(237 233 254 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-brand-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-brand-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.dark\:border-emerald-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(4 120 87 / var(--tw-border-opacity, 1))}.dark\:border-indigo-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(67 56 202 / var(--tw-border-opacity, 1))}.dark\:border-rose-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(190 18 60 / var(--tw-border-opacity, 1))}.dark\:border-slate-600:is(.dark *){--tw-border-opacity:1;border-color:rgb(71 85 105 / var(--tw-border-opacity, 1))}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:border-violet-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(109 40 217 / var(--tw-border-opacity, 1))}.dark\:border-blue-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(29 78 216 / var(--tw-border-opacity, 1))}.dark\:border-blue-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 64 175 / var(--tw-border-opacity, 1))}.dark\:border-rose-900:is(.dark *){--tw-border-opacity:1;border-color:rgb(136 19 55 / var(--tw-border-opacity, 1))}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\:bg-emerald-950\/40:is(.dark *){background-color:rgb(2 44 34 / 0.4)}.dark\:bg-indigo-950\/40:is(.dark *){background-color:rgb(30 27 75 / 0.4)}.dark\:bg-rose-950\/40:is(.dark *){background-color:rgb(76 5 25 / 0.4)}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-950\/60:is(.dark *){background-color:rgb(2 6 23 / 0.6)}.dark\:bg-violet-950\/40:is(.dark *){background-color:rgb(46 16 101 / 0.4)}.dark\:bg-amber-900\/50:is(.dark *){background-color:rgb(120 53 15 / 0.5)}.dark\:bg-amber-950\/50:is(.dark *){background-color:rgb(69 26 3 / 0.5)}.dark\:bg-blue-950\/50:is(.dark *){background-color:rgb(23 37 84 / 0.5)}.dark\:bg-emerald-950\/50:is(.dark *){background-color:rgb(2 44 34 / 0.5)}.dark\:bg-indigo-950\/50:is(.dark *){background-color:rgb(30 27 75 / 0.5)}.dark\:bg-rose-950\/50:is(.dark *){background-color:rgb(76 5 25 / 0.5)}.dark\:bg-slate-800\/80:is(.dark *){background-color:rgb(30 41 59 / 0.8)}.dark\:bg-brand-900\/30:is(.dark *){background-color:rgb(30 58 138 / 0.3)}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800\/50:is(.dark *){background-color:rgb(30 41 59 / 0.5)}.dark\:bg-slate-800\/70:is(.dark *){background-color:rgb(30 41 59 / 0.7)}.dark\:bg-blue-950\/40:is(.dark *){background-color:rgb(23 37 84 / 0.4)}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-blue-300:is(.dark *){--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-indigo-300:is(.dark *){--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.dark\:text-rose-300:is(.dark *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-slate-600:is(.dark *){--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.dark\:text-violet-300:is(.dark *){--tw-text-opacity:1;color:rgb(196 181 253 / var(--tw-text-opacity, 1))}.dark\:text-amber-200:is(.dark *){--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-slate-800:is(.dark *){--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:ring-white:is(.dark *){--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255 / var(--tw-ring-opacity, 1))}.dark\:hover\:bg-emerald-900\/50:hover:is(.dark *){background-color:rgb(6 78 59 / 0.5)}.dark\:hover\:bg-rose-900\/50:hover:is(.dark *){background-color:rgb(136 19 55 / 0.5)}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-violet-900\/50:hover:is(.dark *){background-color:rgb(76 29 149 / 0.5)}.dark\:hover\:bg-rose-900:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-rose-950\/50:hover:is(.dark *){background-color:rgb(76 5 25 / 0.5)}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:text-white:hover:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:focus\:bg-slate-950:focus:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:block{display:block}.sm\:w-80{width:20rem}.sm\:max-w-\[260px\]{max-width:260px}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:inline{display:inline}}</style></head>
+</head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col h-screen select-none">
 
   <div id="readingRuler"></div>
@@ -323,7 +285,7 @@
   <!-- BARRA TTS -->
   <div id="ttsBar" class="hidden shrink-0 bg-blue-50 dark:bg-slate-900 border-b border-blue-200 dark:border-slate-700 px-3 py-1.5 flex items-center gap-2 flex-wrap text-xs z-20">
     <span class="font-bold text-blue-700 dark:text-blue-300">🔊 Lectura:</span>
-    <select id="ttsVoiceSelect" class="px-2 py-0.5 rounded border border-blue-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[11px] max-w-[180px]"><option value="Microsoft Helena - Spanish (Spain)">Microsoft Helena - Spanish (Spain) (es-ES)</option><option value="Microsoft Laura - Spanish (Spain)">Microsoft Laura - Spanish (Spain) (es-ES)</option><option value="Microsoft Pablo - Spanish (Spain)">Microsoft Pablo - Spanish (Spain) (es-ES)</option><option value="Google español">Google español (es-ES)</option><option value="Google español de Estados Unidos">Google español de Estados Unidos (es-US)</option><option value="Google Deutsch">Google Deutsch (de-DE)</option><option value="Google US English">Google US English (en-US)</option><option value="Google UK English Female">Google UK English Female (en-GB)</option><option value="Google UK English Male">Google UK English Male (en-GB)</option><option value="Google français">Google français (fr-FR)</option><option value="Google हिन्दी">Google हिन्दी (hi-IN)</option><option value="Google Bahasa Indonesia">Google Bahasa Indonesia (id-ID)</option><option value="Google italiano">Google italiano (it-IT)</option><option value="Google 日本語">Google 日本語 (ja-JP)</option><option value="Google 한국의">Google 한국의 (ko-KR)</option><option value="Google Nederlands">Google Nederlands (nl-NL)</option><option value="Google polski">Google polski (pl-PL)</option><option value="Google português do Brasil">Google português do Brasil (pt-BR)</option><option value="Google русский">Google русский (ru-RU)</option><option value="Google&nbsp;普通话（中国大陆）">Google&nbsp;普通话（中国大陆） (zh-CN)</option><option value="Google&nbsp;粤語（香港）">Google&nbsp;粤語（香港） (zh-HK)</option><option value="Google 國語（臺灣）">Google 國語（臺灣） (zh-TW)</option></select>
+    <select id="ttsVoiceSelect" class="px-2 py-0.5 rounded border border-blue-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[11px] max-w-[180px]"></select>
     <select id="ttsRateSelect" class="px-1.5 py-0.5 rounded border border-blue-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-[11px]">
       <option value="0.8">0.8x</option>
       <option value="1" selected="">1.0x</option>
@@ -354,7 +316,7 @@
   <!-- ÁREA PRINCIPAL -->
   <div class="flex-1 flex overflow-hidden relative">
 
-    <!-- SIDEBAR: BIBLIOTECA CON CARPETAS ANIDADAS ILIMITADAS -->
+    <!-- SIDEBAR -->
     <aside id="sidebar" class="w-64 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden z-20">
       <div class="p-2 border-b border-slate-200 dark:border-slate-800 space-y-2">
         <div class="flex items-center justify-between gap-1">
@@ -365,63 +327,10 @@
           </div>
         </div>
         <input id="librarySearch" type="text" placeholder="Buscar documento o etiqueta..." class="w-full px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-brand-500 select-text">
-        <div id="quickTagsBar" class="flex flex-wrap gap-1"><button data-tag="pediatria" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">#pediatria</button><button data-tag="gastro" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">#gastro</button><button data-tag="urgencias" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200">#urgencias</button></div>
+        <div id="quickTagsBar" class="flex flex-wrap gap-1"></div>
       </div>
 
-      <div id="libraryList" class="flex-1 overflow-y-auto p-2 space-y-1.5 text-xs">
-          <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden ">
-            <div class="flex items-center gap-0.5 px-1.5 py-1.5 bg-slate-50 dark:bg-slate-800/70">
-              <button data-ftog="fld_ped" class="text-[10px] w-4 text-slate-500">▾</button>
-              <span class="w-2 h-2 rounded-full shrink-0" style="background:#2563eb"></span>
-              <span class="truncate font-semibold flex-1 cursor-pointer pl-0.5" data-ftog="fld_ped">👶 Pediatría <span class="text-[10px] text-slate-400 font-normal">(3)</span></span>
-              <button data-fnote="fld_ped" class="text-[10px] px-1 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 rounded font-bold text-emerald-600" title="Nueva nota en esta carpeta">📄+</button>
-              <button data-fsub="fld_ped" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded font-bold text-brand-600" title="Nueva subcarpeta">+</button>
-              <button data-fedit="fld_ped" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar o mover carpeta">✏️</button>
-              <button data-fdel="fld_ped" class="text-[10px] px-1 hover:bg-rose-100 dark:hover:bg-rose-900/50 rounded text-rose-600" title="Eliminar carpeta">✕</button>
-            </div>
-            
-              <div class="p-1 pl-2 space-y-1">
-                
-                
-          <div data-doc-open="doc_myal29lb_isdb3" class="p-1.5 rounded-lg cursor-pointer border transition border-transparent hover:bg-slate-100 dark:hover:bg-slate-800">
-            <div class="flex items-start justify-between gap-1">
-              <div class="font-medium text-[11px] leading-snug line-clamp-2 flex-1">Nueva Nota de Estudio</div>
-              <button data-doc-del="doc_myal29lb_isdb3" class="text-[10px] text-slate-400 hover:text-rose-600 px-1" title="Enviar a Papelera">🗑️</button>
-            </div>
-            <div class="flex items-center gap-1.5 mt-1">
-              <div class="flex-1 h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500" style="width:0%"></div>
-              </div>
-              <span class="text-[9px] text-slate-500 tabular-nums">0%</span>
-            </div>
-          </div>
-          <div data-doc-open="doc_myal28py_wj0vn" class="p-1.5 rounded-lg cursor-pointer border transition border-transparent hover:bg-slate-100 dark:hover:bg-slate-800">
-            <div class="flex items-start justify-between gap-1">
-              <div class="font-medium text-[11px] leading-snug line-clamp-2 flex-1">Nueva Nota de Estudio</div>
-              <button data-doc-del="doc_myal28py_wj0vn" class="text-[10px] text-slate-400 hover:text-rose-600 px-1" title="Enviar a Papelera">🗑️</button>
-            </div>
-            <div class="flex items-center gap-1.5 mt-1">
-              <div class="flex-1 h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500" style="width:0%"></div>
-              </div>
-              <span class="text-[9px] text-slate-500 tabular-nums">0%</span>
-            </div>
-          </div>
-          <div data-doc-open="doc_ped_inicial" class="p-1.5 rounded-lg cursor-pointer border transition bg-brand-50 dark:bg-brand-900/30 border-brand-400">
-            <div class="flex items-start justify-between gap-1">
-              <div class="font-medium text-[11px] leading-snug line-clamp-2 flex-1">Dolor Abdominal Agudo en Pediatría y Patología Neonatal</div>
-              <button data-doc-del="doc_ped_inicial" class="text-[10px] text-slate-400 hover:text-rose-600 px-1" title="Enviar a Papelera">🗑️</button>
-            </div>
-            <div class="flex items-center gap-1.5 mt-1">
-              <div class="flex-1 h-1 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-500" style="width:0%"></div>
-              </div>
-              <span class="text-[9px] text-slate-500 tabular-nums">0%</span>
-            </div>
-          </div>
-                
-              </div>
-          </div></div>
+      <div id="libraryList" class="flex-1 overflow-y-auto p-2 space-y-1.5 text-xs"></div>
 
       <div class="p-2 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 space-y-1.5 text-[11px]">
         <div>
@@ -483,39 +392,18 @@
           <div class="flex items-center justify-between gap-2 pb-2 mb-3 border-b border-slate-200 dark:border-slate-800 flex-wrap text-[11px]">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-semibold text-slate-500">Carpeta:</span>
-              <select id="docFolderSelect" class="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] font-medium max-w-[200px]"><option value="">Sin carpeta</option><option value="fld_ped" selected="">👶 Pediatría</option></select>
-              <span id="docTagsWrap" class="flex items-center gap-1 flex-wrap"><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">#pediatria<button data-rmtag="pediatria" class="text-slate-400 hover:text-rose-500">×</button></span><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">#gastro<button data-rmtag="gastro" class="text-slate-400 hover:text-rose-500">×</button></span><span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px]">#urgencias<button data-rmtag="urgencias" class="text-slate-400 hover:text-rose-500">×</button></span></span>
+              <select id="docFolderSelect" class="px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-[11px] font-medium max-w-[200px]"></select>
+              <span id="docTagsWrap" class="flex items-center gap-1 flex-wrap"></span>
               <button id="btnAddDocTag" class="px-1.5 py-0.5 rounded border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-brand-600">+ etiqueta</button>
             </div>
             <div class="flex items-center gap-2.5 text-slate-500">
-              <span id="docWordCount" class="font-medium tabular-nums">217 palabras</span>
-              <span id="docMasteryInfo" class="font-semibold text-emerald-600 dark:text-emerald-400">Dominadas: 0/7 (0%)</span>
+              <span id="docWordCount" class="font-medium tabular-nums">0 palabras</span>
+              <span id="docMasteryInfo" class="font-semibold text-emerald-600 dark:text-emerald-400"></span>
               <span id="docSavedStatus" class="text-[10px]">Guardando...</span>
             </div>
           </div>
 
-          <div id="docContent" class="doc-columns focus:outline-none editing-active cols-2 spacing-compact" contenteditable="true"><h4 class="gd-sec-title">1. Clasificación del Dolor Abdominal</h4>
-<p><b>Agudo:</b> inicio súbito (&lt;7 días), frecuentemente orgánico; requiere descartar abdomen agudo quirúrgico. <b>Crónico/Recu</b></p><img data-idb-img="img_myal4blz_4fxek" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCADhAOEDASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAYHAwQFAQL/xABGEAACAQICBQcHCQcCBwAAAAAAAQIDBAURBhIhMVEUNEFhcZGhBxNUc4Gx0RUWIjJCUlOCkxczZJLB0uEjJENyg5Sy4vH/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAwQFBgIB/8QAMBEBAAEDAQYEBAYDAAAAAAAAAAECAxEEEhMUITJRBTEzQVJxsfAVImGRodGBwfH/2gAMAwEAAhEDEQA/ALWAB0LFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGriGIUcNtnWrN78oxW+T4EflpfX1nq2lNLoTk2xpfJ8qto57FBvL2/4I6aun09FVEVVRnKrcuVRViEh+d1x6LS72Pndcei0u9keBY4a12Rb2vukHzvuPRaXex877j0Wl3sjwHDWvhN7X3SH533PotHvZ18Exh4rCt5ynGnUpNbIven0+DIOdTRy65NjdOLeUa2dJ+3d4pEV7TUbEzTHN7ouVbUZlOQAY64AAAAAAAAAAAAAAAAAAAAAAAAAACKaXc9t/Vv3keJDpdz239W/eR43dN6UKN3rkDGZ4WEQAAB5GUoSUovKUXmnwYZ4BZNpcRu7OjcR3VIqWXB9KMxwdDL2M7epaVcmqT1o59Cf+c+8mdK1oSp5ukvE5XU3qbFybcx5Nm1Zm5RFUS5QO1yK3/CXexyK3/DXeV+Mo7Sk4Wru4oOy7K3y/drvPOR2/wCGhxlHaThau7jg7HI7f8Nd7NG8tPMNShm4PZt6CS3qaK52XiuxVRGWqACygAAAAAAAAAAAAAAAARPS/ntt6t+8jxIdL+e23q37yPG7pvSpUbvXIZrW0uL64jQtaE69WW6EFm+3qXWfVjZVsRv6Nnbxzq1pasc9y4t9SWb9hbmE4TZaPYa6dLVgox1q1aeScst7b6F4Ira3XU6WIiIzVPlCbTaab05nlEILbeT3F60FKtUtbfP7MpuUl3LLxPi70Axm3g5UuT3SX2ac2pd0kl4nexDyi2VvVcLK1qXaTy15S83F9mxt9yMuF+UDDr2qqV5SlYye6cpa0Pa8ll3GfxHiMRvJo5dsf6zlb3Wkmdna5/f+FbVqNW3rSpVqc6VWDylCccmu1M+Dv6W6QU8exGLoUYwoUE4wqOP06nW+C4L47OAbtmqquiKq4xPZmXIppqmKZzDp6PXfJcZppvKNZOk/bu8UiyMPulCmoTezPY+BUak4zUovJxeafBlkYdd8qsaNdJZVEpbunpRgeM2cVU3I9+TV8OuZiaOyUg1Levk9ST2dD4G2c41Xj3Hh6zwAamI81/MjbNTEea/mRLZ9Sn5o7vRLlgA3GSAAAAAAAAAAAAAAAAiel/Prb1b95HiQaYc9tvVv3kdzN3TelSoXeuU08nFrGpil5dSWboUowj1aze3uj4m/5RsSqULO1w+nJxjcNzqZdMY5ZLszefsRoeTa6jTxK9tW8pVqcZx69VvP/wAvA3fKRh9SpbWmIQTcKLdOp1KWWT7017UYtzH4nG35e37f20qc8HOz98/6QGlTlWrwpRy1qklFZ8W8iS/s+xv+F/VfwI3b1fMXNKtlrebmp5Z5Z5PMnL8pqbz+SH/3H/qaerq1VMxw9MT3+8wp2IszE72cOT+z7G/4X9V/A4OJ4fcYViFSyuVFVaeWeq81tSayfYy4cHv6mKYTQvals7bzy1lTctbZnseeS3rb7Sr9M68bjS++lF5qEo0/bGKT8Uyp4frL9+9VbuxHKP5yn1Wnt27cV0e7hku0Su1OxqW0ntoyzXY/8p95ETNbYnc4TKdxbKEp6uq4zTaaz6muBf19nfWKojzjn+ytpbm7uxK1aU05MxYjpJZ4DTou+85q1W1BwjrZZZb+8ryn5QMWjLPzFn/JL+40cZ0kvMep0YXcKEFRbcfNRa35b82+BxW6nPNvzdjHJcWH39HFLCleW+t5qqm46yyextf0NkqTCtOsUwnDqVjRpWk6VJNRdSEm9rb25SXE3H5ScZy/cWC/6c/7z5u59iLtOOazzUxHmv5kaOiuLXGN4FC8uY041XOUWqaajsfW2b2I81/MhajFyI/V9uTm3M/o5YANxlAAAAAAAAAAAAAAAAIlphz229W/eR0kOmLyvbb1b95Hcze03pUqF3rltYdf1sMxGhe27XnKMtZJ7mtzT6ms0W9h2JWOkOFOrS1atKpHUq0prNxb3xkil8zPZYhd4bcqvZ3E6FVbM4veuDW5rqZW12gjVRFUTiqPdPptVuZxPOJTu/8AJvQqVnOwvZUIP/h1Ia6XY808u3MyYZ5OrW2rxq3907vVeapRhqQfbtba7jk23lIxKnBRuLS3rtfaWcG/ej4u/KPilaDjbW9vbZ/ayc5Lsz2eBn7nxOY3e1y78vr5rW80cTtY+v8AxNdIcet9H8MdSTi68lq0KP3n2fdXSU9UqTq1Z1KknOc25Sk97b2tmS7vLi+uZXF1WnXqy3ym832dS6jCaeh0UaSiYzmZ85UtTqJv1dogHZvANBVdq90lnYXVPVwuxnRrUo1IN096e9dqeaJthvydiFhRuqFtQdOrHNf6cdnFex7CC2disdwOtZxcVc2jdSg3we+PY2n4Ghg+kl/gFtdWkI7Z5qKmsnRqbm8v6cUuvPhtVY3dyqiPaf49nR2ru1TFU+Uunpzf29XEYYdaUacY222o6cEtab6NnBeLfAm2jODUcMwK3trihSlWa16kpQTes9uWfVsXsIXoTgM8QxD5VuouVCjLODlt85U49aW/Pjl1lklSucflhNbjM7UtinThSjq04RhHhFZI18R5r+ZGanPJJMw4hzX2oWfUp+b1d6JcsAG4yQAAAAAAAAAAAAAAAER0y57berfvI4SPTLntt6t+8jhv6X0qWfd65AAWUQAAAB43kAPG8xnmeAbNjilbCKlS4owU5Om46st3U/YY8PwfFNIIXN9BOo03Jym8vOS+6uvw6DFJa0Wn0lkYNUpywm2dCEYUtVasYrYuo5zxi3szTdj35NbQTtxNEz5IrorpVLCaqw7EHJWus0pSW2g89qfVn3FkxlGcVKMlKMlmmnmmiJaVaKLFYyvbKKjexX0o7lWX93X07ji6JaU1cLrxwu+U5W0p6kM09ajLPLLLfln0dBz0xFUZhpU1TROzUspGG8f+1a60ZUYbzm77ULPqU/N7u9EtAAG4yQAAAAAAAAAAAAAAAHE0kwipiVvCrbrOvRz+jn9aL6O0h87O7pycZ2lxFrodOXwLLGbLlnV1WqdnGYQ12YrnKsuS3Po1f9N/AclufRq/6b+BZub4jN8Sbj6vheOHjurLktz6NX/TfwHJbn0av+m/gWbm+IzfEcfV8Jw8d1Y8luvRq/6cvgfM7evTg5zoVYRis3KUGkvaWhm+J8V6MLm3qUKq1qdWLhNcU1kxx8/CcPHdVXKKP41P+ZDlFH8Wn/MiOXtnKwv69pVS16FSVN7N+TyzMGquBei9lJwkd0q5RR/Fh/Mia6FXsbqwq20Zxk7eaex55Rl/lMrHA8BusexFWtrFJLbUqyWcaceL6+C6e9q58DwSywTDYWlnBqMXnKb+tUl0yb4//DH8V1VE291Pn9FvS6aaK9uJdmO81Fg2H/K/yo7ePK9XV1/65cctmfA247z6OWaeMvtGK75u+1GSJiuubvtRLZ9Sn5vF3ologA3GSAAAAAAAAAAAAAAAAAAAAAAAAAACq/KPh3JdIoXcVlC8p5v/AJ47H4apwsEwS7x7EFa2sckttSq19GnHi/6Lp72rT0t0fnpFhdKhSnCnWpVozjOW5R3S8HnlxSN7B8HtMDw+NpaU2orbKby1qkumTfEnr1U27URRGali1sz1S+sEwe1wWwp2lpTagts5v605dMm+J2IRWr7TBCqodEvAycpj92Xgc/XRdqnMxK7FyiPdnTyZ9mrymP3ZeB98rh9yfh8Txubnwy+72ju2Y9Jiu+bvtRjV5BP6svAw1q0q0tuxLciazYr24mYxhFdu07MxEsYANZnAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/9k=" alt="Imagen adjunta" style="--tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; width: 290.111px;"><p><b>rrente:</b> ≥3 episodios en ≥3 meses que interfieren con la actividad diaria (habitualmente funcional en escolares).</p><p><br></p><p><figure class="sv-img-wrap sv-float-left" data-align="left" data-pinned="0" style="width: 45%;"><figcaption class="sv-img-caption">Figura (clic para mover, fijar o redimensionar en modo edición)</figcaption></figure><br></p>
-<h4 class="gd-sec-title">2. Patología Neonatal Prioritar</h4><h4 class="gd-sec-title">ia</h4>
-<p>En el neonato, las causas urgentes incluyen: <mark class="sv-mark" data-note-id="n1" data-color="yellow">Enterocolitis necrosante</mark>, <mark class="sv-mark" data-note-id="n2" data-color="yellow">atresia intestinal</mark>, <mark class="sv-mark" data-note-id="n3" data-color="yellow">sepsis</mark>, <mark class="sv-mark" data-note-id="n4" data-color="yellow">íleo meconial</mark>, <mark class="sv-mark" data-note-id="n5" data-color="yellow">enfermedad de Hirschsprung</mark>, <mark class="sv-mark" data-note-id="n6" data-color="yellow">hernia inguinal encarcelada</mark> y <mark class="sv-mark" data-note-id="n7" data-color="yellow">cólico del recién nacido</mark>.</p>
-<h4 class="gd-sec-title">3. Causas por Grupos de Edad</h4>
-<ul>
-  <li><b>Lactantes (&lt;2 años):</b> invaginación intestinal, cólico, gastroenteritis aguda (GEA), hernia encarcelada, infección urinaria.</li>
-  <li><b>Preescolares (2-5 años):</b> apendicitis, estreñimiento, neumonía basal, infección urinaria, púrpura de Schönlein-Henoch.</li>
-  <li><b>Escolares y adolescentes:</b> apendicitis aguda, dolor abdominal funcional, colecistitis, pancreatitis, embarazo ectópico / torsión ovárica o testicular.</li>
-</ul>
-<h4 class="gd-sec-title">4. Anamnesis y Exploración Física</h4>
-<p>Evaluar localización, migración, intensidad, fiebre, vómitos (<b>biliosos = obstrucción hasta demostrar lo contrario</b>), diarrea/sangre y diuresis. En la exploración: inspección, auscultación, percusión y palpación suave finalizando en la zona de mayor dolor; buscar signos de irritación peritoneal (Blumberg, Rovsing, psoas).</p>
-<div class="sv-clinical-box"><b>Alerta clínica:</b> En pediatría el dolor abdominal con rigidez en tabla, vómito bilioso o rectorragia exige valoración quirúrgica inmediata.</div>
-<h4 class="gd-sec-title">5. Líquidos Basales (Holliday-Segar)</h4>
-<table class="gd-table">
-  <thead><tr><th>Peso corporal</th><th>Requerimiento diario</th><th>Por hora</th></tr></thead>
-  <tbody>
-    <tr><td>Primeros 10 kg</td><td>100 ml/kg/día</td><td>4 ml/kg/h</td></tr>
-    <tr><td>10 a 20 kg</td><td>+50 ml/kg/día</td><td>+2 ml/kg/h</td></tr>
-    <tr><td>&gt;20 kg</td><td>+20 ml/kg/día</td><td>+1 ml/kg/h</td></tr>
-  </tbody>
-</table></div>
+          <div id="docContent" class="doc-columns focus:outline-none editing-active cols-2 spacing-compact" contenteditable="true"></div>
         </div>
       </div>
     </main>
@@ -534,119 +422,7 @@
           <button data-cf="mastered" class="px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 text-[10px]">Dominadas ✓</button>
         </div>
       </div>
-      <div id="notesList" class="flex-1 overflow-y-auto p-2 space-y-2 text-xs">
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n1" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">Enterocolitis necrosante</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n1" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n1" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Urgencia gastrointestinal neonatal grave (más frecuente en prematuros). Cursa con distensión abdominal, vómitos biliosos, heces sanguinolentas y neumatosis intestinal en radiografía. Manejo: ayuno, SNG, antibióticos IV y valoración quirúrgica.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n1:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n1:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n1:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n1:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n1:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n1:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n2" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">atresia intestinal</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n2" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n2" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Malformación congénita con interrupción completa de la luz intestinal (duodenal, yeyunal o ileal). Se presenta con vómitos biliosos precoces y ausencia de meconio. Signo de doble burbuja en atresia duodenal.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n2:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n2:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n2:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n2:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n2:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n2:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n3" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">sepsis</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n3" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n3" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Infección sistémica grave del neonato que puede debutar como dolor abdominal, íleo paralítico, distensión, inestabilidad térmica, letargo y rechazo a la alimentación. Requiere antibióticos empíricos inmediatos tras cultivos.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n3:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n3:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n3:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n3:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n3:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n3:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n4" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">íleo meconial</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n4" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n4" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Obstrucción del íleon distal por meconio espeso y adherente; altamente asociado a fibrosis quística. Produce distensión abdominal progresiva y ausencia de deposiciones en las primeras 24-48 horas.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n4:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n4:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n4:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n4:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n4:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n4:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n5" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">enfermedad de Hirschsprung</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n5" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n5" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Aganglionosis congénita del plexo mientérico y submucoso del colon distal. Produce estreñimiento severo desde el nacimiento, retraso en la expulsión de meconio (&gt;48 h) y ampolla rectal vacía al tacto.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n5:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n5:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n5:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n5:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n5:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n5:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n6" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">hernia inguinal encarcelada</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n6" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n6" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Atrapamiento del contenido abdominal (asa intestinal) en el canal inguinal sin posibilidad de reducción manual. Riesgo de estrangulación e isquemia: masa dolorosa, firme, eritematosa y vómitos.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n6:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n6:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n6:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n6:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n6:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n6:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div>
-            <div class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 space-y-1">
-              <div class="flex items-center justify-between gap-1">
-                <button data-jump="n7" class="font-bold text-left text-[11px] px-1.5 py-0.5 rounded truncate" style="background:#fef08a; color:#0f172a; border-bottom:1.5px solid #eab308">cólico del recién nacido</button>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button data-toggle-m="n7" class="text-[10px] px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-600" title="Marcar dominada">✓</button>
-                  <button data-edit-n="n7" class="text-[10px] px-1 hover:bg-slate-200 dark:hover:bg-slate-700 rounded" title="Editar nota">✏️</button>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug line-clamp-3">Episodios paroxísticos de llanto inconsolable en lactantes sanos (regla de 3: &gt;3 h/día, &gt;3 días/semana, &gt;3 semanas). Etiología funcional benigna; excluir siempre causas orgánicas antes de tranquilizar a la familia.</div>
-              <div class="flex items-center justify-between pt-0.5">
-                <div class="flex gap-1">
-                  <button data-recolor="n7:yellow" class="w-3 h-3 rounded-full ring-1 ring-slate-900 dark:ring-white" style="background:#fef08a; border:1px solid #eab308" title="Amarillo"></button><button data-recolor="n7:green" class="w-3 h-3 rounded-full " style="background:#bbf7d0; border:1px solid #22c55e" title="Verde"></button><button data-recolor="n7:blue" class="w-3 h-3 rounded-full " style="background:#bfdbfe; border:1px solid #3b82f6" title="Azul"></button><button data-recolor="n7:pink" class="w-3 h-3 rounded-full " style="background:#fbcfe8; border:1px solid #ec4899" title="Rosa"></button><button data-recolor="n7:orange" class="w-3 h-3 rounded-full " style="background:#fed7aa; border:1px solid #f97316" title="Naranja"></button><button data-recolor="n7:purple" class="w-3 h-3 rounded-full " style="background:#e9d5ff; border:1px solid #a855f7" title="Morado"></button>
-                </div>
-                <span class="text-[9px] text-slate-400"></span>
-              </div>
-            </div></div>
+      <div id="notesList" class="flex-1 overflow-y-auto p-2 space-y-2 text-xs"></div>
     </aside>
   </div>
 
@@ -658,27 +434,27 @@
   </div>
 
   <!-- TOOLTIP HOVER -->
-  <div id="hoverTooltip" class="fixed z-40 max-w-[300px] bg-slate-900/95 text-white text-[11px] rounded-lg px-2.5 py-1.5 shadow-xl pointer-events-none leading-snug hidden" style="top: 622.611px; left: 300.889px;"><div class="font-bold text-amber-300 mb-0.5">hernia inguinal encarcelada</div><div>Atrapamiento del contenido abdominal (asa intestinal) en el canal inguinal sin posibilidad de reducción manual. Riesgo de estrangulación e isquemia: masa dolorosa, firme, eritematosa y vómitos.</div></div>
+  <div id="hoverTooltip" class="fixed z-40 max-w-[300px] bg-slate-900/95 text-white text-[11px] rounded-lg px-2.5 py-1.5 shadow-xl pointer-events-none leading-snug hidden"></div>
 
-  <!-- BARRA FLOTANTE PARA REDIMENSIONAR, MOVER Y FIJAR IMAGEN EN EL DOCUMENTO -->
-  <div id="imgResizeBar" class="fixed z-50 bg-slate-900 text-white rounded-xl shadow-2xl px-2.5 py-2 flex items-center gap-1.5 flex-wrap text-[11px] animate-in max-w-[95vw]" style="top: 366.611px; left: 300.889px;">
+  <!-- BARRA FLOTANTE IMAGEN -->
+  <div id="imgResizeBar" class="fixed z-50 bg-slate-900 text-white rounded-xl shadow-2xl px-2.5 py-2 flex items-center gap-1.5 flex-wrap text-[11px] animate-in max-w-[95vw] hidden">
     <span class="font-bold whitespace-nowrap">🖼️</span>
     <input id="imgResizeRange" type="range" min="15" max="100" value="75" class="w-20 accent-blue-500">
-    <span id="imgResizeVal" class="tabular-nums font-bold w-8">100%</span>
+    <span id="imgResizeVal" class="tabular-nums font-bold w-8">75%</span>
     <button data-ir="25" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">25%</button>
     <button data-ir="50" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">50%</button>
     <button data-ir="75" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">75%</button>
     <button data-ir="100" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600">100%</button>
     <span class="text-slate-500 mx-0.5">|</span>
-    <button data-ialign="left" title="Mover a la izquierda (el texto ocupa el espacio derecho)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">◧ Izq</button>
-    <button data-ialign="center" title="Centrar imagen" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">⬒ Centro</button>
-    <button data-ialign="right" title="Mover a la derecha (el texto ocupa el espacio izquierdo)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">◨ Der</button>
-    <button id="imgPinBtn" title="Fijar o desfijar imagen en esta posición" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold">📌 Fijar</button>
-    <button id="imgResizeZoom" title="Ampliar" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500">🔍</button>
+    <button data-ialign="left" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">◧ Izq</button>
+    <button data-ialign="center" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">⬒ Centro</button>
+    <button data-ialign="right" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold">◨ Der</button>
+    <button id="imgPinBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold">📌 Fijar</button>
+    <button id="imgResizeZoom" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500">🔍</button>
     <button id="imgResizeClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
   </div>
 
-  <!-- POPOVER / HOJA INFERIOR EDITABLE DE NOTA -->
+  <!-- POPOVER NOTA -->
   <div id="notePopover" class="fixed z-50 w-80 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl overflow-hidden flex flex-col animate-in hidden">
     <div class="px-3 py-2 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
       <div class="text-xs font-bold truncate" id="popTitle">Nota</div>
@@ -693,7 +469,6 @@
         <div id="popColorPicker" class="flex items-center gap-1.5"></div>
       </div>
       <textarea id="popTextarea" rows="4" placeholder="Escribe la definición, perla clínica o recordatorio..." class="w-full p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-1 focus:ring-brand-500"></textarea>
-
       <div class="space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold text-slate-500">Imágenes (redimensionables)</span>
@@ -703,7 +478,6 @@
         </div>
         <div id="popImagesWrap" class="space-y-2"></div>
       </div>
-
       <div class="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-700">
         <button id="popMasteredBtn" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold">Dominada ✓</button>
         <div class="flex items-center gap-1">
@@ -715,12 +489,12 @@
     </div>
   </div>
 
-  <!-- WIDGET POMODORO ARRASTRABLE -->
-  <div id="pomoWidget" class="hidden fixed bottom-5 right-5 z-40 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+  <!-- WIDGET POMODORO -->
+  <div id="pomoWidget" class="hidden fixed bottom-16 right-5 z-40 w-64 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
     <div id="pomoDragHandle" class="px-3 py-2 bg-rose-50 dark:bg-rose-950/40 border-b border-rose-200 dark:border-rose-900 flex items-center justify-between cursor-move">
       <span class="text-xs font-bold text-rose-700 dark:text-rose-300">⏱ Pomodoro / Cronómetro</span>
       <div class="flex items-center gap-1">
-        <button id="pomoPinBtn" title="Fijar mini-barra inferior" class="text-xs px-1 hover:bg-rose-100 dark:hover:bg-rose-900 rounded">📌</button>
+        <button id="pomoPinBtn" class="text-xs px-1 hover:bg-rose-100 dark:hover:bg-rose-900 rounded">📌</button>
         <button id="pomoCloseBtn" class="text-xs font-bold px-1 hover:bg-rose-100 dark:hover:bg-rose-900 rounded">✕</button>
       </div>
     </div>
@@ -728,7 +502,7 @@
       <div class="relative w-28 h-28 mx-auto">
         <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
           <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800"></circle>
-          <circle id="pomoRing" cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0" class="text-rose-500 transition-all" style="stroke-dashoffset: 276.46;"></circle>
+          <circle id="pomoRing" cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="0" class="text-rose-500 transition-all"></circle>
         </svg>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
           <span id="pomoDisplay" class="text-2xl font-extrabold tabular-nums">25:00</span>
@@ -765,29 +539,11 @@
   <div id="modalOverlay" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[1px] flex items-center justify-center p-3 hidden">
     <div id="modalBox" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-in">
       <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 id="modalTitle" class="font-bold text-sm">🎓 Evaluar (1/7)</h3>
+        <h3 id="modalTitle" class="font-bold text-sm">Modal</h3>
         <button id="btnCloseModal" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm">✕</button>
       </div>
-      <div id="modalBody" class="p-4 overflow-y-auto text-xs space-y-3 select-text"><div class="space-y-3">
-              <div class="flex gap-1 flex-wrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600 text-white">● 1</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 2</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 3</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 4</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 5</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 6</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-500">🔒 7</span></div>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex gap-1.5 text-[11px]">
-                  <button id="advModeTest" class="px-2.5 py-1 rounded-lg font-semibold bg-brand-600 text-white">Tipo Test</button>
-                  <button id="advModeOpen" class="px-2.5 py-1 rounded-lg font-semibold border border-slate-300 dark:border-slate-700">Respuesta abierta</button>
-                </div>
-                <button id="advBackLearn" class="px-2.5 py-1 rounded-lg border border-blue-300 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">← Repasar concepto</button>
-              </div>
-              
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                  <div class="text-[10px] font-bold uppercase text-slate-400 mb-1">Pista / Definición</div>
-                  <p class="leading-relaxed font-medium">Urgencia gastrointestinal neonatal grave (más frecuente en prematuros). Cursa con distensión abdominal, vómitos biliosos, heces sanguinolentas y neumatosis intestinal en radiografía. Manejo: ayuno, SNG, antibióticos IV y valoración quirúrgica.</p>
-                </div>
-                <div id="advOptionsWrap" class="space-y-1.5"><button data-ans="n1" class="adv-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">A. Enterocolitis necrosante</button><button data-ans="n6" class="adv-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">B. hernia inguinal encarcelada</button><button data-ans="n2" class="adv-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">C. atresia intestinal</button><button data-ans="n4" class="adv-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">D. íleo meconial</button></div>
-              
-              <div id="advFeedback" class="hidden p-2.5 rounded-lg text-xs"></div>
-            </div></div>
-      <div id="modalFooter" class="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-end gap-2 text-xs"><span class="text-[11px] text-slate-500 mr-auto">🔒 Avance bloqueado hasta aprobar</span>
-             <button id="advNextBtn" disabled="" class="px-3 py-1.5 rounded-lg bg-slate-300 dark:bg-slate-700 text-slate-500 font-semibold cursor-not-allowed">Siguiente →</button></div>
+      <div id="modalBody" class="p-4 overflow-y-auto text-xs space-y-3 select-text"></div>
+      <div id="modalFooter" class="px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-end gap-2 text-xs hidden"></div>
     </div>
   </div>
 
@@ -830,7 +586,8 @@
         return clean ? clean.split(/\s+/).filter(Boolean).length : 0;
       };
 
-      /* ----------------------- Descarga manual de versión ----------------------- */
+      const cloudCallbacks = new Set();
+
       function downloadCurrentHtmlVersion(manual = false) {
         try {
           const clone = document.documentElement.cloneNode(true);
@@ -903,7 +660,7 @@
         });
       }
 
-      /* ----------------------- Compresión y limpieza de imágenes ----------------------- */
+      /* ----------------------- Compresión y limpieza ----------------------- */
       function compressImageFile(file, maxW = 1024, quality = 0.78) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1111,22 +868,47 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           const el = document.getElementById('docSavedStatus');
           if (el) el.textContent = 'Guardado ✓';
+          cloudCallbacks.forEach(fn => { try { fn(); } catch {} });
         } catch { toast('Espacio local lleno. Descarga un respaldo JSON.', 'error'); }
       }
 
       const getActiveDoc = () => state.docs.find(d => d.id === state.activeDocId) || state.docs[0];
 
-      /* ----------------------- Utilidades jerarquía de carpetas ----------------------- */
+      /* ----------------------- Puente público para nube ----------------------- */
+      window.StudyVaultCloud = {
+        getState() {
+          flushPendingSave();
+          return JSON.parse(JSON.stringify(state));
+        },
+        applyRemoteState(remote) {
+          if (!remote || !Array.isArray(remote.docs) || !remote.docs.length) return false;
+          const merged = Object.assign(defaultState(), remote);
+          merged.folders = (merged.folders || []).map(f => ({ ...f, parentId: f.parentId || null }));
+          merged.docs = merged.docs.map(d => ({
+            ...d,
+            html: sanitizeHtml(d.html || ''),
+            notes: Array.isArray(d.notes) ? d.notes : [],
+            tags: Array.isArray(d.tags) ? d.tags : []
+          }));
+          state = merged;
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+          applyTheme();
+          openDocument(state.activeDocId || state.docs[0].id, { skipFlush: true });
+          updatePomoUI();
+          return true;
+        },
+        onSave(cb) {
+          if (typeof cb === 'function') cloudCallbacks.add(cb);
+        }
+      };
+
       function getDescendantFolderIds(folderId) {
         const ids = new Set([folderId]);
         let added = true;
         while (added) {
           added = false;
           for (const f of state.folders) {
-            if (f.parentId && ids.has(f.parentId) && !ids.has(f.id)) {
-              ids.add(f.id);
-              added = true;
-            }
+            if (f.parentId && ids.has(f.parentId) && !ids.has(f.id)) { ids.add(f.id); added = true; }
           }
         }
         return ids;
@@ -1151,7 +933,6 @@
         return filteredDocs.filter(d => d.folderId && ids.has(d.folderId)).length;
       }
 
-      /* ----------------------- Toasts y Modales ----------------------- */
       function toast(msg, type = 'info') {
         const wrap = document.getElementById('toastWrap');
         const el = document.createElement('div');
@@ -1213,12 +994,8 @@
           if (pos < val.length) frag.appendChild(document.createTextNode(val.slice(pos)));
           tn.parentNode.replaceChild(frag, tn);
         }
-        if (findHits.length) {
-          findIndex = 0;
-          focusFindHit();
-        } else {
-          countEl.textContent = '0 coincidencias';
-        }
+        if (findHits.length) { findIndex = 0; focusFindHit(); }
+        else countEl.textContent = '0 coincidencias';
       }
       function focusFindHit() {
         findHits.forEach((h, i) => h.classList.toggle('active', i === findIndex));
@@ -1280,7 +1057,6 @@
         } catch { return false; }
       }
 
-      /* ----------------------- Tema y tipografía ----------------------- */
       function applyTheme() {
         document.documentElement.classList.toggle('dark', state.theme === 'dark');
         document.getElementById('themeIcon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
@@ -1299,7 +1075,6 @@
         });
       }
 
-      /* ----------------------- Biblioteca con árbol recursivo y crear nota directa ----------------------- */
       function docMastery(doc) {
         const notes = doc.notes || [];
         return notes.length ? Math.round((notes.filter(n => n.mastered).length / notes.length) * 100) : 0;
@@ -1383,27 +1158,12 @@
           const fld = state.folders.find(x => x.id === el.dataset.ftog);
           if (fld) { fld.collapsed = !fld.collapsed; saveState(); renderLibrary(); }
         }));
-        list.querySelectorAll('[data-fnote]').forEach(el => el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          createNewNoteInFolder(el.dataset.fnote);
-        }));
-        list.querySelectorAll('[data-fsub]').forEach(el => el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openFolderModal(null, el.dataset.fsub);
-        }));
-        list.querySelectorAll('[data-fedit]').forEach(el => el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openFolderModal(el.dataset.fedit);
-        }));
-        list.querySelectorAll('[data-fdel]').forEach(el => el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          openDeleteFolderModal(el.dataset.fdel);
-        }));
+        list.querySelectorAll('[data-fnote]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); createNewNoteInFolder(el.dataset.fnote); }));
+        list.querySelectorAll('[data-fsub]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openFolderModal(null, el.dataset.fsub); }));
+        list.querySelectorAll('[data-fedit]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openFolderModal(el.dataset.fedit); }));
+        list.querySelectorAll('[data-fdel]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); openDeleteFolderModal(el.dataset.fdel); }));
         list.querySelectorAll('[data-doc-open]').forEach(el => el.addEventListener('click', () => openDocument(el.dataset.docOpen)));
-        list.querySelectorAll('[data-doc-del]').forEach(el => el.addEventListener('click', (e) => {
-          e.stopPropagation();
-          moveDocToTrash(el.dataset.docDel);
-        }));
+        list.querySelectorAll('[data-doc-del]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); moveDocToTrash(el.dataset.docDel); }));
 
         const totalNotes = state.docs.reduce((a, d) => a + (d.notes || []).length, 0);
         const totalMastered = state.docs.reduce((a, d) => a + (d.notes || []).filter(n => n.mastered).length, 0);
@@ -1431,7 +1191,6 @@
           </div>`;
       }
 
-      /* ----------------------- Modal carpetas (crear / editar / mover) ----------------------- */
       function openFolderModal(editId = null, defaultParentId = null) {
         const existing = editId ? state.folders.find(f => f.id === editId) : null;
         let selColor = existing ? existing.color : '#2563eb';
@@ -1483,13 +1242,8 @@
           const name = inp.value.trim();
           if (!name) { toast('Escribe un nombre para la carpeta.', 'error'); return; }
           const parentId = document.getElementById('fldParentInp').value || null;
-          if (existing) {
-            existing.name = name; existing.color = selColor; existing.icon = selIcon; existing.parentId = parentId;
-            toast('Carpeta actualizada.', 'success');
-          } else {
-            state.folders.push({ id: uid('fld'), name, color: selColor, icon: selIcon, collapsed: false, parentId });
-            toast('Carpeta creada.', 'success');
-          }
+          if (existing) { existing.name = name; existing.color = selColor; existing.icon = selIcon; existing.parentId = parentId; toast('Carpeta actualizada.', 'success'); }
+          else { state.folders.push({ id: uid('fld'), name, color: selColor, icon: selIcon, collapsed: false, parentId }); toast('Carpeta creada.', 'success'); }
           saveState(); renderLibrary(); renderActiveDocMeta(); closeModal();
         };
         document.getElementById('btnSaveFolder').addEventListener('click', commit);
@@ -1503,7 +1257,7 @@
         const subCount = state.folders.filter(f => f.parentId === folderId).length;
         openModal(
           'Eliminar carpeta',
-          `<p>¿Eliminar la carpeta <b>${esc(fld.name)}</b>? Sus <b>${count}</b> nota(s) y <b>${subCount}</b> subcarpeta(s) se moverán al nivel superior (<b>${fld.parentId ? 'carpeta padre' : 'Sin carpeta / raíz'}</b>).</p>`,
+          `<p>¿Eliminar la carpeta <b>${esc(fld.name)}</b>? Sus <b>${count}</b> nota(s) y <b>${subCount}</b> subcarpeta(s) se moverán al nivel superior.</p>`,
           `<button onclick="document.getElementById('btnCloseModal').click()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">Cancelar</button>
            <button id="btnConfirmDelFld" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">Eliminar carpeta</button>`
         );
@@ -1517,7 +1271,6 @@
         });
       }
 
-      /* ----------------------- Papelera ----------------------- */
       function moveDocToTrash(docId) {
         if (state.docs.length <= 1) { toast('Debes mantener al menos 1 documento activo.', 'error'); return; }
         if (state.activeDocId === docId) flushPendingSave();
@@ -1537,7 +1290,6 @@
         state.trash = state.trash.filter(d => Date.now() - (d.deletedAt || 0) < limit);
       }
 
-      /* ----------------------- Documento activo ----------------------- */
       function openDocument(docId, opts = {}) {
         if (docLoadedOnce && !opts.skipFlush && state.activeDocId !== docId) flushPendingSave();
         const dc = document.getElementById('docContent');
@@ -1595,7 +1347,6 @@
         }
       }
 
-      /* ----------------------- Redimensionar, mover (flotar) y fijar imágenes ----------------------- */
       function openImgResizeBar(imgEl) {
         activeResizeImg = imgEl;
         const fig = imgEl.closest('.sv-img-wrap');
@@ -1603,14 +1354,10 @@
         const bar = document.getElementById('imgResizeBar');
         document.getElementById('imgResizeRange').value = curPct;
         document.getElementById('imgResizeVal').textContent = `${curPct}%`;
-
         const isPinned = fig && fig.dataset.pinned === '1';
         const pinBtn = document.getElementById('imgPinBtn');
         pinBtn.textContent = isPinned ? '📌 Fijada' : '📌 Fijar';
-        pinBtn.className = isPinned
-          ? 'px-1.5 py-0.5 rounded bg-amber-600 text-white font-semibold'
-          : 'px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold';
-
+        pinBtn.className = isPinned ? 'px-1.5 py-0.5 rounded bg-amber-600 text-white font-semibold' : 'px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold';
         const r = imgEl.getBoundingClientRect();
         bar.style.top = `${Math.max(58, Math.min(window.innerHeight - 60, r.top - 52))}px`;
         bar.style.left = `${Math.max(10, Math.min(window.innerWidth - 520, r.left))}px`;
@@ -1633,15 +1380,8 @@
         fig.classList.remove('sv-float-left', 'sv-float-right', 'sv-float-center');
         fig.dataset.align = align;
         const curPct = parseInt(activeResizeImg.style.width, 10) || 45;
-        if (align === 'left') {
-          fig.classList.add('sv-float-left');
-          const newPct = curPct > 65 ? 45 : curPct;
-          activeResizeImg.style.width = '100%';
-          fig.style.width = `${newPct}%`;
-          document.getElementById('imgResizeRange').value = newPct;
-          document.getElementById('imgResizeVal').textContent = `${newPct}%`;
-        } else if (align === 'right') {
-          fig.classList.add('sv-float-right');
+        if (align === 'left' || align === 'right') {
+          fig.classList.add(align === 'left' ? 'sv-float-left' : 'sv-float-right');
           const newPct = curPct > 65 ? 45 : curPct;
           activeResizeImg.style.width = '100%';
           fig.style.width = `${newPct}%`;
@@ -1672,7 +1412,6 @@
       document.getElementById('imgResizeZoom').addEventListener('click', () => { if (activeResizeImg) showLightbox(activeResizeImg.src); });
       document.getElementById('imgResizeClose').addEventListener('click', () => { document.getElementById('imgResizeBar').classList.add('hidden'); activeResizeImg = null; });
 
-      /* ----------------------- Notas inline ----------------------- */
       function buildColorDots(containerId, activeColor, onPick) {
         const wrap = document.getElementById(containerId);
         wrap.innerHTML = COLORS.map(c =>
@@ -1733,11 +1472,7 @@
       }
       function jumpToMark(noteId) {
         const mk = document.querySelector(`#docContent mark.sv-mark[data-note-id="${noteId}"]`);
-        if (mk) {
-          mk.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          mk.classList.add('sv-pulse');
-          setTimeout(() => mk.classList.remove('sv-pulse'), 1400);
-        }
+        if (mk) { mk.scrollIntoView({ behavior: 'smooth', block: 'center' }); mk.classList.add('sv-pulse'); setTimeout(() => mk.classList.remove('sv-pulse'), 1400); }
       }
 
       function createNoteFromSelection(colorOverride = null) {
@@ -1750,9 +1485,7 @@
         const doc = getActiveDoc();
         const note = { id: uid('n'), term: text, color, text: '', mastered: false, images: [], imageSizes: {}, updatedAt: Date.now() };
         const mark = document.createElement('mark');
-        mark.className = 'sv-mark';
-        mark.dataset.noteId = note.id;
-        mark.dataset.color = color;
+        mark.className = 'sv-mark'; mark.dataset.noteId = note.id; mark.dataset.color = color;
         try { range.surroundContents(mark); }
         catch { const frag = range.extractContents(); mark.appendChild(frag); range.insertNode(mark); }
         doc.notes.unshift(note);
@@ -1800,10 +1533,8 @@
           im.addEventListener('click', () => showLightbox(rec.dataUrl));
           rng.addEventListener('input', () => {
             const v = Number(rng.value);
-            im.style.width = `${v}%`;
-            lbl.textContent = `${v}%`;
-            note.imageSizes[imgId] = v;
-            saveState();
+            im.style.width = `${v}%`; lbl.textContent = `${v}%`;
+            note.imageSizes[imgId] = v; saveState();
           });
           box.querySelector('button').addEventListener('click', async () => {
             persistPopoverDraft();
@@ -1821,9 +1552,7 @@
         document.getElementById('popTitle').textContent = note.term;
         document.getElementById('popMeta').textContent = `Actualizado: ${new Date(note.updatedAt || Date.now()).toLocaleString('es-CO')}`;
         const mBtn = document.getElementById('popMasteredBtn');
-        mBtn.className = note.mastered
-          ? 'px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold'
-          : 'px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold';
+        mBtn.className = note.mastered ? 'px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold' : 'px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold';
         buildColorDots('popColorPicker', note.color, (col) => {
           persistPopoverDraft();
           note.color = col; note.updatedAt = Date.now(); state.activeColor = col;
@@ -1854,18 +1583,13 @@
         document.getElementById('popTextarea').focus();
       }
 
-      function showLightbox(src) {
-        document.getElementById('lightboxImg').src = src;
-        document.getElementById('lightbox').classList.remove('hidden');
-      }
+      function showLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.remove('hidden'); }
       document.getElementById('lightbox').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
 
-      /* ----------------------- Eventos del documento ----------------------- */
       const docContent = document.getElementById('docContent');
       docContent.addEventListener('input', () => {
         if (!isEditing) return;
-        isDocDirty = true;
-        updateWordCount();
+        isDocDirty = true; updateWordCount();
         document.getElementById('docSavedStatus').textContent = 'Guardando...';
         clearTimeout(docContent._svSaveT);
         docContent._svSaveT = setTimeout(syncActiveDocFromDOM, 350);
@@ -1910,26 +1634,15 @@
         }
         const mk = e.target.closest('mark.sv-mark');
         if (mk) {
-          if (docContent.classList.contains('self-assess-mode') && !mk.classList.contains('revealed')) {
-            mk.classList.add('revealed');
-            return;
-          }
+          if (docContent.classList.contains('self-assess-mode') && !mk.classList.contains('revealed')) { mk.classList.add('revealed'); return; }
           document.getElementById('hoverTooltip').classList.add('hidden');
           openNotePopover(mk.dataset.noteId, mk);
         }
       });
 
-      /* ----------------------- Pegar TODO incluyendo anotaciones ----------------------- */
       docContent.addEventListener('paste', async (e) => {
-        // 1. Si hay una imagen en el portapapeles
         const imgItem = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith('image/'));
-        if (imgItem) {
-          e.preventDefault();
-          await insertImageIntoDoc(imgItem.getAsFile());
-          return;
-        }
-
-        // 2. Si hay HTML con marcas/anotaciones (sv-mark) copiar también la anotación
+        if (imgItem) { e.preventDefault(); await insertImageIntoDoc(imgItem.getAsFile()); return; }
         const htmlData = e.clipboardData?.getData('text/html') || '';
         if (htmlData && htmlData.includes('sv-mark')) {
           e.preventDefault();
@@ -1939,42 +1652,19 @@
           const doc = getActiveDoc();
           const allNotes = state.docs.flatMap(d => d.notes || []);
           let copiedCount = 0;
-
           temp.querySelectorAll('mark.sv-mark[data-note-id]').forEach(mk => {
             const oldId = mk.dataset.noteId;
-            const existsInDoc = (doc.notes || []).some(n => n.id === oldId);
-            if (!existsInDoc) {
+            if (!(doc.notes || []).some(n => n.id === oldId)) {
               const sourceNote = allNotes.find(n => n.id === oldId);
               const newId = uid('n');
               mk.dataset.noteId = newId;
               doc.notes = doc.notes || [];
-              if (sourceNote) {
-                doc.notes.unshift({
-                  ...JSON.parse(JSON.stringify(sourceNote)),
-                  id: newId,
-                  updatedAt: Date.now()
-                });
-              } else {
-                doc.notes.unshift({
-                  id: newId,
-                  term: mk.textContent.trim() || 'Nota pegada',
-                  color: mk.dataset.color || 'yellow',
-                  text: '',
-                  mastered: false,
-                  images: [],
-                  imageSizes: {},
-                  updatedAt: Date.now()
-                });
-              }
+              doc.notes.unshift(sourceNote ? { ...JSON.parse(JSON.stringify(sourceNote)), id: newId, updatedAt: Date.now() } : { id: newId, term: mk.textContent.trim() || 'Nota pegada', color: mk.dataset.color || 'yellow', text: '', mastered: false, images: [], imageSizes: {}, updatedAt: Date.now() });
               copiedCount++;
             }
           });
-
           insertHtmlAtCursorOrEnd(temp.innerHTML);
-          syncActiveDocFromDOM();
-          renderActiveDocMeta();
-          renderNotesDrawer();
-          renderLibrary();
+          syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
           if (copiedCount > 0) toast(`Pegado con ${copiedCount} anotación(es) incluida(s).`, 'success');
         }
       });
@@ -2026,11 +1716,8 @@
           await idbPut('images', { id: imgId, dataUrl, ts: Date.now() });
           const note = getActiveDoc().notes.find(n => n.id === noteId);
           if (note) {
-            note.images = note.images || [];
-            note.imageSizes = note.imageSizes || {};
-            note.images.push(imgId);
-            note.imageSizes[imgId] = 100;
-            note.updatedAt = Date.now();
+            note.images = note.images || []; note.imageSizes = note.imageSizes || {};
+            note.images.push(imgId); note.imageSizes[imgId] = 100; note.updatedAt = Date.now();
             saveState(); renderNotesDrawer();
             if (currentNoteId === noteId) refreshNotePopoverMeta(note);
             toast('Imagen agregada a la nota.', 'success');
@@ -2051,7 +1738,6 @@
         toast(`Bloque /${b.dataset.slash} insertado.`, 'info');
       }));
 
-      /* ----------------------- Auto-organizador ----------------------- */
       const formatInlineSafe = (raw) => esc(raw).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
       function organizeTextToHtml(raw, preset = 'standard') {
         let text = String(raw || '').replace(/\r\n/g, '\n');
@@ -2065,8 +1751,7 @@
           }
           if (/^[-•*▪]\s+/.test(line)) { if (listBuf.length && listTag !== 'ul') flush(); listTag = 'ul'; listBuf.push(formatInlineSafe(line.replace(/^[-•*▪]\s+/, ''))); continue; }
           if (/^\d+[.)]\s+/.test(line)) { if (listBuf.length && listTag !== 'ol') flush(); listTag = 'ol'; listBuf.push(formatInlineSafe(line.replace(/^\d+[.)]\s+/, ''))); continue; }
-          flush();
-          out.push(`<p>${formatInlineSafe(line)}</p>`);
+          flush(); out.push(`<p>${formatInlineSafe(line)}</p>`);
         }
         flush();
         return out.join('\n');
@@ -2094,7 +1779,7 @@
         });
       }
 
-      /* ----------------------- TTS con resaltado en vivo ----------------------- */
+      /* ----------------------- TTS ----------------------- */
       let ttsSents = [], ttsIdx = 0, ttsSpeaking = false, ttsPaused = false, ttsRunId = 0;
       function getSortedVoices() {
         if (!('speechSynthesis' in window)) return [];
@@ -2119,13 +1804,10 @@
 
       function clearTtsHighlight() {
         document.querySelectorAll('#docContent .sv-tts-sent, #docContent .sv-tts-word').forEach(el => {
-          const p = el.parentNode;
-          while (el.firstChild) p.insertBefore(el.firstChild, el);
-          p.removeChild(el);
+          const p = el.parentNode; while (el.firstChild) p.insertBefore(el.firstChild, el); p.removeChild(el);
         });
         docContent.normalize();
       }
-
       function highlightTtsSentence(sentText) {
         clearTtsHighlight();
         const needle = (sentText || '').trim().slice(0, 32).toLowerCase();
@@ -2136,20 +1818,13 @@
           const idx = (n.nodeValue || '').toLowerCase().indexOf(needle);
           if (idx >= 0) {
             const len = Math.min(sentText.length, n.nodeValue.length - idx);
-            const range = document.createRange();
-            range.setStart(n, idx);
-            range.setEnd(n, idx + len);
-            const sp = document.createElement('span');
-            sp.className = 'sv-tts-sent';
-            try {
-              range.surroundContents(sp);
-              sp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } catch {}
+            const range = document.createRange(); range.setStart(n, idx); range.setEnd(n, idx + len);
+            const sp = document.createElement('span'); sp.className = 'sv-tts-sent';
+            try { range.surroundContents(sp); sp.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {}
             break;
           }
         }
       }
-
       function prepareTtsSentences(fromText = '') {
         ttsSents = (docContent.innerText || '').split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => s.length > 2);
         if (fromText) {
@@ -2157,17 +1832,14 @@
           ttsIdx = idx >= 0 ? idx : 0;
         } else ttsIdx = 0;
       }
-
       function speakCurrent() {
         if (!('speechSynthesis' in window)) { toast('Tu navegador no soporta TTS.', 'error'); return; }
-        const myRun = ++ttsRunId;
-        speechSynthesis.cancel();
+        const myRun = ++ttsRunId; speechSynthesis.cancel();
         if (!ttsSents.length || ttsIdx >= ttsSents.length) { stopTTS(); return; }
         const text = ttsSents[ttsIdx];
         highlightTtsSentence(text);
         const utt = new SpeechSynthesisUtterance(text);
-        const voice = getSelectedVoice();
-        if (voice) utt.voice = voice;
+        const voice = getSelectedVoice(); if (voice) utt.voice = voice;
         utt.lang = voice ? voice.lang : 'es-CO';
         utt.rate = Number(document.getElementById('ttsRateSelect').value || 1);
         document.getElementById('ttsStatus').textContent = `[${ttsIdx + 1}/${ttsSents.length}] ${text.slice(0, 48)}...`;
@@ -2186,24 +1858,21 @@
       }
       function speakSingle(text) {
         if (!('speechSynthesis' in window) || !text) return;
-        ttsRunId++; ttsSpeaking = false; ttsPaused = false;
-        speechSynthesis.cancel();
+        ttsRunId++; ttsSpeaking = false; ttsPaused = false; speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         const v = getSelectedVoice(); if (v) u.voice = v; u.lang = v ? v.lang : 'es-CO';
         speechSynthesis.speak(u);
       }
-
       function startDictation(onResult) {
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) { toast('Dictado no disponible en este navegador.', 'error'); return; }
         const r = new SR(); r.lang = 'es-CO';
         r.onresult = (ev) => { onResult(ev.results[0][0].transcript); toast('Texto dictado insertado.', 'success'); };
         r.onerror = () => toast('No se pudo escuchar el micrófono.', 'error');
-        r.start();
-        toast('Escuchando...', 'info');
+        r.start(); toast('Escuchando...', 'info');
       }
 
-      /* ----------------------- Estudiar Avanzado ----------------------- */
+      /* ----------------------- Estudio / Quiz / Flashcards / PDF / Import ----------------------- */
       const ES_STOPWORDS = new Set(['para','como','pero','sobre','entre','cuando','donde','desde','hasta','puede','pueden','tiene','tienen','esta','este','estos','estas','muy','mas','menos','ante','bajo','contra','tras','durante','porque','cual','toda','todo','todos','todas','otro','otra','mayor','menor','segun','hacia','tipo','forma','parte','caso','nivel','sino','solo','antes','despues','siempre','nunca','cada','algunos','ningun','sido','aqui','tambien','aunque','quien','unos','unas','del','los','las','una','uno','por','con','sin','sus','que','son','fue','ser','hay','han','era']);
       const normEs = (s = '') => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       function shuffleArray(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -2221,232 +1890,84 @@
         flushPendingSave();
         const doc = getActiveDoc();
         const sections = (doc.notes || []).filter(n => n && n.term);
-        if (!sections.length) { toast('Agrega al menos una nota subrayada para iniciar Estudiar Avanzado.', 'error'); return; }
-        let step = 0, phase = 'learn', locked = true, mode = sections.length >= 2 ? 'test' : 'open', currentOptions = [], attempts = 0;
-
+        if (!sections.length) { toast('Agrega al menos una nota subrayada.', 'error'); return; }
+        let step = 0, phase = 'learn', locked = true, mode = sections.length >= 2 ? 'test' : 'open', currentOptions = [];
         const renderStep = () => {
           if (step >= sections.length) {
-            openModal('🎓 ¡Sesión completada!', `<div class="text-center space-y-2 py-4"><div class="text-4xl">🏆</div><h4 class="font-bold text-base">Completaste las ${sections.length} secciones</h4><p class="text-slate-500">Las notas aprobadas fueron marcadas como <b>Dominada ✓</b>.</p></div>`, `<button onclick="document.getElementById('btnCloseModal').click()" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Cerrar</button>`);
+            openModal('🎓 ¡Sesión completada!', `<div class="text-center space-y-2 py-4"><div class="text-4xl">🏆</div><h4 class="font-bold text-base">Completaste las ${sections.length} secciones</h4></div>`, `<button onclick="document.getElementById('btnCloseModal').click()" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Cerrar</button>`);
             return;
           }
           const cur = sections[step];
           const hasDef = (cur.text || '').trim().length >= 5;
           const roadmap = sections.map((s, i) => `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${i < step ? 'bg-emerald-100 text-emerald-700' : i === step ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500'}">${i < step ? '✓' : i === step ? '●' : '🔒'} ${i + 1}</span>`).join('');
-
           if (!hasDef) {
-            openModal(`🎓 Estudiar Avanzado — Sección ${step + 1}/${sections.length}`,
-              `<div class="space-y-3"><div class="flex gap-1 flex-wrap">${roadmap}</div>
-              <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 space-y-2">
-                <div class="font-bold text-sm">${esc(cur.term)}</div>
-                <p>Esta nota aún no tiene definición escrita.</p>
-                <button id="advEditDefBtn" class="px-2.5 py-1 rounded bg-amber-600 text-white text-[11px] font-semibold">✏️ Escribir definición</button>
-              </div></div>`,
-              `<button id="advSkipEmptyBtn" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold">Omitir →</button>`
-            );
-            document.getElementById('advEditDefBtn').addEventListener('click', () => { closeModal(); openNotePopover(cur.id, null); });
+            openModal(`🎓 Estudiar Avanzado — Sección ${step + 1}/${sections.length}`, `<div class="space-y-3"><div class="flex gap-1 flex-wrap">${roadmap}</div><div class="p-3 rounded-xl bg-amber-50 border border-amber-300"><div class="font-bold">${esc(cur.term)}</div><p>Sin definición.</p></div></div>`, `<button id="advSkipEmptyBtn" class="px-3 py-1.5 rounded-lg border font-semibold">Omitir →</button>`);
             document.getElementById('advSkipEmptyBtn').addEventListener('click', () => { step++; phase = 'learn'; renderStep(); });
             return;
           }
-
           if (phase === 'learn') {
-            openModal(`🎓 Aprender (${step + 1}/${sections.length})`,
-              `<div class="space-y-3">
-                <div class="flex gap-1 flex-wrap">${roadmap}</div>
-                <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-2">
-                  <div class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">📖 Paso 1: Aprende este concepto</div>
-                  <h4 class="font-extrabold text-base text-slate-900 dark:text-white">${esc(cur.term)}</h4>
-                  <p class="text-xs leading-relaxed text-slate-700 dark:text-slate-200">${esc(cur.text)}</p>
-                  <button id="advLearnListen" class="mt-1 px-2.5 py-1 rounded-lg border border-blue-300 dark:border-blue-700 bg-white dark:bg-slate-900 text-[11px] font-semibold">🔊 Escuchar explicación</button>
-                </div>
-              </div>`,
-              `<button id="advStartQuizPhase" class="px-4 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-semibold">Ya lo entendí, evaluarme →</button>`
-            );
+            openModal(`🎓 Aprender (${step + 1}/${sections.length})`, `<div class="space-y-3"><div class="flex gap-1 flex-wrap">${roadmap}</div><div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 space-y-2"><div class="text-[10px] font-bold uppercase text-blue-700 dark:text-blue-300">📖 Paso 1: Aprende este concepto</div><h4 class="font-extrabold text-base">${esc(cur.term)}</h4><p class="leading-relaxed">${esc(cur.text)}</p><button id="advLearnListen" class="px-2.5 py-1 rounded-lg border bg-white dark:bg-slate-900 text-[11px] font-semibold">🔊 Escuchar</button></div></div>`, `<button id="advStartQuizPhase" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Evaluarme →</button>`);
             document.getElementById('advLearnListen').addEventListener('click', () => speakSingle(`${cur.term}. ${cur.text}`));
-            document.getElementById('advStartQuizPhase').addEventListener('click', () => { phase = 'eval'; locked = true; attempts = 0; renderStep(); });
+            document.getElementById('advStartQuizPhase').addEventListener('click', () => { phase = 'eval'; locked = true; renderStep(); });
             return;
           }
-
           const canTest = sections.length >= 2;
           if (!canTest) mode = 'open';
-          const distractors = shuffleArray(sections.filter(x => x.id !== cur.id)).slice(0, 3);
-          currentOptions = shuffleArray([cur, ...distractors]);
-          const maskedClue = maskTermInText(cur.text, cur.term);
-          const optionsHtml = () => currentOptions.map((o, i) =>
-            `<button data-ans="${o.id}" class="adv-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">${'ABCD'[i]}. ${esc(o.term)}</button>`
-          ).join('');
-
-          openModal(`🎓 Evaluar (${step + 1}/${sections.length})`,
-            `<div class="space-y-3">
-              <div class="flex gap-1 flex-wrap">${roadmap}</div>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex gap-1.5 text-[11px]">
-                  <button id="advModeTest" ${canTest ? '' : 'disabled'} class="px-2.5 py-1 rounded-lg font-semibold ${mode==='test'?'bg-brand-600 text-white':'border border-slate-300 dark:border-slate-700'}">Tipo Test</button>
-                  <button id="advModeOpen" class="px-2.5 py-1 rounded-lg font-semibold ${mode==='open'?'bg-brand-600 text-white':'border border-slate-300 dark:border-slate-700'}">Respuesta abierta</button>
-                </div>
-                <button id="advBackLearn" class="px-2.5 py-1 rounded-lg border border-blue-300 text-blue-700 dark:text-blue-300 text-[11px] font-semibold">← Repasar concepto</button>
-              </div>
-              ${mode === 'test' ? `
-                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
-                  <div class="text-[10px] font-bold uppercase text-slate-400 mb-1">Pista / Definición</div>
-                  <p class="leading-relaxed font-medium">${esc(maskedClue)}</p>
-                </div>
-                <div id="advOptionsWrap" class="space-y-1.5">${optionsHtml()}</div>
-              ` : `
-                <div class="font-semibold">Explica <b>${esc(cur.term)}</b> con tus propias palabras:</div>
-                <div class="flex gap-1.5">
-                  <textarea id="advOpenInp" rows="3" class="flex-1 p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950"></textarea>
-                  <button id="advDictBtn" class="px-2.5 rounded-lg border border-indigo-300 text-indigo-600 font-bold">🎙️</button>
-                </div>
-                <button id="advCheckOpen" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Evaluar respuesta</button>
-              `}
-              <div id="advFeedback" class="hidden p-2.5 rounded-lg text-xs"></div>
-            </div>`,
-            `<span class="text-[11px] text-slate-500 mr-auto">🔒 Avance bloqueado hasta aprobar</span>
-             <button id="advNextBtn" disabled class="px-3 py-1.5 rounded-lg bg-slate-300 dark:bg-slate-700 text-slate-500 font-semibold cursor-not-allowed">Siguiente →</button>`
-          );
-
-          document.getElementById('advBackLearn').addEventListener('click', () => { phase = 'learn'; renderStep(); });
-          document.getElementById('advModeTest').addEventListener('click', () => { if (canTest) { mode = 'test'; renderStep(); } });
-          document.getElementById('advModeOpen').addEventListener('click', () => { mode = 'open'; renderStep(); });
-
-          const unlock = (msg) => {
-            locked = false; cur.mastered = true; cur.updatedAt = Date.now();
-            updateMarkInDOM(cur); saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
+          currentOptions = shuffleArray([cur, ...shuffleArray(sections.filter(x => x.id !== cur.id)).slice(0, 3)]);
+          openModal(`🎓 Evaluar (${step + 1}/${sections.length})`, `<div class="space-y-3"><div class="flex gap-1 flex-wrap">${roadmap}</div><div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border">${esc(maskTermInText(cur.text, cur.term))}</div><div id="advOptionsWrap" class="space-y-1.5">${currentOptions.map((o, i) => `<button data-ans="${o.id}" class="adv-opt w-full text-left px-3 py-2 rounded-lg border hover:bg-brand-50 font-medium">${'ABCD'[i]}. ${esc(o.term)}</button>`).join('')}</div><div id="advFeedback" class="hidden p-2.5 rounded-lg text-xs"></div></div>`, `<span class="text-[11px] text-slate-500 mr-auto">🔒 Avance bloqueado hasta aprobar</span><button id="advNextBtn" disabled class="px-3 py-1.5 rounded-lg bg-slate-300 text-slate-500 font-semibold">Siguiente →</button>`);
+          document.querySelectorAll('.adv-opt').forEach(b => b.addEventListener('click', () => {
+            if (!locked) return;
             const fb = document.getElementById('advFeedback');
-            fb.className = 'p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 text-emerald-800 dark:text-emerald-200';
-            fb.innerHTML = `<div class="font-bold">${esc(msg)}</div>`; fb.classList.remove('hidden');
-            document.querySelectorAll('.adv-opt').forEach(x => x.disabled = true);
-            const nb = document.getElementById('advNextBtn');
-            nb.disabled = false; nb.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold';
-            nb.onclick = () => { step++; phase = 'learn'; locked = true; attempts = 0; renderStep(); };
-          };
-          const retry = (msg) => {
-            const fb = document.getElementById('advFeedback');
-            fb.className = 'p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200';
-            fb.innerHTML = `<b>🔒 Aún no:</b> ${esc(msg)}`; fb.classList.remove('hidden');
-          };
-          const bindOpts = () => {
-            document.querySelectorAll('.adv-opt').forEach(b => b.addEventListener('click', () => {
-              if (!locked) return; attempts++;
-              if (b.dataset.ans === cur.id) unlock(`¡Correcto! Nota marcada como Dominada ✓.`);
-              else {
-                retry('Esa opción no corresponde.');
-                currentOptions = shuffleArray(currentOptions);
-                document.getElementById('advOptionsWrap').innerHTML = optionsHtml();
-                bindOpts();
-              }
-            }));
-          };
-          if (mode === 'test') bindOpts();
-          const checkOpen = document.getElementById('advCheckOpen');
-          if (checkOpen) {
-            document.getElementById('advDictBtn').addEventListener('click', () => startDictation(t => {
-              document.getElementById('advOpenInp').value = (document.getElementById('advOpenInp').value + ' ' + t).trim();
-            }));
-            checkOpen.addEventListener('click', () => {
-              if (!locked) return;
-              const ans = normEs(document.getElementById('advOpenInp').value || '');
-              const toks = ans.split(/[^a-z0-9ñ]+/).filter(w => w.length >= 3 && !ES_STOPWORDS.has(w));
-              const kws = extractKeywords(cur.text, cur.term);
-              const matched = kws.filter(kw => toks.some(t => t.startsWith(kw.slice(0, Math.min(5, kw.length)))));
-              const need = kws.length <= 2 ? kws.length : Math.max(2, Math.ceil(kws.length * 0.35));
-              if (matched.length >= need) unlock(`¡Excelente! Coincidiste en ${matched.length}/${kws.length} ideas clave.`);
-              else retry(`Aciertos: ${matched.length}/${need}.`);
-            });
-          }
+            if (b.dataset.ans === cur.id) {
+              locked = false; cur.mastered = true; updateMarkInDOM(cur); saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
+              fb.className = 'p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold'; fb.textContent = '¡Correcto!'; fb.classList.remove('hidden');
+              const nb = document.getElementById('advNextBtn'); nb.disabled = false; nb.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold';
+              nb.onclick = () => { step++; phase = 'learn'; locked = true; renderStep(); };
+            } else { fb.className = 'p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800'; fb.textContent = 'Intenta de nuevo.'; fb.classList.remove('hidden'); }
+          }));
         };
         renderStep();
       }
 
-      /* ----------------------- Quiz independiente ----------------------- */
       function openQuizModal() {
         const notes = (getActiveDoc().notes || []).filter(n => n.term && (n.text || '').trim().length >= 5);
-        if (notes.length < 2) { toast('Necesitas al menos 2 notas con definición para el Quiz.', 'error'); return; }
-        const qs = shuffleArray(notes);
-        let idx = 0, score = 0, wrong = [];
+        if (notes.length < 2) { toast('Necesitas al menos 2 notas con definición.', 'error'); return; }
+        const qs = shuffleArray(notes); let idx = 0, score = 0;
         const drawQ = () => {
-          if (idx >= qs.length) {
-            const pct = Math.round((score / qs.length) * 100);
-            openModal('❓ Resultado del Quiz', `
-              <div class="text-center space-y-2 py-2">
-                <div class="text-3xl font-extrabold text-brand-600">${score} / ${qs.length} (${pct}%)</div>
-                <p class="text-slate-500">${wrong.length ? `Errores para repasar: ${wrong.length}` : '¡Puntaje perfecto!'}</p>
-              </div>
-              ${wrong.length ? `<div class="space-y-1.5 mt-2">${wrong.map(w => `<div class="p-2 rounded border border-rose-200 bg-rose-50 dark:bg-rose-950/40"><b>${esc(w.term)}:</b> ${esc(w.text)}</div>`).join('')}</div>` : ''}
-            `, `<button onclick="document.getElementById('btnCloseModal').click()" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Cerrar</button>`);
-            return;
-          }
+          if (idx >= qs.length) { openModal('❓ Resultado del Quiz', `<div class="text-center py-4 font-extrabold text-2xl text-brand-600">${score} / ${qs.length}</div>`, `<button onclick="document.getElementById('btnCloseModal').click()" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Cerrar</button>`); return; }
           const cur = qs[idx];
           const opts = shuffleArray([cur, ...shuffleArray(notes.filter(x => x.id !== cur.id)).slice(0, 3)]);
-          openModal(`❓ Quiz rápido (${idx + 1}/${qs.length})`, `
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">${esc(maskTermInText(cur.text, cur.term))}</div>
-            <div class="space-y-1.5">${opts.map((o, i) => `<button data-q="${o.id}" class="q-opt w-full text-left px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-800 font-medium">${'ABCD'[i]}. ${esc(o.term)}</button>`).join('')}</div>
-          `);
-          document.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => {
-            if (b.dataset.q === cur.id) score++; else wrong.push(cur);
-            idx++; drawQ();
-          }));
+          openModal(`❓ Quiz (${idx + 1}/${qs.length})`, `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border">${esc(maskTermInText(cur.text, cur.term))}</div><div class="space-y-1.5">${opts.map((o, i) => `<button data-q="${o.id}" class="q-opt w-full text-left px-3 py-2 rounded-lg border hover:bg-brand-50">${'ABCD'[i]}. ${esc(o.term)}</button>`).join('')}</div>`);
+          document.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => { if (b.dataset.q === cur.id) score++; idx++; drawQ(); }));
         };
         drawQ();
       }
 
-      /* ----------------------- Flashcards ----------------------- */
       function openFlashcardsModal() {
         const notes = getActiveDoc().notes || [];
-        if (!notes.length) { toast('No hay notas para flashcards.', 'error'); return; }
+        if (!notes.length) { toast('No hay notas.', 'error'); return; }
         let idx = 0, flipped = false;
-        const draw = async () => {
+        const draw = () => {
           const n = notes[idx];
-          let imgHtml = '';
-          if (n.images && n.images[0]) {
-            const rec = await idbGet('images', n.images[0]);
-            if (rec) imgHtml = `<img src="${rec.dataUrl}" class="max-h-32 mx-auto rounded-lg mt-2 border" />`;
-          }
-          openModal(`🗂️ Flashcards (${idx + 1}/${notes.length})`,
-            `<div id="fcCard" class="p-6 rounded-2xl border-2 border-brand-200 dark:border-brand-800 bg-brand-50/40 dark:bg-slate-800 text-center cursor-pointer min-h-[170px] flex flex-col items-center justify-center">
-              <div class="text-[10px] uppercase font-bold text-slate-400 mb-2">${flipped ? 'Definición' : 'Término (clic para voltear)'}</div>
-              <div class="text-sm font-bold">${flipped ? esc(n.text || '(Vacío)') : esc(n.term)}</div>
-              ${flipped ? imgHtml : ''}
-            </div>`,
-            `<button id="fcPrev" class="px-3 py-1 rounded border border-slate-300 dark:border-slate-700">← Anterior</button>
-             <button id="fcMaster" class="px-3 py-1 rounded ${n.mastered?'bg-emerald-600 text-white':'border border-emerald-500 text-emerald-600'} font-semibold">Dominada ✓</button>
-             <button id="fcNext" class="px-3 py-1 rounded bg-brand-600 text-white font-semibold">Siguiente →</button>`
-          );
+          openModal(`🗂️ Flashcards (${idx + 1}/${notes.length})`, `<div id="fcCard" class="p-6 rounded-2xl border-2 border-brand-200 bg-brand-50/40 dark:bg-slate-800 text-center cursor-pointer min-h-[160px] flex flex-col items-center justify-center"><div class="text-[10px] uppercase font-bold text-slate-400 mb-2">${flipped ? 'Definición' : 'Término'}</div><div class="text-sm font-bold">${flipped ? esc(n.text || '(Vacío)') : esc(n.term)}</div></div>`, `<button id="fcPrev" class="px-3 py-1 rounded border">← Anterior</button><button id="fcNext" class="px-3 py-1 rounded bg-brand-600 text-white font-semibold">Siguiente →</button>`);
           document.getElementById('fcCard').addEventListener('click', () => { flipped = !flipped; draw(); });
           document.getElementById('fcPrev').addEventListener('click', () => { idx = (idx - 1 + notes.length) % notes.length; flipped = false; draw(); });
           document.getElementById('fcNext').addEventListener('click', () => { idx = (idx + 1) % notes.length; flipped = false; draw(); });
-          document.getElementById('fcMaster').addEventListener('click', () => { n.mastered = !n.mastered; updateMarkInDOM(n); saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); draw(); });
         };
         draw();
       }
 
-      /* ----------------------- Exportación PDF ----------------------- */
       function openPdfExportModal() {
-        openModal('Descargar PDF', `<div class="space-y-3">
-          <label class="flex items-start gap-2 p-2.5 rounded-lg border border-brand-400 bg-brand-50/50 dark:bg-brand-950/30 cursor-pointer">
-            <input type="radio" name="pdfEngine" value="vector" checked class="mt-0.5" />
-            <div><b>Vectorial nativo jsPDF (Recomendado)</b><div class="text-[11px] text-slate-500">Texto seleccionable y glosario.</div></div>
-          </label>
-          <label class="flex items-center gap-2 cursor-pointer"><input id="pdfIncludeGlossary" type="checkbox" checked /><span>Incluir <b>Anexo Glosario</b></span></label>
-        </div>`,
-        `<button onclick="document.getElementById('btnCloseModal').click()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700">Cancelar</button>
-         <button id="btnDoPdfExport" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Generar PDF</button>`);
-        document.getElementById('btnDoPdfExport').addEventListener('click', async () => {
-          const inc = document.getElementById('pdfIncludeGlossary').checked;
-          closeModal();
-          const { jsPDF } = window.jspdf;
-          const doc = getActiveDoc();
-          const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
-          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13);
-          pdf.text(doc.title, 12, 14, { maxWidth: 186 });
+        openModal('Descargar PDF', `<label class="flex items-center gap-2"><input id="pdfIncludeGlossary" type="checkbox" checked /><span>Incluir <b>Anexo Glosario</b></span></label>`, `<button id="btnDoPdfExport" class="px-4 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Generar PDF</button>`);
+        document.getElementById('btnDoPdfExport').addEventListener('click', () => {
+          const inc = document.getElementById('pdfIncludeGlossary').checked; closeModal();
+          const { jsPDF } = window.jspdf; const doc = getActiveDoc(); const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
+          pdf.setFont('helvetica', 'bold'); pdf.setFontSize(13); pdf.text(doc.title, 12, 14, { maxWidth: 186 });
           pdf.setFont('helvetica', 'normal'); pdf.setFontSize(9.5);
-          const lines = pdf.splitTextToSize(docContent.innerText || '', 186);
-          let y = 24;
+          const lines = pdf.splitTextToSize(docContent.innerText || '', 186); let y = 24;
           for (const ln of lines) { if (y > 282) { pdf.addPage(); y = 14; } pdf.text(ln, 12, y); y += 4.5; }
           if (inc && (doc.notes || []).length) {
-            pdf.addPage(); y = 16;
-            pdf.setFont('helvetica', 'bold'); pdf.setFontSize(12); pdf.text('Glosario y Notas', 12, y); y += 8;
-            pdf.setFontSize(9);
+            pdf.addPage(); y = 16; pdf.setFont('helvetica', 'bold'); pdf.setFontSize(12); pdf.text('Glosario y Notas', 12, y); y += 8; pdf.setFontSize(9);
             for (const n of doc.notes) {
               if (y > 276) { pdf.addPage(); y = 16; }
               pdf.setFont('helvetica', 'bold'); pdf.text(`${n.term}:`, 12, y); y += 4.5;
@@ -2460,43 +1981,28 @@
         });
       }
 
-      /* ----------------------- Importar ----------------------- */
       function openImportModal() {
-        openModal('+ Importar documento', `<div class="space-y-3">
-          <div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-            <div class="font-semibold">Archivo local (.txt, .md, .html, .pdf, .docx)</div>
-            <input id="impLocalFile" type="file" accept=".txt,.md,.html,.pdf,.docx" class="text-xs mx-auto" />
-          </div>
-        </div>`);
+        openModal('+ Importar documento', `<div class="p-3 rounded-xl border border-dashed text-center space-y-2"><div class="font-semibold">Archivo local (.txt, .md, .html, .pdf, .docx)</div><input id="impLocalFile" type="file" accept=".txt,.md,.html,.pdf,.docx" class="text-xs mx-auto" /></div>`);
         document.getElementById('impLocalFile').addEventListener('change', async (e) => {
           const f = e.target.files[0]; if (!f) return;
-          try {
-            const ext = f.name.split('.').pop().toLowerCase();
-            let html = '';
-            if (ext === 'pdf' && window.pdfjsLib) {
-              const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
-              for (let i = 1; i <= Math.min(pdf.numPages, 50); i++) {
-                const tc = await (await pdf.getPage(i)).getTextContent();
-                html += `<h4 class="gd-sec-title">Página ${i}</h4><p>${esc(tc.items.map(it => it.str).join(' '))}</p>`;
-              }
-            } else if (ext === 'docx' && window.mammoth) {
-              const res = await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() });
-              html = await externalizeInlineImages(sanitizeHtml(res.value));
-            } else {
-              const txt = await f.text();
-              html = ext === 'html' ? await externalizeInlineImages(sanitizeHtml(txt)) : organizeTextToHtml(txt);
-            }
-            const d = { id: uid('doc'), title: f.name.replace(/\.[^.]+$/, ''), folderId: null, tags: [], html, notes: [], updatedAt: Date.now() };
-            state.docs.unshift(d); saveState(); openDocument(d.id); closeModal();
-            toast('Documento importado.', 'success');
-          } catch (err) { toast('Error al importar: ' + err.message, 'error'); }
+          const ext = f.name.split('.').pop().toLowerCase(); let html = '';
+          if (ext === 'pdf' && window.pdfjsLib) {
+            const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+            for (let i = 1; i <= Math.min(pdf.numPages, 50); i++) { const tc = await (await pdf.getPage(i)).getTextContent(); html += `<h4 class="gd-sec-title">Página ${i}</h4><p>${esc(tc.items.map(it => it.str).join(' '))}</p>`; }
+          } else if (ext === 'docx' && window.mammoth) {
+            const res = await mammoth.convertToHtml({ arrayBuffer: await f.arrayBuffer() });
+            html = await externalizeInlineImages(sanitizeHtml(res.value));
+          } else {
+            const txt = await f.text();
+            html = ext === 'html' ? await externalizeInlineImages(sanitizeHtml(txt)) : organizeTextToHtml(txt);
+          }
+          const d = { id: uid('doc'), title: f.name.replace(/\.[^.]+$/, ''), folderId: null, tags: [], html, notes: [], updatedAt: Date.now() };
+          state.docs.unshift(d); saveState(); openDocument(d.id); closeModal(); toast('Documento importado.', 'success');
         });
       }
 
-      /* ----------------------- Split View y arrastre ----------------------- */
       function toggleSplitView(force) {
-        const pane = document.getElementById('splitPdfPane');
-        const res = document.getElementById('splitResizer');
+        const pane = document.getElementById('splitPdfPane'), res = document.getElementById('splitResizer');
         const show = typeof force === 'boolean' ? force : pane.classList.contains('hidden');
         pane.classList.toggle('hidden', !show); res.classList.toggle('hidden', !show);
       }
@@ -2504,37 +2010,22 @@
         const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
         const embed = m ? `https://drive.google.com/file/d/${m[1]}/preview` : url;
         document.getElementById('splitPdfCanvasWrap').classList.add('hidden');
-        const iframe = document.getElementById('splitDriveIframe');
-        iframe.src = embed; iframe.classList.remove('hidden');
+        const iframe = document.getElementById('splitDriveIframe'); iframe.src = embed; iframe.classList.remove('hidden');
       }
       const splitResizer = document.getElementById('splitResizer');
       splitResizer.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        splitResizer.setPointerCapture(e.pointerId);
-        splitResizer.classList.add('dragging');
-        const onMove = (ev) => {
-          const pct = Math.max(22, Math.min(70, (ev.clientX / window.innerWidth) * 100));
-          document.getElementById('splitPdfPane').style.width = `${pct}%`;
-        };
-        const onUp = () => {
-          splitResizer.classList.remove('dragging');
-          splitResizer.removeEventListener('pointermove', onMove);
-          splitResizer.removeEventListener('pointerup', onUp);
-        };
-        splitResizer.addEventListener('pointermove', onMove);
-        splitResizer.addEventListener('pointerup', onUp);
+        e.preventDefault(); splitResizer.setPointerCapture(e.pointerId); splitResizer.classList.add('dragging');
+        const onMove = (ev) => { document.getElementById('splitPdfPane').style.width = `${Math.max(22, Math.min(70, (ev.clientX / window.innerWidth) * 100))}%`; };
+        const onUp = () => { splitResizer.classList.remove('dragging'); splitResizer.removeEventListener('pointermove', onMove); splitResizer.removeEventListener('pointerup', onUp); };
+        splitResizer.addEventListener('pointermove', onMove); splitResizer.addEventListener('pointerup', onUp);
       });
 
-      /* ----------------------- Pomodoro arrastrable ----------------------- */
       let pomoSec = 25 * 60, pomoTotal = 25 * 60, pomoMode = 'down', pomoTimer = null;
       const fmtPomo = (s) => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
       function updatePomoUI() {
         const t = fmtPomo(pomoSec);
-        document.getElementById('pomoPillText').textContent = t;
-        document.getElementById('pomoDisplay').textContent = t;
-        document.getElementById('pomoMiniText').textContent = t;
-        document.getElementById('pomoTodayMin').textContent = state.pomo.minutes;
-        document.getElementById('pomoTodayCycles').textContent = state.pomo.cycles;
+        document.getElementById('pomoPillText').textContent = t; document.getElementById('pomoDisplay').textContent = t; document.getElementById('pomoMiniText').textContent = t;
+        document.getElementById('pomoTodayMin').textContent = state.pomo.minutes; document.getElementById('pomoTodayCycles').textContent = state.pomo.cycles;
         const pct = pomoMode === 'down' && pomoTotal ? (1 - pomoSec / pomoTotal) : 0;
         document.getElementById('pomoRing').style.strokeDashoffset = String(276.46 * (1 - pct));
       }
@@ -2542,39 +2033,26 @@
         if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; document.getElementById('pomoStartPause').textContent = 'Iniciar'; return; }
         document.getElementById('pomoStartPause').textContent = 'Pausar';
         pomoTimer = setInterval(() => {
-          if (pomoMode === 'down') {
-            pomoSec--;
-            if (pomoSec <= 0) { clearInterval(pomoTimer); pomoTimer = null; pomoSec = 0; state.pomo.cycles++; state.pomo.minutes += Math.round(pomoTotal / 60); saveState(); document.getElementById('pomoStartPause').textContent = 'Iniciar'; toast('¡Ciclo Pomodoro completado!', 'success'); }
-          } else pomoSec++;
+          if (pomoMode === 'down') { pomoSec--; if (pomoSec <= 0) { clearInterval(pomoTimer); pomoTimer = null; pomoSec = 0; state.pomo.cycles++; state.pomo.minutes += Math.round(pomoTotal / 60); saveState(); document.getElementById('pomoStartPause').textContent = 'Iniciar'; toast('¡Ciclo Pomodoro completado!', 'success'); } }
+          else pomoSec++;
           updatePomoUI();
         }, 1000);
       }
       const pomoHandle = document.getElementById('pomoDragHandle');
       pomoHandle.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button')) return;
-        const w = document.getElementById('pomoWidget');
-        const r = w.getBoundingClientRect();
-        const ox = e.clientX - r.left, oy = e.clientY - r.top;
+        const w = document.getElementById('pomoWidget'), r = w.getBoundingClientRect(), ox = e.clientX - r.left, oy = e.clientY - r.top;
         pomoHandle.setPointerCapture(e.pointerId);
-        const onMove = (ev) => {
-          w.style.right = 'auto'; w.style.bottom = 'auto';
-          w.style.left = `${Math.max(8, Math.min(window.innerWidth - r.width - 8, ev.clientX - ox))}px`;
-          w.style.top = `${Math.max(8, Math.min(window.innerHeight - r.height - 8, ev.clientY - oy))}px`;
-        };
+        const onMove = (ev) => { w.style.right = 'auto'; w.style.bottom = 'auto'; w.style.left = `${Math.max(8, Math.min(window.innerWidth - r.width - 8, ev.clientX - ox))}px`; w.style.top = `${Math.max(8, Math.min(window.innerHeight - r.height - 8, ev.clientY - oy))}px`; };
         const onUp = () => { pomoHandle.removeEventListener('pointermove', onMove); pomoHandle.removeEventListener('pointerup', onUp); };
-        pomoHandle.addEventListener('pointermove', onMove);
-        pomoHandle.addEventListener('pointerup', onUp);
+        pomoHandle.addEventListener('pointermove', onMove); pomoHandle.addEventListener('pointerup', onUp);
       });
 
-      /* ----------------------- Paleta Ctrl+K ----------------------- */
       function openCommandPalette() {
-        openModal('⌘ Paleta de comandos', `
-          <input id="cmdInp" type="text" placeholder="Escribe un documento o acción..." class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />
-          <div id="cmdList" class="mt-2 space-y-1 max-h-60 overflow-y-auto"></div>
-        `);
+        openModal('⌘ Paleta de comandos', `<input id="cmdInp" type="text" placeholder="Escribe un documento o acción..." class="w-full px-3 py-2 rounded-lg border bg-white dark:bg-slate-950" /><div id="cmdList" class="mt-2 space-y-1 max-h-60 overflow-y-auto"></div>`);
         const actions = [
           ...state.docs.map(d => ({ label: `📄 ${d.title}`, run: () => openDocument(d.id) })),
-          { label: '🎓 Estudiar Avanzado (Aprender → Evaluar)', run: openAdvancedStudyModal },
+          { label: '🎓 Estudiar Avanzado', run: openAdvancedStudyModal },
           { label: '❓ Quiz rápido', run: openQuizModal },
           { label: '🗂️ Flashcards', run: openFlashcardsModal },
           { label: '✨ Auto-organizar', run: openOrganizerModal },
@@ -2582,34 +2060,21 @@
           { label: '⬇ Descargar StudyVault Pro v3', run: () => downloadCurrentHtmlVersion(true) },
           { label: '◧ Split View PDF', run: () => toggleSplitView() }
         ];
-        let selIdx = 0, curList = actions;
         const draw = (q = '') => {
-          curList = actions.filter(a => a.label.toLowerCase().includes(q.toLowerCase()));
-          selIdx = 0;
+          const curList = actions.filter(a => a.label.toLowerCase().includes(q.toLowerCase()));
           const list = document.getElementById('cmdList');
-          list.innerHTML = curList.map((a, i) => `<button data-i="${i}" class="cmd-item w-full text-left px-3 py-1.5 rounded-lg ${i===selIdx?'bg-brand-600 text-white':'hover:bg-brand-50 dark:hover:bg-slate-800'}">${esc(a.label)}</button>`).join('');
+          list.innerHTML = curList.map((a, i) => `<button data-i="${i}" class="w-full text-left px-3 py-1.5 rounded-lg hover:bg-brand-50 dark:hover:bg-slate-800">${esc(a.label)}</button>`).join('');
           list.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { closeModal(); curList[Number(b.dataset.i)].run(); }));
         };
         draw();
-        const inp = document.getElementById('cmdInp');
-        inp.addEventListener('input', () => draw(inp.value));
-        inp.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(curList.length - 1, selIdx + 1); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(0, selIdx - 1); }
-          else if (e.key === 'Enter' && curList[selIdx]) { e.preventDefault(); closeModal(); curList[selIdx].run(); return; }
-          else return;
-          document.querySelectorAll('.cmd-item').forEach((el, i) => el.className = `cmd-item w-full text-left px-3 py-1.5 rounded-lg ${i===selIdx?'bg-brand-600 text-white':'hover:bg-brand-50 dark:hover:bg-slate-800'}`);
-        });
-        setTimeout(() => inp.focus(), 40);
+        document.getElementById('cmdInp').addEventListener('input', (e) => draw(e.target.value));
       }
 
-      /* ----------------------- Conexión de eventos ----------------------- */
       document.getElementById('btnToggleSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('hidden'));
       document.getElementById('btnToggleNotes').addEventListener('click', () => document.getElementById('notesDrawer').classList.toggle('hidden'));
       document.getElementById('btnCloseNotes').addEventListener('click', () => document.getElementById('notesDrawer').classList.add('hidden'));
       document.getElementById('btnToggleTheme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); });
       document.getElementById('btnDownloadApp').addEventListener('click', () => downloadCurrentHtmlVersion(true));
-
       document.querySelectorAll('.col-btn').forEach(b => b.addEventListener('click', () => { state.cols = Number(b.dataset.cols); applyTypography(); saveState(); }));
       document.getElementById('btnFontDec').addEventListener('click', () => { state.fontSize = Math.max(9, state.fontSize - 1); applyTypography(); saveState(); });
       document.getElementById('btnFontInc').addEventListener('click', () => { state.fontSize = Math.min(20, state.fontSize + 1); applyTypography(); saveState(); });
@@ -2620,22 +2085,14 @@
         docContent.classList.toggle('editing-active', isEditing);
         document.getElementById('editBanner').classList.toggle('hidden', !isEditing);
         const btn = document.getElementById('btnToggleEdit');
-        if (isEditing) {
-          btn.textContent = '✓ Listo (Anotar)';
-          btn.className = 'px-2.5 py-1 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 whitespace-nowrap transition-colors';
-        } else {
-          btn.textContent = '✎ Editar Texto';
-          btn.className = 'px-2.5 py-1 rounded-lg border border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-50/70 dark:bg-brand-900/20 text-[11px] font-semibold hover:bg-brand-100 dark:hover:bg-brand-900/40 whitespace-nowrap transition-colors';
-          document.getElementById('imgResizeBar').classList.add('hidden');
-          syncActiveDocFromDOM();
-        }
+        if (isEditing) { btn.textContent = '✓ Listo (Anotar)'; btn.className = 'px-2.5 py-1 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-[11px] font-semibold hover:bg-emerald-700 whitespace-nowrap transition-colors'; }
+        else { btn.textContent = '✎ Editar Texto'; btn.className = 'px-2.5 py-1 rounded-lg border border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-50/70 dark:bg-brand-900/20 text-[11px] font-semibold hover:bg-brand-100 dark:hover:bg-brand-900/40 whitespace-nowrap transition-colors'; document.getElementById('imgResizeBar').classList.add('hidden'); syncActiveDocFromDOM(); }
       });
 
       document.getElementById('activeDocTitle').addEventListener('change', (e) => { getActiveDoc().title = e.target.value.trim() || 'Sin título'; saveState(); renderLibrary(); });
       document.getElementById('docFolderSelect').addEventListener('change', (e) => { getActiveDoc().folderId = e.target.value || null; saveState(); renderLibrary(); });
       document.getElementById('btnAddDocTag').addEventListener('click', () => {
-        openModal('Agregar etiqueta', `<input id="tagInp" type="text" placeholder="Ej: parcial1" class="w-full px-2.5 py-1.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" />`,
-          `<button id="btnSaveTag" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Agregar</button>`);
+        openModal('Agregar etiqueta', `<input id="tagInp" type="text" placeholder="Ej: parcial1" class="w-full px-2.5 py-1.5 rounded border bg-white dark:bg-slate-950" />`, `<button id="btnSaveTag" class="px-3 py-1.5 rounded-lg bg-brand-600 text-white font-semibold">Agregar</button>`);
         document.getElementById('btnSaveTag').addEventListener('click', () => {
           const t = (document.getElementById('tagInp').value || '').trim().toLowerCase().replace(/^#/, '');
           if (t) { const d = getActiveDoc(); d.tags = [...new Set([...(d.tags||[]), t])]; saveState(); renderActiveDocMeta(); renderLibrary(); }
@@ -2649,18 +2106,14 @@
       document.getElementById('notesSearch').addEventListener('input', renderNotesDrawer);
       document.querySelectorAll('#notesColorFilter button').forEach(b => b.addEventListener('click', () => {
         notesFilter = b.dataset.cf;
-        document.querySelectorAll('#notesColorFilter button').forEach(x => {
-          const on = x.dataset.cf === notesFilter;
-          x.className = on ? 'px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-semibold' : 'px-1.5 py-0.5 rounded border border-slate-300 dark:border-slate-700 text-[10px]';
-        });
+        document.querySelectorAll('#notesColorFilter button').forEach(x => { const on = x.dataset.cf === notesFilter; x.className = on ? 'px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-semibold' : 'px-1.5 py-0.5 rounded border text-[10px]'; });
         renderNotesDrawer();
       }));
 
       document.getElementById('selAddNoteBtn').addEventListener('click', () => createNoteFromSelection());
       document.getElementById('selReadFromHereBtn').addEventListener('click', () => {
         const t = lastSelectionRange ? lastSelectionRange.toString().trim() : '';
-        document.getElementById('ttsBar').classList.remove('hidden');
-        document.getElementById('selectionBar').classList.add('hidden');
+        document.getElementById('ttsBar').classList.remove('hidden'); document.getElementById('selectionBar').classList.add('hidden');
         prepareTtsSentences(t); speakCurrent();
       });
       document.getElementById('popCloseBtn').addEventListener('click', () => document.getElementById('notePopover').classList.add('hidden'));
@@ -2668,21 +2121,16 @@
       document.getElementById('popSaveBtn').addEventListener('click', () => {
         const n = getActiveDoc().notes.find(x => x.id === currentNoteId);
         if (n) { n.text = document.getElementById('popTextarea').value; n.updatedAt = Date.now(); saveState(); renderNotesDrawer(); }
-        document.getElementById('notePopover').classList.add('hidden');
-        toast('Nota guardada.', 'success');
+        document.getElementById('notePopover').classList.add('hidden'); toast('Nota guardada.', 'success');
       });
       document.getElementById('popMasteredBtn').addEventListener('click', () => {
         const n = persistPopoverDraft();
         if (n) { n.mastered = !n.mastered; n.updatedAt = Date.now(); updateMarkInDOM(n); syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); refreshNotePopoverMeta(n, { skipImages: true }); }
       });
       document.getElementById('popDeleteBtn').addEventListener('click', async () => {
-        const doc = getActiveDoc();
-        const t = (doc.notes || []).find(x => x.id === currentNoteId);
-        const imgs = t ? [...(t.images || [])] : [];
+        const doc = getActiveDoc(), t = (doc.notes || []).find(x => x.id === currentNoteId), imgs = t ? [...(t.images || [])] : [];
         doc.notes = (doc.notes || []).filter(x => x.id !== currentNoteId);
-        document.querySelectorAll(`#docContent mark.sv-mark[data-note-id="${currentNoteId}"]`).forEach(mk => {
-          const p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk);
-        });
+        document.querySelectorAll(`#docContent mark.sv-mark[data-note-id="${currentNoteId}"]`).forEach(mk => { const p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); });
         syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary();
         document.getElementById('notePopover').classList.add('hidden'); currentNoteId = null;
         if (imgs.length) await gcOrphanImages(imgs);
@@ -2723,7 +2171,6 @@
       document.getElementById('ttsNextBtn').addEventListener('click', () => { if (!ttsSents.length) prepareTtsSentences(); ttsIdx = Math.min(ttsSents.length - 1, ttsIdx + 1); speakCurrent(); });
       document.getElementById('ttsPrevBtn').addEventListener('click', () => { if (!ttsSents.length) prepareTtsSentences(); ttsIdx = Math.max(0, ttsIdx - 1); speakCurrent(); });
 
-      // Respaldo JSON
       document.getElementById('btnExportJson').addEventListener('click', async () => {
         flushPendingSave();
         const images = await idbGetAll('images');
@@ -2737,24 +2184,17 @@
         try {
           const data = JSON.parse(await f.text());
           if (!data?.state?.docs?.length) throw new Error('inválido');
-          state = Object.assign(defaultState(), data.state);
-          state.folders = (state.folders || []).map(x => ({ ...x, parentId: x.parentId || null }));
           for (const im of (data.images || [])) if (im?.id && im?.dataUrl) await idbPut('images', im);
-          saveState(); applyTheme(); openDocument(state.docs[0].id, { skipFlush: true });
+          window.StudyVaultCloud.applyRemoteState(data.state);
           toast('Respaldo restaurado.', 'success');
         } catch { toast('Archivo JSON inválido.', 'error'); }
         e.target.value = '';
       });
 
-      // Utilidades biblioteca
       document.getElementById('btnOpenSnapshots').addEventListener('click', async () => {
         flushPendingSave();
         const snaps = (await idbGetAll('snapshots')).sort((a,b) => b.ts - a.ts);
-        openModal('🕘 Historial de versiones', snaps.length ? snaps.map(s => `
-          <div class="p-2 rounded border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-            <div><div class="font-semibold">${esc(s.label)}</div><div class="text-[10px] text-slate-500">${esc(s.title)} · ${new Date(s.ts).toLocaleString('es-CO')}</div></div>
-            <button data-rsnap="${s.id}" class="px-2 py-1 rounded bg-brand-600 text-white text-[11px]">Restaurar</button>
-          </div>`).join('') : '<div class="text-slate-400">Aún no hay snapshots.</div>');
+        openModal('🕘 Historial de versiones', snaps.length ? snaps.map(s => `<div class="p-2 rounded border flex items-center justify-between gap-2"><div><div class="font-semibold">${esc(s.label)}</div><div class="text-[10px] text-slate-500">${esc(s.title)} · ${new Date(s.ts).toLocaleString('es-CO')}</div></div><button data-rsnap="${s.id}" class="px-2 py-1 rounded bg-brand-600 text-white text-[11px]">Restaurar</button></div>`).join('') : '<div class="text-slate-400">Aún no hay snapshots.</div>');
         document.querySelectorAll('[data-rsnap]').forEach(b => b.addEventListener('click', async () => {
           const s = await idbGet('snapshots', b.dataset.rsnap); if (!s) return;
           const d = getActiveDoc(); d.html = s.html || ''; d.notes = JSON.parse(JSON.stringify(s.notes || [])); saveState(); openDocument(d.id, { skipFlush: true }); closeModal(); toast('Versión restaurada.', 'success');
@@ -2763,23 +2203,9 @@
 
       document.getElementById('btnOpenTrash').addEventListener('click', () => {
         const renderTrash = () => {
-          openModal('🗑️ Papelera (30 días)', state.trash.length ? state.trash.map(t => `
-            <div class="p-2 rounded border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-              <div class="truncate flex-1">${esc(t.title)}</div>
-              <button data-rtrash="${t.id}" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px]">Restaurar</button>
-              <button data-dtrash="${t.id}" class="px-2 py-1 rounded bg-rose-600 text-white text-[11px]">Eliminar</button>
-            </div>`).join('') : '<div class="text-slate-400">La papelera está vacía.</div>',
-            state.trash.length ? `<button id="btnEmptyTrash" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">Vaciar papelera</button>` : ''
-          );
-          document.querySelectorAll('[data-rtrash]').forEach(b => b.addEventListener('click', () => {
-            const idx = state.trash.findIndex(x => x.id === b.dataset.rtrash);
-            if (idx >= 0) { const [d] = state.trash.splice(idx, 1); state.docs.unshift(d); saveState(); renderLibrary(); renderTrash(); toast('Documento restaurado.', 'success'); }
-          }));
-          document.querySelectorAll('[data-dtrash]').forEach(b => b.addEventListener('click', async () => {
-            state.trash = state.trash.filter(x => x.id !== b.dataset.dtrash);
-            saveState(); renderLibrary(); renderTrash(); await gcOrphanImages();
-            toast('Eliminado definitivamente.', 'info');
-          }));
+          openModal('🗑️ Papelera (30 días)', state.trash.length ? state.trash.map(t => `<div class="p-2 rounded border flex items-center justify-between gap-2"><div class="truncate flex-1">${esc(t.title)}</div><button data-rtrash="${t.id}" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px]">Restaurar</button><button data-dtrash="${t.id}" class="px-2 py-1 rounded bg-rose-600 text-white text-[11px]">Eliminar</button></div>`).join('') : '<div class="text-slate-400">La papelera está vacía.</div>', state.trash.length ? `<button id="btnEmptyTrash" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white font-semibold">Vaciar papelera</button>` : '');
+          document.querySelectorAll('[data-rtrash]').forEach(b => b.addEventListener('click', () => { const idx = state.trash.findIndex(x => x.id === b.dataset.rtrash); if (idx >= 0) { const [d] = state.trash.splice(idx, 1); state.docs.unshift(d); saveState(); renderLibrary(); renderTrash(); toast('Documento restaurado.', 'success'); } }));
+          document.querySelectorAll('[data-dtrash]').forEach(b => b.addEventListener('click', async () => { state.trash = state.trash.filter(x => x.id !== b.dataset.dtrash); saveState(); renderLibrary(); renderTrash(); await gcOrphanImages(); toast('Eliminado definitivamente.', 'info'); }));
           const eb = document.getElementById('btnEmptyTrash');
           if (eb) eb.addEventListener('click', async () => { state.trash = []; saveState(); renderLibrary(); renderTrash(); await gcOrphanImages(); toast('Papelera vaciada.', 'info'); });
         };
@@ -2787,30 +2213,10 @@
       });
 
       document.getElementById('btnOpenStorage').addEventListener('click', async () => {
-        const imgs = await idbGetAll('images');
-        const snaps = await idbGetAll('snapshots');
-        const lsBytes = (localStorage.getItem(STORAGE_KEY) || '').length * 2;
-        const lsMb = (lsBytes / (1024 * 1024)).toFixed(2);
-        let estTxt = 'No disponible';
-        if (navigator.storage && navigator.storage.estimate) {
-          const est = await navigator.storage.estimate();
-          estTxt = `${((est.usage || 0) / (1024 * 1024)).toFixed(2)} MB / ${((est.quota || 0) / (1024 * 1024)).toFixed(0)} MB`;
-        }
-        openModal('💾 Monitor de almacenamiento IndexedDB', `
-          <div class="space-y-1.5">
-            <div>Documentos locales: <b>${state.docs.length}</b></div>
-            <div>Imágenes en IndexedDB: <b>${imgs.length}</b></div>
-            <div>Snapshots de historial: <b>${snaps.length}</b></div>
-            <div>localStorage usado: <b>${lsMb} MB</b></div>
-            <div>Estimación total navegador: <b>${estTxt}</b></div>
-          </div>`,
-          `<button id="btnGcOrphans" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold">🧹 Limpiar imágenes huérfanas</button>`
-        );
-        document.getElementById('btnGcOrphans').addEventListener('click', async () => {
-          const n = await gcOrphanImages();
-          toast(`Se limpiaron ${n} imagen(es) huérfana(s).`, 'success');
-          closeModal();
-        });
+        const imgs = await idbGetAll('images'), snaps = await idbGetAll('snapshots');
+        const lsMb = ((localStorage.getItem(STORAGE_KEY) || '').length * 2 / (1024 * 1024)).toFixed(2);
+        openModal('💾 Monitor de almacenamiento', `<div class="space-y-1.5"><div>Documentos: <b>${state.docs.length}</b></div><div>Imágenes IDB: <b>${imgs.length}</b></div><div>Snapshots: <b>${snaps.length}</b></div><div>localStorage: <b>${lsMb} MB</b></div></div>`, `<button id="btnGcOrphans" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-semibold">🧹 Limpiar huérfanas</button>`);
+        document.getElementById('btnGcOrphans').addEventListener('click', async () => { const n = await gcOrphanImages(); toast(`Se limpiaron ${n} imagen(es).`, 'success'); closeModal(); });
       });
 
       document.getElementById('btnOpenCloudPwa').addEventListener('click', () => {
@@ -2839,172 +2245,213 @@
         updatePomoUI();
       }));
 
-      // Eventos Find
       document.getElementById('findClose').addEventListener('click', () => { clearFindHighlights(); document.getElementById('findBar').classList.add('hidden'); });
       document.getElementById('findInput').addEventListener('input', (e) => runFind(e.target.value));
       document.getElementById('findInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && findHits.length) {
-          e.preventDefault();
-          findIndex = e.shiftKey ? (findIndex - 1 + findHits.length) % findHits.length : (findIndex + 1) % findHits.length;
-          focusFindHit();
-        }
+        if (e.key === 'Enter' && findHits.length) { e.preventDefault(); findIndex = e.shiftKey ? (findIndex - 1 + findHits.length) % findHits.length : (findIndex + 1) % findHits.length; focusFindHit(); }
       });
       document.getElementById('findNext').addEventListener('click', () => { if (findHits.length) { findIndex = (findIndex + 1) % findHits.length; focusFindHit(); } });
       document.getElementById('findPrev').addEventListener('click', () => { if (findHits.length) { findIndex = (findIndex - 1 + findHits.length) % findHits.length; focusFindHit(); } });
 
-      // Atajos globales
       document.addEventListener('keydown', (e) => {
-        const tag = (e.target.tagName || '').toLowerCase();
-        const typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
+        const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('findBar').classList.remove('hidden'); document.getElementById('findInput').focus(); return; }
         if ((e.ctrlKey || e.metaKey) && e.altKey && e.key.toLowerCase() === 'n') { e.preventDefault(); createNoteFromSelection(); return; }
-        if (e.key === 'Escape') {
-          closeModal();
-          document.getElementById('notePopover').classList.add('hidden');
-          document.getElementById('studyDropdown').classList.add('hidden');
-          document.getElementById('imgResizeBar').classList.add('hidden');
-          return;
-        }
-        if (!typing && e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          document.body.classList.toggle('focus-mode');
-        }
+        if (e.key === 'Escape') { closeModal(); document.getElementById('notePopover').classList.add('hidden'); document.getElementById('studyDropdown').classList.add('hidden'); document.getElementById('imgResizeBar').classList.add('hidden'); return; }
+        if (!typing && e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) document.body.classList.toggle('focus-mode');
       });
 
       window.addEventListener('beforeunload', flushPendingSave);
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushPendingSave(); });
 
-      // Arranque (sin descarga automática)
       purgeExpiredTrash();
       applyTheme();
       openDocument(state.activeDocId || state.docs[0].id, { skipFlush: true });
       updatePomoUI();
     })();
   </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://kaxsphuppagzchgsfklq.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_T-I15qDAIH2ev1hOwvFuHw_iDLkCXQt";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  let timerGuardado = null;
-  let ultimoSyncMs = 0;
+  <!-- SUPABASE NUBE + AUTENTICACIÓN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://kaxsphuppagzchgsfklq.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_T-I15qDAIH2ev1hOwvFuHw_iDLkCXQt";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  async function guardarEnNube() {
-    const { data: { session } } = await sb.auth.getSession();
-    if (!session?.user) {
-      console.warn("Sin sesión activa: solo guardado local.");
-      return;
-    }
+    let timerGuardado = null;
+    let ultimoSyncMs = 0;
+    let aplicandoRemoto = false;
 
-    const payload = obtenerEstadoLocal(); // tu función actual de notas/carpetas
-    const ahoraIso = new Date().toISOString();
-
-    const { error } = await sb
-      .from("studyvault_state")
-      .upsert(
-        {
-          user_id: session.user.id,
-          state_json: payload,
-          updated_at: ahoraIso
-        },
-        { onConflict: "user_id" }
-      );
-
-    if (error) {
-      console.error("Error al guardar en Supabase:", error.message);
-      return;
-    }
-    ultimoSyncMs = Date.now();
-  }
-
-  function programarAutoguardado() {
-    // 1. Respaldo inmediato en localStorage / IndexedDB
-    clearTimeout(timerGuardado);
-    timerGuardado = setTimeout(() => {
-      guardarEnNube();
-    }, 1800);
-  }
-</script>
-<!-- Botón flotante / modal de acceso a Supabase -->
-<button id="sv-auth-btn" style="position:fixed;right:16px;bottom:16px;z-index:9999;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;cursor:pointer;">
-  Nube: Iniciar sesión
-</button>
-
-<div id="sv-auth-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;">
-  <div style="background:#111827;color:#f9fafb;padding:20px;border-radius:12px;width:320px;border:1px solid #374151;">
-    <h3 style="margin:0 0 12px;">Iniciar sesión en StudyVault</h3>
-    <input id="sv-email" type="email" placeholder="Correo" style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
-    <input id="sv-pass" type="password" placeholder="Contraseña" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button id="sv-close" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #4b5563;background:transparent;color:#e5e7eb;cursor:pointer;">Cerrar</button>
-      <button id="sv-login" type="button" style="padding:6px 12px;border-radius:6px;border:none;background:#10b981;color:#052e16;font-weight:600;cursor:pointer;">Entrar</button>
-    </div>
-    <p id="sv-auth-msg" style="margin:10px 0 0;font-size:12px;color:#fca5a5;"></p>
-  </div>
-</div>
-
-<script>
-  (function () {
-    const btn = document.getElementById("sv-auth-btn");
-    const modal = document.getElementById("sv-auth-modal");
-    const closeBtn = document.getElementById("sv-close");
-    const loginBtn = document.getElementById("sv-login");
-    const msg = document.getElementById("sv-auth-msg");
-
-    if (!btn || !modal || typeof sb === "undefined") return;
-
-    async function refrescarEstadoAuth() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        btn.textContent = "Nube: " + session.user.email.split("@")[0] + " (Salir)";
-      } else {
-        btn.textContent = "Nube: Iniciar sesión";
+    function obtenerEstadoLocal() {
+      if (window.StudyVaultCloud && typeof window.StudyVaultCloud.getState === "function") {
+        return window.StudyVaultCloud.getState();
+      }
+      try {
+        return JSON.parse(localStorage.getItem("studyvault_pro_stable_v1") || "{}");
+      } catch {
+        return {};
       }
     }
 
-    btn.addEventListener("click", async () => {
+    async function cargarDesdeNube() {
       const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        await sb.auth.signOut();
-        msg.textContent = "";
-        refrescarEstadoAuth();
-        return;
-      }
-      msg.textContent = "";
-      modal.style.display = "flex";
-    });
+      if (!session?.user) return;
 
-    closeBtn.addEventListener("click", () => {
-      modal.style.display = "none";
-    });
+      const { data, error } = await sb
+        .from("studyvault_state")
+        .select("state_json, updated_at")
+        .eq("user_id", session.user.id)
+        .maybeSingle();
 
-    loginBtn.addEventListener("click", async () => {
-      const email = document.getElementById("sv-email").value.trim();
-      const password = document.getElementById("sv-pass").value;
-      msg.style.color = "#93c5fd";
-      msg.textContent = "Entrando...";
-
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) {
-        msg.style.color = "#fca5a5";
-        msg.textContent = error.message;
+        console.error("Error al cargar desde Supabase:", error.message);
         return;
       }
-      msg.style.color = "#86efac";
-      msg.textContent = "Sesión iniciada: " + data.user.email;
-      modal.style.display = "none";
-      refrescarEstadoAuth();
-      if (typeof guardarEnNube === "function") {
-        await guardarEnNube();
+      if (!data?.state_json) return;
+
+      const local = obtenerEstadoLocal();
+      const localTs = Math.max(0, ...(local.docs || []).map(d => d.updatedAt || 0));
+      const remoteTs = data.updated_at ? Date.parse(data.updated_at) : 0;
+
+      if (!local.docs?.length || remoteTs >= localTs) {
+        aplicandoRemoto = true;
+        window.StudyVaultCloud?.applyRemoteState(data.state_json);
+        aplicandoRemoto = false;
+        ultimoSyncMs = Date.now();
       }
-    });
+    }
 
-    sb.auth.onAuthStateChange(() => {
+    async function guardarEnNube() {
+      if (aplicandoRemoto) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session?.user) return;
+
+      const payload = obtenerEstadoLocal();
+      const ahoraIso = new Date().toISOString();
+
+      const { error } = await sb
+        .from("studyvault_state")
+        .upsert(
+          { user_id: session.user.id, state_json: payload, updated_at: ahoraIso },
+          { onConflict: "user_id" }
+        );
+
+      if (error) {
+        console.error("Error al guardar en Supabase:", error.message);
+        return;
+      }
+      ultimoSyncMs = Date.now();
+    }
+
+    function programarAutoguardado() {
+      if (aplicandoRemoto) return;
+      clearTimeout(timerGuardado);
+      timerGuardado = setTimeout(() => { guardarEnNube(); }, 1800);
+    }
+
+    window.StudyVaultCloud?.onSave(programarAutoguardado);
+  </script>
+
+  <button id="sv-auth-btn" style="position:fixed;right:16px;bottom:64px;z-index:9999;padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#f8fafc;cursor:pointer;font-size:12px;font-weight:600;">
+    Nube: Iniciar sesión
+  </button>
+
+  <div id="sv-auth-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;">
+    <div style="background:#111827;color:#f9fafb;padding:20px;border-radius:12px;width:330px;border:1px solid #374151;">
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button id="sv-tab-login" type="button" style="flex:1;padding:6px;border-radius:6px;border:none;background:#10b981;color:#052e16;font-weight:700;font-size:12px;cursor:pointer;">Entrar</button>
+        <button id="sv-tab-signup" type="button" style="flex:1;padding:6px;border-radius:6px;border:1px solid #4b5563;background:transparent;color:#e5e7eb;font-weight:600;font-size:12px;cursor:pointer;">Crear cuenta</button>
+      </div>
+      <input id="sv-email" type="email" placeholder="Correo" style="width:100%;padding:8px;margin-bottom:8px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
+      <input id="sv-pass" type="password" placeholder="Contraseña" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#fff;" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="sv-close" type="button" style="padding:6px 10px;border-radius:6px;border:1px solid #4b5563;background:transparent;color:#e5e7eb;cursor:pointer;">Cerrar</button>
+        <button id="sv-login" type="button" style="padding:6px 12px;border-radius:6px;border:none;background:#10b981;color:#052e16;font-weight:600;cursor:pointer;">Entrar</button>
+      </div>
+      <p id="sv-auth-msg" style="margin:10px 0 0;font-size:12px;color:#fca5a5;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("sv-auth-btn");
+      const modal = document.getElementById("sv-auth-modal");
+      const closeBtn = document.getElementById("sv-close");
+      const submitBtn = document.getElementById("sv-login");
+      const tabLogin = document.getElementById("sv-tab-login");
+      const tabSignup = document.getElementById("sv-tab-signup");
+      const msg = document.getElementById("sv-auth-msg");
+      let mode = "login";
+
+      if (!btn || !modal || typeof sb === "undefined") return;
+
+      function setMode(next) {
+        mode = next;
+        msg.textContent = "";
+        submitBtn.textContent = mode === "login" ? "Entrar" : "Registrarme";
+        tabLogin.style.background = mode === "login" ? "#10b981" : "transparent";
+        tabLogin.style.color = mode === "login" ? "#052e16" : "#e5e7eb";
+        tabSignup.style.background = mode === "signup" ? "#2563eb" : "transparent";
+        tabSignup.style.color = mode === "signup" ? "#fff" : "#e5e7eb";
+      }
+
+      tabLogin.addEventListener("click", () => setMode("login"));
+      tabSignup.addEventListener("click", () => setMode("signup"));
+
+      async function refrescarEstadoAuth() {
+        const { data: { session } } = await sb.auth.getSession();
+        btn.textContent = session?.user
+          ? "Nube: " + session.user.email.split("@")[0] + " (Salir)"
+          : "Nube: Iniciar sesión";
+      }
+
+      btn.addEventListener("click", async () => {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session?.user) {
+          await sb.auth.signOut();
+          msg.textContent = "";
+          refrescarEstadoAuth();
+          return;
+        }
+        setMode("login");
+        modal.style.display = "flex";
+      });
+
+      closeBtn.addEventListener("click", () => { modal.style.display = "none"; });
+
+      submitBtn.addEventListener("click", async () => {
+        const email = document.getElementById("sv-email").value.trim();
+        const password = document.getElementById("sv-pass").value;
+        msg.style.color = "#93c5fd";
+        msg.textContent = mode === "login" ? "Entrando..." : "Creando cuenta...";
+
+        if (mode === "login") {
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) { msg.style.color = "#fca5a5"; msg.textContent = error.message; return; }
+          msg.style.color = "#86efac";
+          msg.textContent = "Sesión iniciada: " + data.user.email;
+          modal.style.display = "none";
+          refrescarEstadoAuth();
+          await cargarDesdeNube();
+          await guardarEnNube();
+        } else {
+          const { data, error } = await sb.auth.signUp({ email, password });
+          if (error) { msg.style.color = "#fca5a5"; msg.textContent = error.message; return; }
+          msg.style.color = "#86efac";
+          msg.textContent = data.session ? "Cuenta creada y conectada." : "Revisa tu correo para confirmar la cuenta.";
+          if (data.session) { modal.style.display = "none"; refrescarEstadoAuth(); await guardarEnNube(); }
+        }
+      });
+
+      sb.auth.onAuthStateChange((event, session) => {
+        refrescarEstadoAuth();
+        if (event === "SIGNED_IN" && session?.user) cargarDesdeNube();
+      });
+
       refrescarEstadoAuth();
-    });
-
-    refrescarEstadoAuth();
-  })();
-</script>
-</body></html>
+      cargarDesdeNube();
+    })();
+  </script>
+</body>
+</html>
