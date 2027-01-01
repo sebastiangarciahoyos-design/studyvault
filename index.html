@@ -142,9 +142,10 @@
     .editing-active { outline: 1.5px dashed rgba(99, 102, 241, 0.45); outline-offset: 8px; border-radius: 8px; }
 
     .sv-img-wrap { display: block; margin: 8px auto; text-align: center; break-inside: avoid; max-width: 100%; }
-    .sv-img-wrap.sv-float-left { float: left; margin: 2px 14px 8px 0; text-align: left; clear: left; }
-    .sv-img-wrap.sv-float-right { float: right; margin: 2px 0 8px 14px; text-align: right; clear: right; }
-    .sv-img-wrap.sv-float-center { float: none; display: block; margin: 8px auto; text-align: center; clear: both; }
+    .sv-img-wrap.sv-float-left { float: left; margin: 4px 16px 10px 0; max-width: 60%; shape-outside: margin-box; text-align: left; clear: left; }
+    .sv-img-wrap.sv-float-right { float: right; margin: 4px 0 10px 16px; max-width: 60%; shape-outside: margin-box; text-align: right; clear: right; }
+    .sv-img-wrap.sv-float-center { float: none; display: block; margin: 10px auto; text-align: center; clear: both; }
+    .sv-img-drop-target { outline: 2px dashed #4f46e5 !important; outline-offset: 2px; border-radius: 6px; }
     .sv-img-wrap.sv-img-pinned img { outline: 2px solid #4f46e5 !important; box-shadow: 0 0 0 3px rgba(79,70,229,0.2); }
     .sv-img-wrap img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35); cursor: zoom-in; display: inline-block; }
     .editing-active .sv-img-wrap img { cursor: move; }
@@ -184,8 +185,35 @@
     .sv-flash-new { animation: flashNew 1.3s ease-out; }
     @keyframes flashNew { 0% { background-color: rgba(99, 102, 241, 0.28); transform: translateX(4px); } 100% { background-color: transparent; transform: translateX(0); } }
 
+    #hoverTooltip { width: min(460px, 90vw); max-height: 280px; overflow: hidden; background: #0f172a !important; color: #f1f5f9 !important; border: 1px solid #334155 !important; border-radius: 12px; box-shadow: 0 16px 38px rgba(2,6,23,0.42); z-index: 65 !important; }
+    #hoverTooltipBody { white-space: pre-wrap; word-break: break-word; max-height: 215px; overflow: hidden; position: relative; line-height: 1.48; color: #f1f5f9; }
+    #hoverTooltipBody mark { border-radius: 3px; padding: 0 2px; color: #0f172a !important; }
+    #hoverTooltipBody p { margin: 0 0 5px 0; }
+    #hoverTooltipBody ul, #hoverTooltipBody ol { padding-left: 16px; margin: 0 0 5px 0; }
+    .sv-tt-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(to bottom, transparent, #0f172a) !important; pointer-events: none; }
+    .sv-tt-footer { color: #cbd5e1 !important; border-top: 1px solid #1e293b !important; }
+    #notePopover { min-width: 320px; min-height: 280px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); background: #ffffff !important; color: #0f172a; }
+    .dark #notePopover { background: #0f172a !important; color: #f1f5f9; }
+    #pomoAlarmModal .sv-alarm-card { background: #ffffff !important; color: #0f172a; }
+    .dark #pomoAlarmModal .sv-alarm-card { background: #0f172a !important; color: #f1f5f9; }
+    #notePopover.sv-pop-expanded { position: fixed !important; inset: 18px !important; width: auto !important; height: auto !important; max-width: 1080px !important; max-height: calc(100vh - 36px) !important; margin: 0 auto !important; border-radius: 18px !important; z-index: 65 !important; }
+    #notePopover.sv-pop-expanded .sv-pop-resize-handle { display: none !important; }
+    #popEditor:empty::before { content: attr(data-placeholder); color: #94a3b8; pointer-events: none; }
+    #popEditor mark { border-radius: 3px; padding: 0 2px; color: #0f172a; }
+    #popEditor p { margin: 0 0 4px 0; }
+    #popEditor ul { list-style: disc; padding-left: 18px; margin: 0 0 4px 0; }
+    #popEditor ol { list-style: decimal; padding-left: 18px; margin: 0 0 4px 0; }
+    .sv-pop-resize-handle { position: absolute; bottom: 2px; width: 16px; height: 16px; touch-action: none; z-index: 10; display: flex; align-items: flex-end; justify-content: flex-end; opacity: 0.45; transition: opacity 0.15s; }
+    .sv-pop-resize-handle:hover { opacity: 1; }
+    #popResizeBR { right: 2px; cursor: nwse-resize; }
+    #popResizeBL { left: 2px; cursor: nesw-resize; }
+    @keyframes svSavePulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.75); background-color: #10b981; } 100% { box-shadow: 0 0 0 10px rgba(16,185,129,0); } }
+    .sv-save-pulse { animation: svSavePulse 0.65s ease-out; }
+    @keyframes svAlarmRing { 0%, 100% { transform: scale(1) rotate(0deg); } 20% { transform: scale(1.08) rotate(-8deg); } 40% { transform: scale(1.08) rotate(8deg); } 60% { transform: scale(1.05) rotate(-5deg); } 80% { transform: scale(1.05) rotate(5deg); } }
+    .sv-alarm-bell { animation: svAlarmRing 0.9s ease-in-out infinite; display: inline-block; }
     @media (max-width: 640px) {
-      #notePopover { left: 8px !important; right: 8px !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; top: auto !important; width: auto !important; max-height: min(74dvh, 76vh); border-radius: 16px !important; }
+      #notePopover { left: 8px !important; right: 8px !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; top: auto !important; width: auto !important; height: auto !important; max-height: min(80dvh, 82vh); border-radius: 16px !important; }
+      .sv-pop-resize-handle { display: none !important; }
     }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: fadeIn 0.16s ease-out; }
@@ -215,7 +243,7 @@
 
     @media print {
       html, body { height: auto !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; }
-      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
+      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #pomoAlarmModal, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
       main, #docScroll { overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
       #docViewport { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       .editing-active { outline: none !important; }
@@ -627,7 +655,7 @@
     <button id="selReadFromHereBtn" class="px-2 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-semibold text-[11px] whitespace-nowrap">🔊 Leer</button>
   </div>
 
-  <div id="hoverTooltip" class="hidden fixed z-40 max-w-[300px] bg-slate-900/95 text-white text-[11px] rounded-xl px-3 py-2 shadow-float pointer-events-none leading-snug"></div>
+  <div id="hoverTooltip" class="hidden fixed text-[11.5px] px-3.5 py-2.5 pointer-events-none leading-snug"></div>
 
   <div id="imgResizeBar" class="hidden fixed z-50 bg-slate-900 text-white rounded-xl shadow-float px-2.5 py-2 flex items-center gap-1.5 flex-wrap text-[11px] animate-in max-w-[95vw]">
     <span class="font-bold whitespace-nowrap">🖼️</span>
@@ -644,6 +672,7 @@
     <button id="imgPinBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold">📌 Fijar</button>
     <button id="imgOccludeBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-violet-600 font-semibold">🧩 Ocluir</button>
     <button id="imgResizeZoom" class="px-1.5 py-0.5 rounded bg-brand-600 hover:bg-brand-500">🔍</button>
+    <span class="w-full sm:w-auto text-[10px] text-slate-400 px-1 whitespace-nowrap">↑↓ mover bloque · ←→ rodear texto · Doble clic lupa</span>
     <button id="imgResizeClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
   </div>
 
@@ -661,22 +690,36 @@
     <button id="tableEditClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
   </div>
 
-  <div id="notePopover" class="hidden fixed z-50 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-float overflow-hidden flex flex-col animate-in">
-    <div class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-      <input id="popTitleInput" type="text" class="bg-transparent text-xs font-bold flex-1 min-w-0 focus:outline-none focus:ring-1 focus:ring-brand-500 rounded px-1" placeholder="Término o título">
+  <div id="notePopover" class="hidden fixed z-50 w-[460px] h-[440px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl shadow-float overflow-hidden flex flex-col animate-in">
+    <div id="popDragHeader" class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 cursor-move select-none shrink-0" style="touch-action:none">
+      <input id="popTitleInput" type="text" class="bg-transparent text-xs sm:text-sm font-bold flex-1 min-w-0 focus:outline-none focus:ring-1 focus:ring-brand-500 rounded px-1 cursor-text" placeholder="Término o título">
       <div class="flex items-center gap-1 shrink-0">
-        <button id="popDictateBtn" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">🎙️</button>
-        <button id="popTtsBtn" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">🔊</button>
-        <button id="popCloseBtn" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs">✕</button>
+        <button id="popDictateBtn" type="button" title="Dictar" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">🎙️</button>
+        <button id="popTtsBtn" type="button" title="Escuchar nota" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-xs">🔊</button>
+        <button id="popExpandBtn" type="button" title="Ampliar / restaurar vista" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs">⤢</button>
+        <button id="popCloseBtn" type="button" title="Cerrar" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-700 font-bold text-xs">✕</button>
       </div>
     </div>
-    <div class="p-3.5 space-y-2.5 overflow-y-auto max-h-[62vh] text-xs">
-      <div class="flex items-center justify-between">
+    <div class="p-3.5 flex-1 min-h-0 flex flex-col gap-2 overflow-y-auto text-xs">
+      <div class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <span class="text-[11px] font-semibold text-slate-500">Color de subrayado:</span>
         <div id="popColorPicker" class="flex items-center gap-1.5"></div>
       </div>
-      <textarea id="popTextarea" rows="4" placeholder="Escribe la definición, perla clínica, mecanismo o recordatorio..." class="w-full p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500/40"></textarea>
-      <div class="space-y-1.5">
+      <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 shrink-0 flex-wrap">
+        <div class="flex items-center gap-1" id="popInlineHlBar">
+          <span class="text-[10px] font-semibold text-slate-500 mr-0.5">Resaltar:</span>
+          <button type="button" data-pophl="#fef08a" title="Resaltar amarillo" class="w-4 h-4 rounded-full border border-slate-300" style="background:#fef08a"></button>
+          <button type="button" data-pophl="#bbf7d0" title="Resaltar verde" class="w-4 h-4 rounded-full border border-slate-300" style="background:#bbf7d0"></button>
+          <button type="button" data-pophl="#bfdbfe" title="Resaltar azul" class="w-4 h-4 rounded-full border border-slate-300" style="background:#bfdbfe"></button>
+          <button type="button" data-pophl="#fbcfe8" title="Resaltar rosa" class="w-4 h-4 rounded-full border border-slate-300" style="background:#fbcfe8"></button>
+          <button type="button" data-pophl="#fed7aa" title="Resaltar naranja" class="w-4 h-4 rounded-full border border-slate-300" style="background:#fed7aa"></button>
+          <button type="button" data-pophl="#e9d5ff" title="Resaltar morado" class="w-4 h-4 rounded-full border border-slate-300" style="background:#e9d5ff"></button>
+        </div>
+        <button id="popAddSubNoteBtn" type="button" title="Crear sub-nota dentro de esta nota" class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-[10.5px] font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition">+ Sub-nota</button>
+      </div>
+      <div id="popEditor" contenteditable="true" data-placeholder="Escribe la definición, perla clínica, mecanismo o recordatorio... (doble Enter guarda)" class="w-full min-h-[120px] flex-1 overflow-y-auto p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-[12.5px] leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500/40 whitespace-pre-wrap break-words"></div>
+      <div id="popSubNotesWrap" class="hidden space-y-1.5 shrink-0"></div>
+      <div class="space-y-1.5 shrink-0">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold text-slate-500">Imágenes adjuntas</span>
           <label class="px-2 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -685,15 +728,17 @@
         </div>
         <div id="popImagesWrap" class="space-y-2"></div>
       </div>
-      <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-        <button id="popMasteredBtn" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold transition">Dominada ✓</button>
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 shrink-0">
+        <button id="popMasteredBtn" type="button" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold transition">Dominada ✓</button>
         <div class="flex items-center gap-1">
-          <button id="popDeleteBtn" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-[11px] font-semibold">Eliminar</button>
-          <button id="popSaveBtn" class="px-3 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-semibold shadow-sm">Guardar</button>
+          <button id="popDeleteBtn" type="button" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-[11px] font-semibold">Eliminar</button>
+          <button id="popSaveBtn" type="button" class="px-3 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-semibold shadow-sm transition">Guardar</button>
         </div>
       </div>
-      <div id="popMeta" class="text-[10px] text-slate-400"></div>
+      <div id="popMeta" class="text-[10px] text-slate-400 shrink-0"></div>
     </div>
+    <div id="popResizeBL" class="sv-pop-resize-handle" title="Redimensionar"><svg class="w-3 h-3 text-slate-400" viewBox="0 0 12 12"><path d="M1 1v10h10M1 6l5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+    <div id="popResizeBR" class="sv-pop-resize-handle" title="Redimensionar"><svg class="w-3 h-3 text-slate-400" viewBox="0 0 12 12"><path d="M11 1v10H1M11 6l-5 5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
   </div>
 
   <div id="ctxMenu" class="hidden fixed z-[55] w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-float py-1 text-xs animate-in"></div>
@@ -809,6 +854,24 @@
     <div id="stickyToolbarMeta" class="text-[10px] text-slate-400 text-center"></div>
   </div>
   <div id="stickyLayer" class="fixed inset-0 z-[55] pointer-events-none"></div>
+
+  <!-- MODAL ALARMA POMODORO -->
+  <div id="pomoAlarmModal" class="hidden fixed inset-0 z-[90] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sv-alarm-card w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border-2 border-rose-500 shadow-2xl p-6 text-center space-y-4 animate-in">
+      <div class="text-5xl sv-alarm-bell">⏰</div>
+      <div class="space-y-1">
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">¡Tiempo completado!</h2>
+        <p id="pomoAlarmSubtitle" class="text-sm text-slate-600 dark:text-slate-300 font-medium">Has terminado tu ciclo de estudio Pomodoro.</p>
+      </div>
+      <div class="flex flex-col gap-2 pt-2">
+        <button id="pomoAlarmStopBtn" type="button" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-lg transition">🔇 Detener alarma</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="pomoAlarmBreakBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">☕ Descanso 5 min</button>
+          <button id="pomoAlarmNewBtn" type="button" class="py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">🚀 Nuevo ciclo 25 min</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toastWrap" class="fixed bottom-4 left-4 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
@@ -1703,11 +1766,19 @@
         else { activeResizeImg.style.width = `${v}%`; if (fig) fig.style.width = ''; }
         document.getElementById('imgResizeRange').value = v; document.getElementById('imgResizeVal').textContent = `${v}%`; syncActiveDocFromDOM();
       }
+      function clearImgManualOffset(el) {
+        if (!el) return;
+        el.style.position = '';
+        el.style.left = '';
+        el.style.top = '';
+        el.style.transform = '';
+      }
       function applyAlignImg(align) {
         if (!activeResizeImg) return; const fig = activeResizeImg.closest('.sv-img-wrap'); if (!fig) return;
+        clearImgManualOffset(fig);
         fig.classList.remove('sv-float-left', 'sv-float-right', 'sv-float-center'); fig.dataset.align = align;
-        const curPct = parseInt(activeResizeImg.style.width, 10) || 45;
-        if (align === 'left' || align === 'right') { fig.classList.add(align === 'left' ? 'sv-float-left' : 'sv-float-right'); activeResizeImg.style.width = '100%'; fig.style.width = `${curPct > 65 ? 45 : curPct}%`; }
+        const curPct = parseInt(fig.style.width || activeResizeImg.style.width, 10) || 45;
+        if (align === 'left' || align === 'right') { fig.classList.add(align === 'left' ? 'sv-float-left' : 'sv-float-right'); activeResizeImg.style.width = '100%'; fig.style.width = `${Math.min(60, curPct > 65 ? 45 : curPct)}%`; }
         else { fig.classList.add('sv-float-center'); fig.style.width = ''; activeResizeImg.style.width = `${curPct}%`; }
         syncActiveDocFromDOM(); openImgResizeBar(activeResizeImg);
       }
@@ -1724,12 +1795,25 @@
         wrap.innerHTML = COLORS.map(c => `<button type="button" data-col="${c.id}" title="${c.name}" class="w-4 h-4 rounded-full border-2 transition ${c.id===activeColor?'border-slate-900 dark:border-white scale-110':'border-transparent'}" style="background:${c.bg}; box-shadow:inset 0 0 0 1px ${c.bd}"></button>`).join('');
         wrap.querySelectorAll('button').forEach(b => { b.addEventListener('mousedown', (e) => e.preventDefault()); b.addEventListener('click', (e) => { e.stopPropagation(); onPick(b.dataset.col); }); });
       }
+      function plainTextToNoteHtml(txt) {
+        if (!txt) return '';
+        return esc(String(txt)).replace(/\r?\n/g, '<br>');
+      }
+      function getNoteDisplayHtml(note) {
+        if (note && note.html && String(note.html).trim()) return sanitizeHtml(note.html);
+        return plainTextToNoteHtml(note?.text || '');
+      }
       function persistPopoverDraft() {
         if (!currentNoteId) return null;
         const note = (getActiveDoc().notes || []).find(n => n.id === currentNoteId);
         if (!note) return null;
+        const ed = document.getElementById('popEditor');
         note.term = document.getElementById('popTitleInput').value.trim() || 'Sin título';
-        note.text = document.getElementById('popTextarea').value;
+        if (ed) {
+          note.html = sanitizeHtml(ed.innerHTML);
+          note.text = (ed.innerText || '').replace(/\u00a0/g, ' ').trimEnd();
+        }
+        note.subNotes = Array.isArray(note.subNotes) ? note.subNotes : [];
         note.updatedAt = Date.now();
         return note;
       }
@@ -1836,24 +1920,89 @@
         openNotePopover(note.id, firstMark);
       }
 
+      const POP_SIZE_KEY = 'studyvault_note_pop_size_v1';
+      function loadPopSize() {
+        try {
+          const s = JSON.parse(localStorage.getItem(POP_SIZE_KEY) || 'null');
+          if (s && Number(s.w) >= 320 && Number(s.h) >= 280) return { w: Number(s.w), h: Number(s.h) };
+        } catch {}
+        return { w: Math.min(460, window.innerWidth - 24), h: Math.min(440, window.innerHeight - 90) };
+      }
+      function savePopSize(w, h) {
+        try { localStorage.setItem(POP_SIZE_KEY, JSON.stringify({ w: Math.round(w), h: Math.round(h) })); } catch {}
+      }
+      function renderPopoverSubNotes(note) {
+        const wrap = document.getElementById('popSubNotesWrap');
+        if (!wrap) return;
+        note.subNotes = Array.isArray(note.subNotes) ? note.subNotes : [];
+        if (!note.subNotes.length) { wrap.classList.add('hidden'); wrap.innerHTML = ''; return; }
+        wrap.classList.remove('hidden');
+        const colHex = { yellow:'#fef08a', green:'#bbf7d0', blue:'#bfdbfe', pink:'#fbcfe8', orange:'#fed7aa', purple:'#e9d5ff' };
+        wrap.innerHTML = `<div class="text-[10.5px] font-bold text-slate-500 uppercase tracking-wide">Sub-notas (${note.subNotes.length})</div>` +
+          note.subNotes.map(sn => {
+            const bg = colHex[sn.color] || '#e0e7ff';
+            return `<details open class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 overflow-hidden" data-sub-id="${esc(sn.id)}">
+              <summary class="px-2.5 py-1.5 flex items-center gap-1.5 cursor-pointer select-none" style="border-left:4px solid ${bg}">
+                <input type="text" data-sub-term="${esc(sn.id)}" value="${esc(sn.term || '')}" placeholder="Título de sub-nota" class="flex-1 min-w-0 bg-transparent text-[11.5px] font-bold focus:outline-none focus:ring-1 focus:ring-brand-500 rounded px-1">
+                <button type="button" data-sub-del="${esc(sn.id)}" title="Eliminar sub-nota" class="text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60 px-1.5 rounded text-[10.5px] font-bold shrink-0">✕</button>
+              </summary>
+              <div contenteditable="true" data-sub-editor="${esc(sn.id)}" data-placeholder="Detalle de la sub-nota..." class="px-2.5 py-2 text-[11.5px] leading-relaxed bg-white dark:bg-slate-950 border-t border-slate-200/70 dark:border-slate-700 focus:outline-none whitespace-pre-wrap break-words min-h-[48px]">${sn.html ? sanitizeHtml(sn.html) : plainTextToNoteHtml(sn.text || '')}</div>
+            </details>`;
+          }).join('');
+        wrap.querySelectorAll('[data-sub-term]').forEach(inp => {
+          inp.addEventListener('click', (e) => e.stopPropagation());
+          inp.addEventListener('input', () => {
+            const sn = (note.subNotes || []).find(x => x.id === inp.dataset.subTerm);
+            if (sn) { sn.term = inp.value; sn.updatedAt = Date.now(); note.updatedAt = Date.now(); saveState(); }
+          });
+        });
+        wrap.querySelectorAll('[data-sub-editor]').forEach(ed => {
+          ed.addEventListener('input', () => {
+            const sn = (note.subNotes || []).find(x => x.id === ed.dataset.subEditor);
+            if (sn) { sn.html = sanitizeHtml(ed.innerHTML); sn.text = (ed.innerText || '').trimEnd(); sn.updatedAt = Date.now(); note.updatedAt = Date.now(); saveState(); }
+          });
+        });
+        wrap.querySelectorAll('[data-sub-del]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            note.subNotes = (note.subNotes || []).filter(x => x.id !== btn.dataset.subDel);
+            note.updatedAt = Date.now(); saveState(); renderPopoverSubNotes(note);
+          });
+        });
+      }
       function refreshNotePopoverMeta(note, opts = {}) {
         document.getElementById('popTitleInput').value = note.term || '';
-        document.getElementById('popMeta').textContent = `Actualizado: ${new Date(note.updatedAt || Date.now()).toLocaleString('es-CO')}`;
+        document.getElementById('popMeta').textContent = `Actualizado: ${new Date(note.updatedAt || Date.now()).toLocaleString('es-CO')} · Doble Enter para guardar`;
         document.getElementById('popMasteredBtn').className = note.mastered ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-semibold' : 'px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-600 text-[11px] font-semibold';
-        buildColorDots('popColorPicker', note.color, (col) => { persistPopoverDraft(); note.color = col; note.updatedAt = Date.now(); state.activeColor = col; updateMarkInDOM(note); syncActiveDocFromDOM(); renderNotesDrawer(); refreshNotePopoverMeta(note, { skipImages: true }); });
+        buildColorDots('popColorPicker', note.color, (col) => { persistPopoverDraft(); note.color = col; note.updatedAt = Date.now(); state.activeColor = col; updateMarkInDOM(note); syncActiveDocFromDOM(); renderNotesDrawer(); refreshNotePopoverMeta(note, { skipImages: true, skipSubNotes: true }); });
+        if (!opts.skipSubNotes) renderPopoverSubNotes(note);
         if (!opts.skipImages) renderPopoverImages(note);
       }
       function openNotePopover(noteId, anchorEl) {
         const note = (getActiveDoc().notes || []).find(n => n.id === noteId); if (!note) return;
         currentNoteId = noteId;
         const pop = document.getElementById('notePopover');
-        document.getElementById('popTextarea').value = note.text || '';
-        refreshNotePopoverMeta(note); pop.classList.remove('hidden');
-        if (window.innerWidth > 640) {
-          if (anchorEl) { const r = anchorEl.getBoundingClientRect(); pop.style.top = `${Math.min(window.innerHeight - 380, Math.max(60, r.bottom + 8))}px`; pop.style.left = `${Math.min(window.innerWidth - 332, Math.max(12, r.left))}px`; }
-          else { pop.style.top = '88px'; pop.style.left = `${Math.max(20, window.innerWidth - 360)}px`; }
+        const ed = document.getElementById('popEditor');
+        if (ed) ed.innerHTML = getNoteDisplayHtml(note);
+        refreshNotePopoverMeta(note);
+        pop.classList.remove('hidden');
+        if (window.innerWidth > 640 && !pop.classList.contains('sv-pop-expanded')) {
+          const sz = loadPopSize();
+          const w = Math.min(sz.w, window.innerWidth - 20), h = Math.min(sz.h, window.innerHeight - 20);
+          pop.style.width = `${w}px`;
+          pop.style.height = `${h}px`;
+          if (anchorEl) {
+            const r = anchorEl.getBoundingClientRect();
+            const top = (r.bottom + 8 + h <= window.innerHeight - 8) ? r.bottom + 8 : Math.max(12, window.innerHeight - h - 12);
+            const left = Math.min(window.innerWidth - w - 12, Math.max(12, r.left));
+            pop.style.top = `${top}px`;
+            pop.style.left = `${left}px`;
+          } else {
+            pop.style.top = '80px';
+            pop.style.left = `${Math.max(16, window.innerWidth - w - 24)}px`;
+          }
         }
-        document.getElementById('popTextarea').focus();
+        if (ed) ed.focus();
       }
       function showLightbox(src) { if (!src) return; document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.remove('hidden'); }
       document.getElementById('lightbox').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
@@ -1889,11 +2038,23 @@
         const mk = e.target.closest('mark.sv-mark'); if (!mk || window.innerWidth <= 640) return;
         const note = (getActiveDoc().notes || []).find(n => n.id === mk.dataset.noteId); if (!note) return;
         const tt = document.getElementById('hoverTooltip');
-        tt.innerHTML = `<div class="font-bold text-amber-300 mb-0.5">${esc(note.term)}</div><div>${esc(note.text || '(Clic para escribir definición)')}</div>`;
-        const r = mk.getBoundingClientRect();
-        tt.style.top = `${Math.min(window.innerHeight - 100, r.bottom + 6)}px`;
-        tt.style.left = `${Math.min(window.innerWidth - 310, Math.max(8, r.left))}px`;
+        const bodyHtml = getNoteDisplayHtml(note) || '<span class="italic text-slate-400">(Clic para escribir definición)</span>';
+        const subCount = Array.isArray(note.subNotes) ? note.subNotes.length : 0;
+        const isLong = (note.text || '').length > 260 || (note.text || '').split(/\r?\n/).length > 7;
+        tt.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1 pb-1 border-b border-slate-700/80"><span class="font-bold text-amber-300 truncate">${esc(note.term)}</span>${subCount ? `<span class="px-1.5 py-0.2 rounded-full bg-indigo-500/30 text-indigo-200 text-[9.5px] font-bold shrink-0">+${subCount} sub</span>` : ''}</div><div id="hoverTooltipBody">${bodyHtml}${isLong ? '<div class="sv-tt-fade"></div>' : ''}</div><div class="sv-tt-footer mt-1.5 pt-1 text-[9.5px] flex items-center justify-between"><span>Clic para previsualizar completa y editar</span><span>${note.mastered ? '✓ Dominada' : ''}</span></div>`;
+        tt.style.visibility = 'hidden';
         tt.classList.remove('hidden');
+        const r = mk.getBoundingClientRect();
+        const ttRect = tt.getBoundingClientRect();
+        const w = ttRect.width || 420, h = ttRect.height || 180;
+        const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
+        const spaceBelow = window.innerHeight - r.bottom - 10;
+        const top = (spaceBelow >= h || r.top < h + 10)
+          ? Math.max(8, Math.min(window.innerHeight - h - 8, r.bottom + 8))
+          : Math.max(8, r.top - h - 8);
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+        tt.style.visibility = 'visible';
       });
       docContent.addEventListener('mouseout', (e) => { if (e.target.closest('mark.sv-mark')) document.getElementById('hoverTooltip').classList.add('hidden'); });
       docContent.addEventListener('click', (e) => {
@@ -2043,7 +2204,7 @@
         } catch { toast('No se pudo procesar la imagen.', 'error'); }
       }
       document.getElementById('docImgInput').addEventListener('change', (e) => { insertImageIntoDoc(e.target.files[0]); e.target.value = ''; });
-      document.getElementById('popTextarea').addEventListener('paste', async (e) => { const i = [...(e.clipboardData?.items||[])].find(x => x.type.startsWith('image/')); if (!i || !currentNoteId) return; e.preventDefault(); await addImageToNote(currentNoteId, i.getAsFile()); });
+      document.getElementById('popEditor').addEventListener('paste', async (e) => { const i = [...(e.clipboardData?.items||[])].find(x => x.type.startsWith('image/')); if (!i || !currentNoteId) return; e.preventDefault(); await addImageToNote(currentNoteId, i.getAsFile()); });
       document.getElementById('popImgInput').addEventListener('change', async (e) => { if (!currentNoteId || !e.target.files[0]) return; await addImageToNote(currentNoteId, e.target.files[0]); e.target.value = ''; });
       async function addImageToNote(noteId, file) {
         try {
@@ -2279,11 +2440,82 @@
         draw(); document.getElementById('cmdSearch').addEventListener('input', e => draw(e.target.value));
       }
 
-      /* ----------------------- Pomodoro ----------------------- */
+      /* ----------------------- Pomodoro + Alarma ----------------------- */
       let pomoTimer = null, pomoRunning = false, pomoMode = 'down', pomoTotal = 1500, pomoSec = 1500;
+      let pomoAudioCtx = null, pomoAlarmInterval = null;
       const fmtSec = (s) => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+      function unlockPomoAudio() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!pomoAudioCtx) pomoAudioCtx = new AC();
+          if (pomoAudioCtx.state === 'suspended') pomoAudioCtx.resume().catch(() => {});
+        } catch {}
+      }
+      function playAlarmBurst() {
+        try {
+          unlockPomoAudio();
+          if (!pomoAudioCtx) return;
+          const now = pomoAudioCtx.currentTime;
+          const tones = [880, 1175, 880, 1320];
+          tones.forEach((freq, i) => {
+            const osc1 = pomoAudioCtx.createOscillator();
+            const osc2 = pomoAudioCtx.createOscillator();
+            const gain = pomoAudioCtx.createGain();
+            osc1.type = 'sawtooth'; osc2.type = 'square';
+            osc1.frequency.setValueAtTime(freq, now + i * 0.16);
+            osc2.frequency.setValueAtTime(freq * 1.01, now + i * 0.16);
+            gain.gain.setValueAtTime(0.001, now + i * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.42, now + i * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.16 + 0.14);
+            osc1.connect(gain); osc2.connect(gain); gain.connect(pomoAudioCtx.destination);
+            osc1.start(now + i * 0.16); osc2.start(now + i * 0.16);
+            osc1.stop(now + i * 0.16 + 0.15); osc2.stop(now + i * 0.16 + 0.15);
+          });
+        } catch {}
+      }
+      function stopPomoAlarm() {
+        if (pomoAlarmInterval) { clearInterval(pomoAlarmInterval); pomoAlarmInterval = null; }
+        document.getElementById('pomoAlarmModal')?.classList.add('hidden');
+      }
+      function triggerPomoAlarm() {
+        stopPomoAlarm();
+        const mins = Math.max(1, Math.round(pomoTotal / 60));
+        const sub = document.getElementById('pomoAlarmSubtitle');
+        if (sub) sub.textContent = `Completaste ${mins} ${mins === 1 ? 'minuto' : 'minutos'} de enfoque.`;
+        document.getElementById('pomoAlarmModal')?.classList.remove('hidden');
+        playAlarmBurst();
+        pomoAlarmInterval = setInterval(playAlarmBurst, 1500);
+        try {
+          if (window.Notification && Notification.permission === 'granted') {
+            new Notification('StudyVault — ¡Tiempo completado!', { body: `Completaste ${mins} min de Pomodoro.` });
+          }
+        } catch {}
+      }
       function updatePomoUI() { const t = fmtSec(pomoSec); document.getElementById('pomoPillText').textContent = t; document.getElementById('pomoDisplay').textContent = t; document.getElementById('pomoMiniText').textContent = t; document.getElementById('pomoStartPause').textContent = pomoRunning ? 'Pausar' : 'Iniciar'; document.getElementById('pomoTodayMin').textContent = state.pomo.minutes; document.getElementById('pomoTodayCycles').textContent = state.pomo.cycles; }
-      function togglePomo() { if (pomoRunning) { clearInterval(pomoTimer); pomoRunning = false; } else { pomoRunning = true; pomoTimer = setInterval(() => { if (pomoMode === 'down') { pomoSec--; if (pomoSec <= 0) { clearInterval(pomoTimer); pomoRunning = false; pomoSec = 0; state.pomo.cycles++; saveState(); toast('¡Ciclo completado!', 'success'); } } else pomoSec++; updatePomoUI(); }, 1000); } updatePomoUI(); }
+      function togglePomo() {
+        if (pomoRunning) { clearInterval(pomoTimer); pomoRunning = false; }
+        else {
+          unlockPomoAudio();
+          pomoRunning = true;
+          pomoTimer = setInterval(() => {
+            if (pomoMode === 'down') {
+              pomoSec--;
+              if (pomoSec <= 0) {
+                clearInterval(pomoTimer); pomoRunning = false; pomoSec = 0;
+                state.pomo.cycles++; state.pomo.minutes = (state.pomo.minutes || 0) + Math.max(1, Math.round(pomoTotal / 60));
+                saveState(); updatePomoUI(); triggerPomoAlarm(); toast('¡Ciclo completado!', 'success');
+                return;
+              }
+            } else pomoSec++;
+            updatePomoUI();
+          }, 1000);
+        }
+        updatePomoUI();
+      }
+      document.getElementById('pomoAlarmStopBtn')?.addEventListener('click', stopPomoAlarm);
+      document.getElementById('pomoAlarmBreakBtn')?.addEventListener('click', () => { stopPomoAlarm(); clearInterval(pomoTimer); pomoMode = 'down'; pomoTotal = 300; pomoSec = 300; pomoRunning = false; togglePomo(); });
+      document.getElementById('pomoAlarmNewBtn')?.addEventListener('click', () => { stopPomoAlarm(); clearInterval(pomoTimer); pomoMode = 'down'; pomoTotal = 1500; pomoSec = 1500; pomoRunning = false; togglePomo(); });
       document.getElementById('btnPomoPill').addEventListener('click', () => document.getElementById('pomoWidget').classList.toggle('hidden'));
       document.getElementById('pomoCloseBtn').addEventListener('click', () => document.getElementById('pomoWidget').classList.add('hidden'));
       document.getElementById('pomoStartPause').addEventListener('click', togglePomo);
@@ -2679,17 +2911,146 @@
       document.getElementById('selReadFromHereBtn').addEventListener('click', () => { document.getElementById('ttsBar').classList.remove('hidden'); prepareTtsSentences(window.getSelection()?.toString() || ''); speakCurrent(); document.getElementById('selectionBar').classList.add('hidden'); });
       document.getElementById('popCloseBtn').addEventListener('click', () => { persistPopoverDraft(); saveState(); renderNotesDrawer(); document.getElementById('notePopover').classList.add('hidden'); });
       document.getElementById('popSaveBtn').addEventListener('click', () => { persistPopoverDraft(); saveState(); renderNotesDrawer(); renderActiveDocMeta(); document.getElementById('notePopover').classList.add('hidden'); toast('Anotación guardada.', 'success'); });
-      document.getElementById('popTextarea').addEventListener('input', () => { persistPopoverDraft(); saveState(); renderNotesDrawer(); });
+      const popEditorEl = document.getElementById('popEditor');
+      let popLastEnterTs = 0;
+      if (popEditorEl) {
+        popEditorEl.addEventListener('input', () => { persistPopoverDraft(); saveState(); renderNotesDrawer(); });
+        popEditorEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            const now = Date.now();
+            if (now - popLastEnterTs < 650) {
+              e.preventDefault();
+              popLastEnterTs = 0;
+              // Clean trailing empty break/div left by first Enter
+              const last = popEditorEl.lastChild;
+              if (last && last.nodeName === 'BR') last.remove();
+              else if (last && last.nodeType === 1 && (last.nodeName === 'DIV' || last.nodeName === 'P') && !(last.textContent || '').trim() && !last.querySelector('img')) last.remove();
+              persistPopoverDraft(); saveState(); renderNotesDrawer(); renderActiveDocMeta();
+              document.getElementById('notePopover')?.classList.add('hidden');
+              toast('Nota guardada ✓', 'success');
+              return;
+            }
+            popLastEnterTs = now;
+          } else {
+            popLastEnterTs = 0;
+          }
+        });
+      }
+      document.querySelectorAll('#popInlineHlBar [data-pophl]').forEach(btn => {
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => {
+          const ed = document.getElementById('popEditor'); if (!ed) return;
+          const sel = window.getSelection();
+          if (!sel || sel.isCollapsed || !ed.contains(sel.anchorNode)) { toast('Selecciona texto dentro de la nota para subrayar.', 'info'); return; }
+          const bg = btn.dataset.pophl;
+          const range = sel.getRangeAt(0);
+          const mk = document.createElement('mark');
+          mk.style.backgroundColor = bg;
+          mk.style.borderRadius = '3px';
+          mk.style.padding = '0 2px';
+          try { range.surroundContents(mk); }
+          catch { mk.appendChild(range.extractContents()); range.insertNode(mk); }
+          sel.removeAllRanges();
+          persistPopoverDraft(); saveState(); renderNotesDrawer();
+        });
+      });
+      document.getElementById('popAddSubNoteBtn')?.addEventListener('click', () => {
+        const note = persistPopoverDraft(); if (!note) return;
+        const ed = document.getElementById('popEditor');
+        let title = 'Sub-nota';
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && ed && ed.contains(sel.anchorNode)) {
+          const txt = sel.toString().trim();
+          if (txt) title = txt.slice(0, 60);
+        }
+        note.subNotes = Array.isArray(note.subNotes) ? note.subNotes : [];
+        const newSub = { id: uid('sub'), term: title, color: note.color || 'yellow', text: '', html: '', updatedAt: Date.now() };
+        note.subNotes.push(newSub);
+        saveState();
+        renderPopoverSubNotes(note);
+        requestAnimationFrame(() => {
+          const subEd = document.querySelector(`[data-sub-editor="${newSub.id}"]`);
+          if (subEd) subEd.focus();
+        });
+      });
+      document.getElementById('popExpandBtn')?.addEventListener('click', () => {
+        const pop = document.getElementById('notePopover');
+        const btn = document.getElementById('popExpandBtn');
+        if (!pop) return;
+        const exp = pop.classList.toggle('sv-pop-expanded');
+        if (btn) btn.textContent = exp ? '⤡' : '⤢';
+      });
+      // Drag #notePopover by header
+      (() => {
+        const hdr = document.getElementById('popDragHeader'), pop = document.getElementById('notePopover');
+        if (!hdr || !pop) return;
+        let dragging = false, offX = 0, offY = 0;
+        hdr.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button,input') || pop.classList.contains('sv-pop-expanded') || window.innerWidth <= 640) return;
+          dragging = true;
+          const r = pop.getBoundingClientRect();
+          offX = e.clientX - r.left; offY = e.clientY - r.top;
+          try { hdr.setPointerCapture(e.pointerId); } catch {}
+        });
+        hdr.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const nx = Math.max(8, Math.min(window.innerWidth - 140, e.clientX - offX));
+          const ny = Math.max(8, Math.min(window.innerHeight - 80, e.clientY - offY));
+          pop.style.left = `${nx}px`; pop.style.top = `${ny}px`;
+        });
+        hdr.addEventListener('pointerup', () => { dragging = false; });
+        hdr.addEventListener('pointercancel', () => { dragging = false; });
+      })();
+      // Resize #notePopover from bottom-left & bottom-right corners
+      (() => {
+        const pop = document.getElementById('notePopover');
+        if (!pop) return;
+        const attach = (id, dir) => {
+          const handle = document.getElementById(id); if (!handle) return;
+          let active = false, startX = 0, startY = 0, startW = 0, startH = 0, startL = 0;
+          handle.addEventListener('pointerdown', (e) => {
+            if (pop.classList.contains('sv-pop-expanded') || window.innerWidth <= 640) return;
+            e.preventDefault(); e.stopPropagation();
+            active = true;
+            const r = pop.getBoundingClientRect();
+            startX = e.clientX; startY = e.clientY;
+            startW = r.width; startH = r.height; startL = r.left;
+            try { handle.setPointerCapture(e.pointerId); } catch {}
+          });
+          handle.addEventListener('pointermove', (e) => {
+            if (!active) return;
+            const dx = e.clientX - startX, dy = e.clientY - startY;
+            let nw = dir === 'br' ? startW + dx : startW - dx;
+            let nh = startH + dy;
+            nw = Math.max(320, Math.min(window.innerWidth - 16, nw));
+            nh = Math.max(280, Math.min(window.innerHeight - 16, nh));
+            pop.style.width = `${nw}px`;
+            pop.style.height = `${nh}px`;
+            if (dir === 'bl') {
+              const nl = Math.max(8, startL + (startW - nw));
+              pop.style.left = `${nl}px`;
+            }
+          });
+          const done = () => {
+            if (!active) return; active = false;
+            const r = pop.getBoundingClientRect(); savePopSize(r.width, r.height);
+          };
+          handle.addEventListener('pointerup', done);
+          handle.addEventListener('pointercancel', done);
+        };
+        attach('popResizeBR', 'br');
+        attach('popResizeBL', 'bl');
+      })();
       document.getElementById('popTitleInput').addEventListener('input', () => { persistPopoverDraft(); saveState(); renderNotesDrawer(); });
-      document.getElementById('popMasteredBtn').addEventListener('click', () => { const n = persistPopoverDraft(); if (!n) return; n.mastered = !n.mastered; updateMarkInDOM(n); saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); refreshNotePopoverMeta(n, { skipImages: true }); });
+      document.getElementById('popMasteredBtn').addEventListener('click', () => { const n = persistPopoverDraft(); if (!n) return; n.mastered = !n.mastered; updateMarkInDOM(n); saveState(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); refreshNotePopoverMeta(n, { skipImages: true, skipSubNotes: true }); });
       document.getElementById('popDeleteBtn').addEventListener('click', async () => {
         const doc = getActiveDoc(), v = (doc.notes||[]).find(n => n.id === currentNoteId), orphans = v?.images ? [...v.images] : [];
         doc.notes = (doc.notes||[]).filter(n => n.id !== currentNoteId);
         document.querySelectorAll(`#docContent mark.sv-mark[data-note-id="${currentNoteId}"]`).forEach(mk => { const p = mk.parentNode; while (mk.firstChild) p.insertBefore(mk.firstChild, mk); p.removeChild(mk); });
         docContent.normalize(); document.getElementById('notePopover').classList.add('hidden'); currentNoteId = null; syncActiveDocFromDOM(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); if (orphans.length) await gcOrphanImages(orphans);
       });
-      document.getElementById('popTtsBtn').addEventListener('click', () => speakSingle(`${document.getElementById('popTitleInput').value}. ${document.getElementById('popTextarea').value}`));
-      document.getElementById('popDictateBtn').addEventListener('click', () => startDictation((t) => { const ta = document.getElementById('popTextarea'); ta.value += (ta.value ? ' ' : '') + t; persistPopoverDraft(); saveState(); renderNotesDrawer(); }));
+      document.getElementById('popTtsBtn').addEventListener('click', () => { const ed = document.getElementById('popEditor'); speakSingle(`${document.getElementById('popTitleInput').value}. ${ed ? (ed.innerText || '') : ''}`); });
+      document.getElementById('popDictateBtn').addEventListener('click', () => startDictation((t) => { const ed = document.getElementById('popEditor'); if (ed) { ed.innerHTML += (ed.innerHTML ? ' ' : '') + esc(t); } persistPopoverDraft(); saveState(); renderNotesDrawer(); }));
       document.getElementById('btnDictateDoc').addEventListener('click', () => startDictation((t) => { pushUndoState(); insertHtmlAtCursorOrEnd(`${esc(t)} `, true); syncActiveDocFromDOM(); }));
       document.getElementById('findInput').addEventListener('input', (e) => runFind(e.target.value));
       document.getElementById('findNext').addEventListener('click', () => { if (findHits.length) { findIndex = (findIndex + 1) % findHits.length; focusFindHit(); } });
@@ -2709,21 +3070,47 @@
         if (isEditing && selectedDocImg && !inField && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) {
           e.preventDefault();
           const moveEl = selectedDocImg.closest('.sv-img-wrap') || selectedDocImg;
-          if (!moveEl.style.position || moveEl.style.position === 'static') moveEl.style.position = 'relative';
-          let curLeft = parseFloat(moveEl.style.left) || 0, curTop = parseFloat(moveEl.style.top) || 0;
-          const step = e.shiftKey ? 10 : 1;
-          if (e.key === 'ArrowLeft') curLeft -= step;
-          if (e.key === 'ArrowRight') curLeft += step;
-          if (e.key === 'ArrowUp') curTop -= step;
-          if (e.key === 'ArrowDown') curTop += step;
-          moveEl.style.left = `${curLeft}px`; moveEl.style.top = `${curTop}px`;
-          syncActiveDocFromDOM(); return;
+          if (e.shiftKey) {
+            let mt = parseFloat(moveEl.style.marginTop) || 0;
+            let ml = parseFloat(moveEl.style.marginLeft) || 0;
+            if (e.key === 'ArrowUp') mt -= 10;
+            if (e.key === 'ArrowDown') mt += 10;
+            if (e.key === 'ArrowLeft') ml -= 10;
+            if (e.key === 'ArrowRight') ml += 10;
+            moveEl.style.marginTop = `${mt}px`;
+            moveEl.style.marginLeft = `${ml}px`;
+            syncActiveDocFromDOM(); openImgResizeBar(selectedDocImg); return;
+          }
+          if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+            clearImgManualOffset(moveEl);
+            const parent = moveEl.parentElement;
+            if (parent && docContent.contains(moveEl)) {
+              if (e.key === 'ArrowUp') {
+                const prev = moveEl.previousElementSibling;
+                if (prev) parent.insertBefore(moveEl, prev);
+              } else {
+                const next = moveEl.nextElementSibling;
+                if (next) parent.insertBefore(next, moveEl);
+              }
+              moveEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            }
+            syncActiveDocFromDOM(); openImgResizeBar(selectedDocImg); return;
+          }
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            const cur = moveEl.dataset?.align || (moveEl.classList.contains('sv-float-left') ? 'left' : moveEl.classList.contains('sv-float-right') ? 'right' : 'center');
+            const order = ['left', 'center', 'right'];
+            const idx = Math.max(0, order.indexOf(cur));
+            const nextIdx = e.key === 'ArrowLeft' ? Math.max(0, idx - 1) : Math.min(2, idx + 1);
+            activeResizeImg = selectedDocImg;
+            applyAlignImg(order[nextIdx]);
+            return;
+          }
         }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) { if (inField) return; if (doUndo()) e.preventDefault(); return; }
         if ((e.ctrlKey || e.metaKey) && ((e.key.toLowerCase() === 'y' && !e.shiftKey) || (e.key.toLowerCase() === 'z' && e.shiftKey))) { if (inField) return; if (doRedo()) e.preventDefault(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('findBar').classList.remove('hidden'); document.getElementById('findInput').focus(); return; }
-        if (e.key === 'Escape') { deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
+        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
         if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !e.target.isContentEditable) document.body.classList.toggle('focus-mode');
       });
 
@@ -3070,6 +3457,49 @@
       document.getElementById('stickyToggleVisBtn')?.addEventListener('click', () => { stickyVisible = !stickyVisible; renderStickyNotes(); });
       document.getElementById('stickyFilterAll')?.addEventListener('click', () => { stickyFilterMode = 'all'; renderStickyNotes(); });
       document.getElementById('stickyFilterDoc')?.addEventListener('click', () => { stickyFilterMode = 'doc'; renderStickyNotes(); });
+
+      /* ----------------------- Arrastrar imágenes entre párrafos ----------------------- */
+      let draggingDocFig = null;
+      docContent.addEventListener('dragstart', (e) => {
+        if (!isEditing) return;
+        const fig = e.target.closest?.('figure.sv-img-wrap') || (e.target.tagName === 'IMG' ? e.target.closest('figure.sv-img-wrap') : null);
+        if (!fig || !docContent.contains(fig)) return;
+        draggingDocFig = fig;
+        e.dataTransfer.effectAllowed = 'move';
+        try { e.dataTransfer.setData('text/plain', 'sv-fig'); } catch {}
+        requestAnimationFrame(() => fig.classList.add('sv-dragging'));
+      });
+      docContent.addEventListener('dragend', () => {
+        if (draggingDocFig) draggingDocFig.classList.remove('sv-dragging');
+        draggingDocFig = null;
+        docContent.querySelectorAll('.sv-img-drop-target').forEach(el => el.classList.remove('sv-img-drop-target'));
+      });
+      docContent.addEventListener('dragover', (e) => {
+        if (!draggingDocFig || !isEditing) return;
+        const blk = e.target.closest?.('p,div,h1,h2,h3,h4,ul,ol,blockquote,table,figure');
+        if (!blk || blk === draggingDocFig || draggingDocFig.contains(blk) || blk === docContent) return;
+        e.preventDefault();
+        docContent.querySelectorAll('.sv-img-drop-target').forEach(el => { if (el !== blk) el.classList.remove('sv-img-drop-target'); });
+        blk.classList.add('sv-img-drop-target');
+      });
+      docContent.addEventListener('drop', (e) => {
+        if (!draggingDocFig || !isEditing) return;
+        const blk = e.target.closest?.('p,div,h1,h2,h3,h4,ul,ol,blockquote,table,figure');
+        docContent.querySelectorAll('.sv-img-drop-target').forEach(el => el.classList.remove('sv-img-drop-target'));
+        if (!blk || blk === draggingDocFig || draggingDocFig.contains(blk) || blk === docContent || !blk.parentElement) return;
+        e.preventDefault();
+        const r = blk.getBoundingClientRect();
+        const before = (e.clientY - r.top) < r.height / 2;
+        clearImgManualOffset(draggingDocFig);
+        if (before) blk.parentElement.insertBefore(draggingDocFig, blk);
+        else blk.parentElement.insertBefore(draggingDocFig, blk.nextSibling);
+        draggingDocFig.classList.remove('sv-dragging');
+        const moved = draggingDocFig;
+        draggingDocFig = null;
+        syncActiveDocFromDOM();
+        const img = moved.querySelector('img');
+        if (img) openImgResizeBar(img);
+      });
 
       /* Inicialización */
       purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
