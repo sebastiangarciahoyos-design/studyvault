@@ -190,9 +190,32 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     .animate-in { animation: fadeIn 0.16s ease-out; }
 
+    #dualResizer { width: 8px; cursor: col-resize; touch-action: none; background: rgba(148,163,184,0.22); transition: background 0.15s; }
+    #dualResizer:hover, #dualResizer.dragging { background: #6366f1; }
+    #dualNoteEditor:empty::before { content: attr(data-placeholder); color: #94a3b8; pointer-events: none; }
+    #dualNoteEditor h1, #dualNoteEditor h2, #dualNoteEditor h3, #dualNoteEditor h4 { font-weight: 700; margin: 8px 0 4px 0; }
+    #dualNoteEditor p { margin: 0 0 6px 0; }
+    #dualNoteEditor ul { list-style: disc; padding-left: 18px; margin: 0 0 6px 0; }
+    #dualNoteEditor ol { list-style: decimal; padding-left: 18px; margin: 0 0 6px 0; }
+    #dualNoteEditor table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 0.9em; }
+    #dualNoteEditor th, #dualNoteEditor td { border: 1px solid rgba(148,163,184,0.45); padding: 4px 6px; }
+    @media (max-width: 767px) {
+      #dualNotePane { position: fixed !important; inset: 48px 0 0 0 !important; width: 100% !important; max-width: 100% !important; z-index: 35 !important; border-left: 0 !important; box-shadow: 0 -8px 30px rgba(15,23,42,0.25); }
+      #dualResizer { display: none !important; }
+    }
+    .sv-sticky { position: fixed; width: 238px; min-width: 185px; border-radius: 12px; box-shadow: 0 12px 30px -8px rgba(15,23,42,0.28), 0 4px 10px -4px rgba(15,23,42,0.16); border: 1px solid rgba(15,23,42,0.14); display: flex; flex-direction: column; overflow: hidden; pointer-events: auto; color: #0f172a; transition: box-shadow 0.15s; }
+    .sv-sticky:hover { box-shadow: 0 16px 36px -8px rgba(15,23,42,0.34), 0 6px 14px -4px rgba(15,23,42,0.2); }
+    .sv-sticky-hdr { touch-action: none; cursor: grab; user-select: none; padding: 5px 7px; display: flex; align-items: center; justify-content: space-between; gap: 4px; border-bottom: 1px solid rgba(15,23,42,0.08); }
+    .sv-sticky-hdr:active { cursor: grabbing; }
+    .sv-sticky-body textarea { width: 100%; min-height: 118px; max-height: 300px; resize: vertical; background: transparent; border: 0; outline: none; padding: 8px 9px; font-size: 12px; line-height: 1.45; color: #1e293b; font-family: inherit; }
+    .sv-sticky-body textarea::placeholder { color: rgba(30,41,59,0.45); }
+    .sv-sticky-dot { width: 12px; height: 12px; border-radius: 9999px; border: 1.5px solid rgba(15,23,42,0.22); cursor: pointer; flex-shrink: 0; transition: transform 0.12s; }
+    .sv-sticky-dot:hover { transform: scale(1.18); }
+    .sv-sticky-dot.active { border-color: #0f172a; transform: scale(1.15); box-shadow: 0 0 0 1.5px rgba(255,255,255,0.8); }
+
     @media print {
       html, body { height: auto !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; }
-      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
+      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
       main, #docScroll { overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
       #docViewport { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       .editing-active { outline: none !important; }
@@ -317,6 +340,14 @@
         </div>
       </div>
       <input id="inputRestoreJson" type="file" accept=".json,application/json" class="hidden">
+
+      <button id="btnDualNote" type="button" title="Editor de dos notas al mismo tiempo" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 text-[11px] font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition whitespace-nowrap">
+        <span>◫</span><span class="hidden xl:inline">2 Notas</span>
+      </button>
+
+      <button id="btnStickyNotes" type="button" title="Notas adhesivas flotantes (Sticky Notes)" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition whitespace-nowrap">
+        <span>🗒️</span><span class="hidden xl:inline">Sticky</span><span id="stickyBadge" class="hidden px-1 rounded-full bg-amber-500 text-slate-950 text-[9px] font-extrabold tabular-nums leading-tight">0</span>
+      </button>
 
       <button id="btnCalendar" title="Calendario y Recordatorios" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition whitespace-nowrap">
         <span>📅</span><span id="calendarBadge" class="hidden px-1 rounded-full bg-indigo-600 text-white text-[9px] font-extrabold tabular-nums leading-tight">0</span>
@@ -542,6 +573,26 @@
       </div>
     </main>
 
+    <!-- EDITOR PARALELO (2 NOTAS) -->
+    <div id="dualResizer" class="hidden shrink-0"></div>
+    <section id="dualNotePane" class="hidden w-[44%] max-w-[65%] shrink-0 bg-white dark:bg-slate-900 border-l border-slate-300 dark:border-slate-800 flex flex-col overflow-hidden z-20">
+      <div class="px-2.5 py-2 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1.5 text-xs shrink-0">
+        <span class="font-bold text-indigo-700 dark:text-indigo-300 shrink-0 whitespace-nowrap">◫ 2ª Nota</span>
+        <select id="dualNoteSelect" title="Elegir nota secundaria" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 text-[11px] font-medium truncate"></select>
+        <button id="dualNewNoteBtn" type="button" title="Crear nueva nota rápida aquí" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0 whitespace-nowrap transition">+ Nueva</button>
+        <button id="dualCloseBtn" type="button" title="Cerrar panel secundario" class="px-1.5 py-0.5 text-slate-500 hover:text-slate-900 dark:hover:text-white font-bold shrink-0">✕</button>
+      </div>
+      <div id="dualSameDocBanner" class="hidden px-3 py-1 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800/70 text-[10.5px] font-medium text-amber-800 dark:text-amber-300 shrink-0">
+        ⚠️ Misma nota abierta en ambos paneles — los cambios se sincronizan en vivo.
+      </div>
+      <div class="px-3 py-1.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 shrink-0 bg-white dark:bg-slate-900">
+        <input id="dualNoteTitle" type="text" placeholder="Título de la segunda nota..." class="flex-1 min-w-0 bg-transparent text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:bg-slate-50 dark:focus:bg-slate-950 px-1.5 py-0.5 rounded-md">
+        <span id="dualWordCount" class="text-[10px] text-slate-400 tabular-nums shrink-0">0 pal.</span>
+        <span id="dualSavedStatus" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">Listo</span>
+      </div>
+      <div id="dualNoteEditor" contenteditable="true" data-placeholder="Escribe tus apuntes, preguntas o resumen paralelo aquí…" class="flex-1 overflow-y-auto p-3 sm:p-4 text-[13px] leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none"></div>
+    </section>
+
     <div id="notesBackdrop" class="hidden fixed inset-0 bg-slate-950/40 backdrop-blur-[1px] z-30 lg:hidden"></div>
 
     <aside id="notesDrawer" class="hidden fixed inset-y-0 right-0 lg:relative w-80 max-w-[90vw] shrink-0 bg-white dark:bg-slate-900 border-l border-slate-200/90 dark:border-slate-800 flex flex-col overflow-hidden z-40 lg:z-20 shadow-2xl lg:shadow-none">
@@ -740,6 +791,24 @@
   <div id="lightbox" class="hidden fixed inset-0 z-[60] bg-slate-950/92 flex items-center justify-center p-4 cursor-zoom-out">
     <img id="lightboxImg" src="" alt="Vista ampliada" class="max-w-full max-h-full rounded-xl shadow-2xl">
   </div>
+
+  <!-- NOTAS ADHESIVAS FLOTANTES -->
+  <div id="stickyToolbar" class="hidden fixed top-14 right-3 z-[60] w-64 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-amber-200 dark:border-slate-700 shadow-float p-2.5 text-xs space-y-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1">🗒️ Sticky Notes</span>
+      <button id="stickyToolbarClose" type="button" class="text-slate-400 hover:text-slate-800 dark:hover:text-white font-bold px-1">✕</button>
+    </div>
+    <div class="flex gap-1.5">
+      <button id="stickyAddBtn" type="button" class="flex-1 px-2 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-[11px] transition">+ Nueva</button>
+      <button id="stickyToggleVisBtn" type="button" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-[11px] transition">Ocultar</button>
+    </div>
+    <div class="flex items-center gap-1 text-[10.5px]">
+      <button id="stickyFilterAll" type="button" class="flex-1 px-2 py-1 rounded-md font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200">Todas</button>
+      <button id="stickyFilterDoc" type="button" class="flex-1 px-2 py-1 rounded-md font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Solo esta nota</button>
+    </div>
+    <div id="stickyToolbarMeta" class="text-[10px] text-slate-400 text-center"></div>
+  </div>
+  <div id="stickyLayer" class="fixed inset-0 z-[55] pointer-events-none"></div>
 
   <div id="toastWrap" class="fixed bottom-4 left-4 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
@@ -1157,7 +1226,7 @@
       const getActiveDoc = () => state.docs.find(d => d.id === state.activeDocId) || state.docs[0];
 
       window.StudyVaultCloud = {
-        getState() { flushPendingSave(); return { ...JSON.parse(JSON.stringify(state)), calendarEvents: loadCalEvents() }; },
+        getState() { flushPendingSave(); return { ...JSON.parse(JSON.stringify(state)), calendarEvents: loadCalEvents(), stickyNotes: loadStickyNotes() }; },
         getLocalMetaTimestamp() { return Number(state.metaUpdatedAt || 0); },
         isLocalUntouched() { return !!state.isUntouchedDefault || Number(state.metaUpdatedAt || 0) === 0; },
         hasPendingLocalChanges() { return isDocDirty; },
@@ -1177,8 +1246,20 @@
             try { localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(mergedCal)); } catch {}
             updateCalendarBadge(mergedCal);
           }
+          if (Array.isArray(remote.stickyNotes)) {
+            const localSt = loadStickyNotes(), mergedSt = new Map();
+            localSt.forEach(sn => { if (sn && sn.id) mergedSt.set(sn.id, sn); });
+            remote.stickyNotes.forEach(sn => {
+              if (!sn || !sn.id) return;
+              const prev = mergedSt.get(sn.id);
+              if (!prev || Number(sn.updatedAt || 0) >= Number(prev.updatedAt || 0)) mergedSt.set(sn.id, sn);
+            });
+            const mergedArr = [...mergedSt.values()];
+            try { localStorage.setItem(STICKY_STORAGE_KEY, JSON.stringify(mergedArr)); } catch {}
+            if (typeof renderStickyNotes === 'function') renderStickyNotes();
+          }
           state = next; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-          applyTheme(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge();
+          applyTheme(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); if (typeof syncDualAfterStateChange === 'function') syncDualAfterStateChange(); if (typeof renderStickyNotes === 'function') renderStickyNotes();
           return true;
         },
         getReferencedImageIds: () => collectReferencedImageIds(false),
@@ -1316,6 +1397,7 @@
         if (dc && dc._svSaveT) { clearTimeout(dc._svSaveT); dc._svSaveT = null; }
         isDocDirty = false; const doc = getActiveDoc(); if (!doc) return;
         doc.html = getCleanDocumentHTML(); doc.updatedAt = Date.now(); updateWordCount(); saveState();
+        if (typeof onMainDocSavedForDual === 'function') onMainDocSavedForDual(doc);
       }
       function flushPendingSave() { const dc = document.getElementById('docContent'); if (docLoadedOnce && (isDocDirty || (dc && dc._svSaveT))) syncActiveDocFromDOM(); }
 
@@ -1486,10 +1568,26 @@
           row.addEventListener('dragover', (e) => { if (!dragPayload || dragPayload.type !== 'doc' || dragPayload.id === row.dataset.docId) return; e.preventDefault(); e.stopPropagation(); const r = row.getBoundingClientRect(); clearDropHighlights(); row.classList.add((e.clientY - r.top) > r.height/2 ? 'sv-drop-after' : 'sv-drop-before'); });
           row.addEventListener('drop', (e) => { if (!dragPayload || dragPayload.type !== 'doc' || dragPayload.id === row.dataset.docId) return; e.preventDefault(); e.stopPropagation(); const r = row.getBoundingClientRect(); const isAfter = (e.clientY - r.top) > r.height/2; const id = dragPayload.id; dragPayload = null; clearDropHighlights(); moveDocToFolder(id, row.dataset.docFolder || null, row.dataset.docId, isAfter); });
         });
+        list.querySelectorAll('[data-folder-drag]').forEach(hdr => {
+          const fid = hdr.dataset.folderDrag;
+          hdr.addEventListener('dragstart', (e) => {
+            if (e.target.closest('button')) { e.preventDefault(); return; }
+            e.stopPropagation();
+            dragPayload = { type: 'folder', id: fid };
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', fid); } catch (_) {}
+            requestAnimationFrame(() => hdr.classList.add('sv-dragging'));
+          });
+          hdr.addEventListener('dragend', () => {
+            hdr.classList.remove('sv-dragging');
+            dragPayload = null;
+            clearDropHighlights();
+          });
+        });
         list.querySelectorAll('[data-folder-drop]').forEach(box => {
           const fid = box.dataset.folderDrop;
           box.addEventListener('dragover', (e) => { if (!dragPayload || (dragPayload.type === 'folder' && getDescendantFolderIds(dragPayload.id).has(fid))) return; e.preventDefault(); e.stopPropagation(); if (!box.classList.contains('sv-drop-folder')) { clearDropHighlights(); box.classList.add('sv-drop-folder'); } });
-          box.addEventListener('drop', (e) => { if (!dragPayload) return; e.preventDefault(); e.stopPropagation(); const p = dragPayload; dragPayload = null; clearDropHighlights(); if (p.type === 'doc') moveDocToFolder(p.id, fid); else moveFolderIntoFolder(p.id, fid); });
+          box.addEventListener('drop', (e) => { if (!dragPayload) return; e.preventDefault(); e.stopPropagation(); const p = dragPayload; dragPayload = null; clearDropHighlights(); if (p.type === 'folder' && getDescendantFolderIds(p.id).has(fid)) return; if (p.type === 'doc') moveDocToFolder(p.id, fid); else moveFolderIntoFolder(p.id, fid); });
         });
         const rootZone = list.querySelector('[data-root-drop]');
         if (rootZone) {
@@ -1563,6 +1661,8 @@
         dc.contentEditable = isEditing ? 'true' : 'false';
         dc.classList.toggle('editing-active', isEditing);
         applyTypography(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); updateWordCount(); hydrateDocumentImages(docRenderToken); renderAllDocOcclusions(); if (!isEditing) decorateWikiLinksInDOM(); renderDocBacklinks(); updateTodayReviewBadge();
+        if (typeof onMainDocChangedForDual === 'function') onMainDocChangedForDual();
+        if (typeof renderStickyNotes === 'function') renderStickyNotes();
       }
       function renderActiveDocMeta() {
         const doc = getActiveDoc(); if (!doc) return;
@@ -2630,8 +2730,349 @@
       window.addEventListener('beforeunload', flushPendingSave);
       window.addEventListener('pagehide', flushPendingSave);
 
+      /* ----------------------- Editor Paralelo (2 Notas) ----------------------- */
+      let dualOpen = false, dualDocId = null, dualSaveTimer = null;
+      const dualPane = document.getElementById('dualNotePane');
+      const dualResizer = document.getElementById('dualResizer');
+      const dualSelect = document.getElementById('dualNoteSelect');
+      const dualTitleInp = document.getElementById('dualNoteTitle');
+      const dualEditor = document.getElementById('dualNoteEditor');
+      const dualStatus = document.getElementById('dualSavedStatus');
+      const dualWordCount = document.getElementById('dualWordCount');
+      const dualSameBanner = document.getElementById('dualSameDocBanner');
+      const btnDualNote = document.getElementById('btnDualNote');
+
+      function updateDualBtnUI() {
+        if (!btnDualNote) return;
+        btnDualNote.classList.toggle('bg-indigo-600', dualOpen);
+        btnDualNote.classList.toggle('text-white', dualOpen);
+        btnDualNote.classList.toggle('border-indigo-600', dualOpen);
+        btnDualNote.classList.toggle('bg-white', !dualOpen);
+        btnDualNote.classList.toggle('dark:bg-slate-800/80', !dualOpen);
+        btnDualNote.classList.toggle('text-slate-700', !dualOpen);
+        btnDualNote.classList.toggle('dark:text-slate-200', !dualOpen);
+        btnDualNote.classList.toggle('border-slate-200', !dualOpen);
+        btnDualNote.classList.toggle('dark:border-slate-700', !dualOpen);
+      }
+      function updateDualWordCount() {
+        if (!dualWordCount || !dualEditor) return;
+        const w = countWords(dualEditor.innerText || '');
+        dualWordCount.textContent = `${w} pal.`;
+      }
+      function populateDualSelect() {
+        if (!dualSelect) return;
+        dualSelect.innerHTML = state.docs.map(d => `<option value="${esc(d.id)}" ${d.id === dualDocId ? 'selected' : ''}>${esc(d.title || 'Sin título')}</option>`).join('');
+      }
+      function updateDualSameBanner() {
+        if (!dualSameBanner) return;
+        const same = dualOpen && dualDocId && dualDocId === state.activeDocId;
+        dualSameBanner.classList.toggle('hidden', !same);
+      }
+      function flushDualSave() {
+        if (dualSaveTimer) { clearTimeout(dualSaveTimer); dualSaveTimer = null; }
+        if (!dualOpen || !dualDocId) return;
+        const d = state.docs.find(x => x.id === dualDocId);
+        if (!d) return;
+        const newHtml = dualEditor ? dualEditor.innerHTML : '';
+        const newTitle = dualTitleInp ? (dualTitleInp.value.trim() || 'Sin título') : d.title;
+        const titleChanged = newTitle !== d.title;
+        const htmlChanged = newHtml !== (d.html || '');
+        if (!titleChanged && !htmlChanged) return;
+        d.html = newHtml;
+        d.title = newTitle;
+        d.updatedAt = Date.now();
+        saveState();
+        if (dualStatus) dualStatus.textContent = 'Guardado';
+        if (titleChanged) { populateDualSelect(); renderLibrary(); }
+        if (dualDocId === state.activeDocId) {
+          const mainDc = document.getElementById('docContent');
+          const mainTi = document.getElementById('activeDocTitle');
+          if (htmlChanged && mainDc && document.activeElement !== mainDc && !mainDc.contains(document.activeElement)) {
+            mainDc.innerHTML = newHtml;
+            updateWordCount();
+          }
+          if (titleChanged && mainTi && document.activeElement !== mainTi) {
+            mainTi.value = newTitle;
+          }
+        }
+      }
+      function scheduleDualSave() {
+        if (dualStatus) dualStatus.textContent = 'Editando…';
+        updateDualWordCount();
+        clearTimeout(dualSaveTimer);
+        dualSaveTimer = setTimeout(flushDualSave, 350);
+      }
+      function loadDualDoc(docId) {
+        if (!state.docs.length) return;
+        flushDualSave();
+        const target = state.docs.find(d => d.id === docId) || state.docs.find(d => d.id !== state.activeDocId) || state.docs[0];
+        if (!target) return;
+        dualDocId = target.id;
+        populateDualSelect();
+        if (dualTitleInp) dualTitleInp.value = target.title || '';
+        if (dualEditor) dualEditor.innerHTML = target.html || '';
+        if (dualStatus) dualStatus.textContent = 'Listo';
+        updateDualWordCount();
+        updateDualSameBanner();
+      }
+      function toggleDualNote(forceState = null) {
+        const next = forceState === null ? !dualOpen : !!forceState;
+        if (!next && dualOpen) flushDualSave();
+        dualOpen = next;
+        if (dualPane) dualPane.classList.toggle('hidden', !dualOpen);
+        if (dualResizer) dualResizer.classList.toggle('hidden', !dualOpen);
+        updateDualBtnUI();
+        if (dualOpen) loadDualDoc(dualDocId);
+      }
+      function onMainDocSavedForDual(doc) {
+        if (!dualOpen || !doc || doc.id !== dualDocId) return;
+        if (dualEditor && document.activeElement !== dualEditor && !dualEditor.contains(document.activeElement)) {
+          dualEditor.innerHTML = doc.html || '';
+          updateDualWordCount();
+        }
+        if (dualTitleInp && document.activeElement !== dualTitleInp) {
+          dualTitleInp.value = doc.title || '';
+        }
+      }
+      function onMainDocChangedForDual() {
+        if (!dualOpen) return;
+        populateDualSelect();
+        updateDualSameBanner();
+      }
+      function syncDualAfterStateChange() {
+        if (!dualOpen) return;
+        if (!state.docs.some(d => d.id === dualDocId)) loadDualDoc(null);
+        else { populateDualSelect(); updateDualSameBanner(); }
+      }
+      if (btnDualNote) btnDualNote.addEventListener('click', () => toggleDualNote());
+      document.getElementById('dualCloseBtn')?.addEventListener('click', () => toggleDualNote(false));
+      if (dualSelect) dualSelect.addEventListener('change', () => loadDualDoc(dualSelect.value));
+      document.getElementById('dualNewNoteBtn')?.addEventListener('click', () => {
+        flushDualSave();
+        const cur = getActiveDoc();
+        const newDoc = { id: uid('doc'), title: 'Apuntes rápidos', folderId: cur?.folderId || null, tags: [], html: '<p>Escribe tus preguntas o apuntes paralelos aquí…</p>', notes: [], updatedAt: Date.now() };
+        state.docs.unshift(newDoc);
+        saveState();
+        renderLibrary();
+        loadDualDoc(newDoc.id);
+        if (dualTitleInp) { dualTitleInp.focus(); dualTitleInp.select(); }
+        toast('Nota rápida creada en el panel secundario.', 'success');
+      });
+      if (dualTitleInp) dualTitleInp.addEventListener('input', scheduleDualSave);
+      if (dualEditor) dualEditor.addEventListener('input', scheduleDualSave);
+      if (dualResizer && dualPane) {
+        let drActive = false;
+        dualResizer.addEventListener('pointerdown', (e) => { drActive = true; dualResizer.classList.add('dragging'); try { dualResizer.setPointerCapture(e.pointerId); } catch {} });
+        dualResizer.addEventListener('pointermove', (e) => {
+          if (!drActive) return;
+          const pct = Math.max(24, Math.min(62, ((window.innerWidth - e.clientX) / window.innerWidth) * 100));
+          dualPane.style.width = `${pct}%`;
+        });
+        dualResizer.addEventListener('pointerup', () => { drActive = false; dualResizer.classList.remove('dragging'); });
+        dualResizer.addEventListener('pointercancel', () => { drActive = false; dualResizer.classList.remove('dragging'); });
+      }
+      window.addEventListener('beforeunload', flushDualSave);
+      window.addEventListener('pagehide', flushDualSave);
+
+      /* ----------------------- Notas Adhesivas Flotantes (Sticky Notes) ----------------------- */
+      const STICKY_STORAGE_KEY = 'studyvault_sticky_notes_v1';
+      const STICKY_COLORS = {
+        yellow: { bg: '#fef08a', hdr: '#fde047', dot: '#facc15' },
+        green:  { bg: '#bbf7d0', hdr: '#86efac', dot: '#4ade80' },
+        blue:   { bg: '#bfdbfe', hdr: '#93c5fd', dot: '#60a5fa' },
+        pink:   { bg: '#fbcfe8', hdr: '#f9a8d4', dot: '#f472b6' },
+        purple: { bg: '#e9d5ff', hdr: '#d8b4fe', dot: '#c084fc' }
+      };
+      let stickyVisible = true;
+      let stickyFilterMode = 'all'; // 'all' | 'doc'
+      let stickySaveTimer = null;
+
+      function loadStickyNotes() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STICKY_STORAGE_KEY) || '[]');
+          return Array.isArray(raw) ? raw.filter(s => s && s.id) : [];
+        } catch { return []; }
+      }
+      function saveStickyNotes(arr, notifyCloud = true) {
+        try { localStorage.setItem(STICKY_STORAGE_KEY, JSON.stringify(arr)); } catch {}
+        updateStickyBadge(arr);
+        if (notifyCloud) {
+          state.metaUpdatedAt = Date.now();
+          state.isUntouchedDefault = false;
+          cloudCallbacks.forEach(cb => { try { cb(); } catch {} });
+        }
+      }
+      function updateStickyBadge(arr = null) {
+        const list = arr || loadStickyNotes();
+        const badge = document.getElementById('stickyBadge');
+        if (badge) {
+          badge.textContent = String(list.length);
+          badge.classList.toggle('hidden', list.length === 0);
+        }
+        const meta = document.getElementById('stickyToolbarMeta');
+        if (meta) {
+          const docCount = list.filter(s => s.docId === state.activeDocId).length;
+          meta.textContent = `${list.length} total · ${docCount} en esta nota`;
+        }
+      }
+      function createStickyNote(docId = null) {
+        const list = loadStickyNotes();
+        const offset = (list.length % 6) * 26;
+        const x = Math.max(12, Math.min(window.innerWidth - 260, window.innerWidth - 270 - offset));
+        const y = Math.max(60, Math.min(window.innerHeight - 190, 86 + offset));
+        const colors = Object.keys(STICKY_COLORS);
+        const color = colors[list.length % colors.length];
+        const note = { id: uid('stk'), text: '', color, x, y, minimized: false, docId: docId || state.activeDocId || null, updatedAt: Date.now() };
+        list.push(note);
+        stickyVisible = true;
+        saveStickyNotes(list);
+        renderStickyNotes();
+        requestAnimationFrame(() => {
+          const ta = document.querySelector(`[data-sticky-ta="${note.id}"]`);
+          if (ta) ta.focus();
+        });
+      }
+      function renderStickyNotes() {
+        const layer = document.getElementById('stickyLayer');
+        if (!layer) return;
+        const list = loadStickyNotes();
+        updateStickyBadge(list);
+        const visBtn = document.getElementById('stickyToggleVisBtn');
+        if (visBtn) visBtn.textContent = stickyVisible ? 'Ocultar' : 'Mostrar';
+        const fAll = document.getElementById('stickyFilterAll');
+        const fDoc = document.getElementById('stickyFilterDoc');
+        if (fAll && fDoc) {
+          fAll.className = `flex-1 px-2 py-1 rounded-md font-semibold ${stickyFilterMode === 'all' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+          fDoc.className = `flex-1 px-2 py-1 rounded-md font-semibold ${stickyFilterMode === 'doc' ? 'bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-200' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
+        }
+        if (!stickyVisible) { layer.innerHTML = ''; return; }
+        const shown = stickyFilterMode === 'doc' ? list.filter(s => s.docId === state.activeDocId) : list;
+        layer.innerHTML = shown.map(s => {
+          const pal = STICKY_COLORS[s.color] || STICKY_COLORS.yellow;
+          const x = Math.max(8, Math.min(Math.max(8, window.innerWidth - 246), Number(s.x) || 60));
+          const y = Math.max(52, Math.min(Math.max(52, window.innerHeight - 60), Number(s.y) || 90));
+          const linkedDoc = s.docId ? state.docs.find(d => d.id === s.docId) : null;
+          const dots = Object.entries(STICKY_COLORS).map(([ck, cv]) =>
+            `<button type="button" data-stk-color="${s.id}:${ck}" title="${ck}" class="sv-sticky-dot ${ck === s.color ? 'active' : ''}" style="background:${cv.dot}"></button>`
+          ).join('');
+          return `<div class="sv-sticky" data-sticky-id="${esc(s.id)}" style="left:${x}px;top:${y}px;background:${pal.bg}">
+            <div class="sv-sticky-hdr" data-sticky-drag="${esc(s.id)}" style="background:${pal.hdr}">
+              <div class="flex items-center gap-1">${dots}</div>
+              <div class="flex items-center gap-0.5">
+                <button type="button" data-stk-min="${esc(s.id)}" title="${s.minimized ? 'Expandir' : 'Minimizar'}" class="w-5 h-5 rounded hover:bg-black/10 text-[11px] font-bold flex items-center justify-center leading-none">${s.minimized ? '▢' : '—'}</button>
+                <button type="button" data-stk-del="${esc(s.id)}" title="Eliminar sticky" class="w-5 h-5 rounded hover:bg-rose-500/20 text-rose-800 text-[11px] font-bold flex items-center justify-center leading-none">✕</button>
+              </div>
+            </div>
+            ${s.minimized ? `<div class="px-2.5 py-1 text-[10.5px] truncate opacity-75">${esc((s.text || 'Nota vacía…').split('\n')[0])}</div>` : `
+            <div class="sv-sticky-body">
+              <textarea data-sticky-ta="${esc(s.id)}" placeholder="Escribe preguntas o apuntes rápidos...">${esc(s.text || '')}</textarea>
+            </div>
+            <div class="px-2 py-1 border-t border-black/10 flex items-center justify-between gap-1 text-[10px]">
+              <span class="truncate opacity-60 max-w-[80px]" title="${esc(linkedDoc ? linkedDoc.title : 'Global')}">${linkedDoc ? esc(linkedDoc.title) : 'Global'}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-stk-copy="${esc(s.id)}" title="Copiar texto" class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/15 font-semibold">📋</button>
+                <button type="button" data-stk-insert="${esc(s.id)}" title="Insertar en la nota principal" class="px-1.5 py-0.5 rounded bg-black/10 hover:bg-black/20 font-bold">→ Nota</button>
+              </div>
+            </div>`}
+          </div>`;
+        }).join('');
+
+        // Bind drag (mouse & touch via pointer events)
+        layer.querySelectorAll('[data-sticky-drag]').forEach(hdr => {
+          const sid = hdr.dataset.stickyDrag;
+          const card = hdr.closest('.sv-sticky');
+          if (!card) return;
+          let dragging = false, offX = 0, offY = 0;
+          hdr.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            dragging = true;
+            const r = card.getBoundingClientRect();
+            offX = e.clientX - r.left;
+            offY = e.clientY - r.top;
+            try { hdr.setPointerCapture(e.pointerId); } catch {}
+          });
+          hdr.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const nx = Math.max(8, Math.min(window.innerWidth - card.offsetWidth - 8, e.clientX - offX));
+            const ny = Math.max(52, Math.min(window.innerHeight - 40, e.clientY - offY));
+            card.style.left = `${nx}px`;
+            card.style.top = `${ny}px`;
+          });
+          const endDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            const all = loadStickyNotes(), target = all.find(x => x.id === sid);
+            if (target) {
+              target.x = parseFloat(card.style.left) || target.x;
+              target.y = parseFloat(card.style.top) || target.y;
+              target.updatedAt = Date.now();
+              saveStickyNotes(all);
+            }
+          };
+          hdr.addEventListener('pointerup', endDrag);
+          hdr.addEventListener('pointercancel', endDrag);
+        });
+        layer.querySelectorAll('[data-stk-color]').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const [sid, col] = b.dataset.stkColor.split(':');
+          const all = loadStickyNotes(), t = all.find(x => x.id === sid);
+          if (t) { t.color = col; t.updatedAt = Date.now(); saveStickyNotes(all); renderStickyNotes(); }
+        }));
+        layer.querySelectorAll('[data-stk-min]').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sid = b.dataset.stkMin, all = loadStickyNotes(), t = all.find(x => x.id === sid);
+          if (t) { t.minimized = !t.minimized; t.updatedAt = Date.now(); saveStickyNotes(all); renderStickyNotes(); }
+        }));
+        layer.querySelectorAll('[data-stk-del]').forEach(b => b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const sid = b.dataset.stkDel, all = loadStickyNotes().filter(x => x.id !== sid);
+          saveStickyNotes(all);
+          renderStickyNotes();
+        }));
+        layer.querySelectorAll('[data-sticky-ta]').forEach(ta => ta.addEventListener('input', () => {
+          const sid = ta.dataset.stickyTa;
+          clearTimeout(stickySaveTimer);
+          stickySaveTimer = setTimeout(() => {
+            const all = loadStickyNotes(), t = all.find(x => x.id === sid);
+            if (t) { t.text = ta.value; t.updatedAt = Date.now(); saveStickyNotes(all); }
+          }, 250);
+        }));
+        layer.querySelectorAll('[data-stk-copy]').forEach(b => b.addEventListener('click', async () => {
+          const sid = b.dataset.stkCopy, t = loadStickyNotes().find(x => x.id === sid);
+          if (!t || !t.text.trim()) { toast('La sticky note está vacía.', 'info'); return; }
+          try { await navigator.clipboard.writeText(t.text); toast('Texto copiado al portapapeles.', 'success'); }
+          catch { toast('No se pudo copiar automáticamente.', 'error'); }
+        }));
+        layer.querySelectorAll('[data-stk-insert]').forEach(b => b.addEventListener('click', () => {
+          const sid = b.dataset.stkInsert, t = loadStickyNotes().find(x => x.id === sid);
+          if (!t || !t.text.trim()) { toast('Escribe algo en la sticky antes de copiarla.', 'info'); return; }
+          pushUndoState();
+          const safe = esc(t.text).replace(/\n/g, '<br>');
+          const html = `<div class="sv-clinical-box" style="border-left-color:#eab308;background:rgba(254,240,138,0.28)"><p><strong>🗒️ Nota adhesiva:</strong><br>${safe}</p></div><p></p>`;
+          insertHtmlAtCursorOrEnd(html, false);
+          syncActiveDocFromDOM();
+          toast('Sticky copiada al apunte principal.', 'success');
+        }));
+      }
+
+      document.getElementById('btnStickyNotes')?.addEventListener('click', () => {
+        const tb = document.getElementById('stickyToolbar');
+        if (!tb) return;
+        const willOpen = tb.classList.contains('hidden');
+        tb.classList.toggle('hidden', !willOpen);
+        if (willOpen) {
+          if (loadStickyNotes().length === 0) createStickyNote(state.activeDocId);
+          else { stickyVisible = true; renderStickyNotes(); }
+        }
+      });
+      document.getElementById('stickyToolbarClose')?.addEventListener('click', () => document.getElementById('stickyToolbar')?.classList.add('hidden'));
+      document.getElementById('stickyAddBtn')?.addEventListener('click', () => createStickyNote(state.activeDocId));
+      document.getElementById('stickyToggleVisBtn')?.addEventListener('click', () => { stickyVisible = !stickyVisible; renderStickyNotes(); });
+      document.getElementById('stickyFilterAll')?.addEventListener('click', () => { stickyFilterMode = 'all'; renderStickyNotes(); });
+      document.getElementById('stickyFilterDoc')?.addEventListener('click', () => { stickyFilterMode = 'doc'; renderStickyNotes(); });
+
       /* Inicialización */
-      purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge();
+      purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
     })();
   </script>
 
