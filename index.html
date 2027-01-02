@@ -3,6 +3,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>StudyVault Pro — Centro de Estudio Universitario</title>
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="manifest" href="./manifest.json">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -194,6 +196,10 @@
     .sv-tt-footer { color: #cbd5e1 !important; border-top: 1px solid #1e293b !important; }
     #notePopover { min-width: 320px; min-height: 280px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); background: #ffffff !important; color: #0f172a; }
     .dark #notePopover { background: #0f172a !important; color: #f1f5f9; }
+    #aiDrawer { background: #ffffff !important; color: #0f172a !important; border-left: 1px solid #cbd5e1 !important; box-shadow: -12px 0 36px rgba(2,6,23,0.22); }
+    .dark #aiDrawer { background: #0f172a !important; color: #f1f5f9 !important; border-left: 1px solid #334155 !important; }
+    .sv-ai-msg-ai { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
+    .dark .sv-ai-msg-ai { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
     #pomoAlarmModal .sv-alarm-card { background: #ffffff !important; color: #0f172a; }
     .dark #pomoAlarmModal .sv-alarm-card { background: #0f172a !important; color: #f1f5f9; }
     #notePopover.sv-pop-expanded { position: fixed !important; inset: 18px !important; width: auto !important; height: auto !important; max-width: 1080px !important; max-height: calc(100vh - 36px) !important; margin: 0 auto !important; border-radius: 18px !important; z-index: 65 !important; }
@@ -243,7 +249,7 @@
 
     @media print {
       html, body { height: auto !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; }
-      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #pomoAlarmModal, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
+      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #aiDrawer, #pomoAlarmModal, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
       main, #docScroll { overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
       #docViewport { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       .editing-active { outline: none !important; }
@@ -375,6 +381,10 @@
 
       <button id="btnStickyNotes" type="button" title="Notas adhesivas flotantes (Sticky Notes)" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 bg-amber-50/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-100 dark:hover:bg-amber-900/50 transition whitespace-nowrap">
         <span>🗒️</span><span class="hidden xl:inline">Sticky</span><span id="stickyBadge" class="hidden px-1 rounded-full bg-amber-500 text-slate-950 text-[9px] font-extrabold tabular-nums leading-tight">0</span>
+      </button>
+
+      <button id="btnAiAssist" type="button" title="Asistente IA rápido (Gemini)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-violet-200 dark:border-violet-800/70 bg-violet-50/80 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 text-[11px] font-bold hover:bg-violet-100 dark:hover:bg-violet-900/50 transition whitespace-nowrap">
+        <span>🤖</span><span class="hidden xl:inline">IA</span>
       </button>
 
       <button id="btnCalendar" title="Calendario y Recordatorios" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition whitespace-nowrap">
@@ -872,6 +882,69 @@
       </div>
     </div>
   </div>
+
+  <!-- PANEL ASISTENTE IA RÁPIDO -->
+  <aside id="aiDrawer" class="hidden fixed inset-y-0 right-0 z-[62] w-[390px] max-w-[96vw] flex flex-col overflow-hidden animate-in">
+    <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base">🤖</span>
+        <span class="font-extrabold text-sm tracking-tight">Asistente IA</span>
+        <span id="aiKeyDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0" title="Estado de API key"></span>
+      </div>
+      <button id="aiCloseBtn" type="button" title="Cerrar asistente IA" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 font-bold text-xs">✕</button>
+    </div>
+
+    <div class="p-3 space-y-2.5 border-b border-slate-200/80 dark:border-slate-800 shrink-0 text-xs">
+      <details id="aiSettingsDetails" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 px-2.5 py-1.5">
+        <summary class="cursor-pointer font-bold text-[11px] text-slate-700 dark:text-slate-200 select-none">⚙️ Configurar llave de Gemini (solo 1 vez)</summary>
+        <div class="mt-2 space-y-2">
+          <div class="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">
+            Se guarda solo en este navegador (<code class="text-[10px]">localStorage</code>). Obtén una gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline font-semibold">Google AI Studio</a>.
+          </div>
+          <input id="aiKeyInput" type="password" autocomplete="off" placeholder="Pega tu API key (AIza...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11.5px] focus:outline-none focus:ring-2 focus:ring-violet-500/40">
+          <div class="grid grid-cols-2 gap-1.5">
+            <select id="aiModelSelect" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            </select>
+            <input id="aiModelCustom" type="text" placeholder="Otro modelo (opc.)" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
+          </div>
+          <div class="flex gap-1.5">
+            <button id="aiSaveKeyBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-[11px] transition">Guardar llave</button>
+            <button id="aiClearKeyBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold text-[11px]">Borrar</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="flex items-center gap-1.5 text-[11px]">
+        <span class="text-slate-500 font-semibold shrink-0">Contexto:</span>
+        <button id="aiCtxDocBtn" type="button" class="flex-1 py-1 rounded-lg font-bold bg-violet-600 text-white">Nota actual</button>
+        <button id="aiCtxFreeBtn" type="button" class="flex-1 py-1 rounded-lg font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Consulta libre</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+        <button type="button" data-ai-quick="resumir" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">📝 Resumir</button>
+        <button type="button" data-ai-quick="facil" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">💡 Explicar fácil</button>
+        <button type="button" data-ai-quick="preguntas" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">❓ 5 preguntas</button>
+        <button type="button" data-ai-quick="seleccion" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">🔎 Texto seleccionado</button>
+      </div>
+    </div>
+
+    <div id="aiMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs">
+      <div class="text-[11px] text-slate-400 text-center py-6 leading-relaxed">
+        Usa los botones rápidos o escribe una pregunta abajo.<br>Tu llave se usa directo desde tu navegador hacia Gemini.
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 shrink-0 space-y-1.5">
+      <div class="flex gap-1.5 items-end">
+        <textarea id="aiPromptInput" rows="2" placeholder="Pregunta sobre tus apuntes o cualquier tema..." class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/40 resize-none"></textarea>
+        <button id="aiSendBtn" type="button" class="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shrink-0 transition">Preguntar</button>
+      </div>
+      <div id="aiStatusText" class="text-[10px] text-slate-400 min-h-[14px]"></div>
+    </div>
+  </aside>
 
   <div id="toastWrap" class="fixed bottom-4 left-4 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
@@ -3110,7 +3183,7 @@
         if ((e.ctrlKey || e.metaKey) && ((e.key.toLowerCase() === 'y' && !e.shiftKey) || (e.key.toLowerCase() === 'z' && e.shiftKey))) { if (inField) return; if (doRedo()) e.preventDefault(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('findBar').classList.remove('hidden'); document.getElementById('findInput').focus(); return; }
-        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
+        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','aiDrawer','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
         if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !e.target.isContentEditable) document.body.classList.toggle('focus-mode');
       });
 
@@ -3501,6 +3574,195 @@
         if (img) openImgResizeBar(img);
       });
 
+      /* ----------------------- Asistente IA Rápido (Gemini REST) ----------------------- */
+      const AI_KEY_STORAGE = 'studyvault_gemini_key_v1';
+      const AI_MODEL_STORAGE = 'studyvault_gemini_model_v1';
+      let aiContextMode = 'doc'; // 'doc' | 'free'
+      let aiBusy = false;
+
+      function getAiKey() { try { return (localStorage.getItem(AI_KEY_STORAGE) || '').trim(); } catch { return ''; } }
+      function getAiModel() {
+        const custom = document.getElementById('aiModelCustom')?.value.trim();
+        if (custom) return custom;
+        const sel = document.getElementById('aiModelSelect')?.value;
+        if (sel) return sel;
+        try { return localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash'; } catch { return 'gemini-2.5-flash'; }
+      }
+      function updateAiKeyUI() {
+        const has = !!getAiKey();
+        const dot = document.getElementById('aiKeyDot');
+        if (dot) dot.className = `w-2 h-2 rounded-full shrink-0 ${has ? 'bg-emerald-500' : 'bg-amber-400'}`;
+        const inp = document.getElementById('aiKeyInput');
+        if (inp && document.activeElement !== inp) inp.value = getAiKey();
+        try {
+          const savedM = localStorage.getItem(AI_MODEL_STORAGE);
+          const sel = document.getElementById('aiModelSelect');
+          const cust = document.getElementById('aiModelCustom');
+          if (savedM && sel) {
+            if ([...sel.options].some(o => o.value === savedM)) sel.value = savedM;
+            else if (cust) cust.value = savedM;
+          }
+        } catch {}
+      }
+      function formatAiTextHtml(raw) {
+        let h = esc(String(raw || ''));
+        h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        h = h.replace(/`([^`]+)`/g, '<code class="px-1 py-0.2 rounded bg-black/10 text-[11px]">$1</code>');
+        h = h.replace(/\r?\n/g, '<br>');
+        return h;
+      }
+      function appendAiMessage(role, content) {
+        const wrap = document.getElementById('aiMessages');
+        if (!wrap) return null;
+        if (wrap.children.length === 1 && wrap.children[0].textContent.includes('Usa los botones rápidos')) wrap.innerHTML = '';
+        const box = document.createElement('div');
+        if (role === 'user') {
+          box.className = 'ml-6 px-3 py-2 rounded-xl bg-violet-600 text-white text-[11.5px] leading-snug whitespace-pre-wrap';
+          box.textContent = content;
+        } else {
+          box.className = 'sv-ai-msg-ai mr-2 px-3 py-2.5 rounded-xl text-[11.5px] leading-relaxed space-y-2';
+          const bodyDiv = document.createElement('div');
+          bodyDiv.innerHTML = formatAiTextHtml(content);
+          const act = document.createElement('div');
+          act.className = 'flex items-center gap-1 pt-1.5 border-t border-slate-200/70 dark:border-slate-700 flex-wrap text-[10px]';
+          const btnCopy = document.createElement('button');
+          btnCopy.type = 'button'; btnCopy.textContent = '📋 Copiar';
+          btnCopy.className = 'px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-slate-100';
+          btnCopy.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(content); toast('Respuesta copiada.', 'success'); } catch { toast('No se pudo copiar.', 'error'); }
+          });
+          const btnIns = document.createElement('button');
+          btnIns.type = 'button'; btnIns.textContent = '→ Insertar en nota';
+          btnIns.className = 'px-2 py-0.5 rounded-md bg-violet-600 hover:bg-violet-700 text-white font-bold';
+          btnIns.addEventListener('click', () => {
+            pushUndoState();
+            const html = `<div class="sv-clinical-box" style="border-left-color:#7c3aed;background:rgba(139,92,246,0.09)"><p><strong>🤖 Asistente IA:</strong><br>${formatAiTextHtml(content)}</p></div><p></p>`;
+            insertHtmlAtCursorOrEnd(html, false);
+            syncActiveDocFromDOM();
+            toast('Respuesta insertada en la nota.', 'success');
+          });
+          const btnStk = document.createElement('button');
+          btnStk.type = 'button'; btnStk.textContent = '+ Crear Sticky';
+          btnStk.className = 'px-2 py-0.5 rounded-md bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold';
+          btnStk.addEventListener('click', () => {
+            const list = loadStickyNotes();
+            const off = (list.length % 6) * 24;
+            list.push({ id: uid('stk'), text: String(content).slice(0, 1200), color: 'purple', x: Math.max(12, window.innerWidth - 270 - off), y: Math.max(60, 86 + off), minimized: false, docId: state.activeDocId || null, updatedAt: Date.now() });
+            stickyVisible = true;
+            saveStickyNotes(list);
+            renderStickyNotes();
+            toast('Sticky creada con la respuesta.', 'success');
+          });
+          act.appendChild(btnCopy); act.appendChild(btnIns); act.appendChild(btnStk);
+          box.appendChild(bodyDiv); box.appendChild(act);
+        }
+        wrap.appendChild(box);
+        wrap.scrollTop = wrap.scrollHeight;
+        return box;
+      }
+      async function askGemini(promptText, extraCtx = '') {
+        if (aiBusy) return;
+        const key = getAiKey();
+        const status = document.getElementById('aiStatusText');
+        if (!key) {
+          const det = document.getElementById('aiSettingsDetails'); if (det) det.open = true;
+          if (status) status.textContent = '⚠️ Configura tu API key de Gemini primero.';
+          toast('Agrega tu llave de Gemini para usar la IA.', 'error');
+          return;
+        }
+        const q = String(promptText || '').trim();
+        if (!q) return;
+        const model = getAiModel();
+        appendAiMessage('user', q);
+        const inp = document.getElementById('aiPromptInput'); if (inp) inp.value = '';
+        aiBusy = true;
+        if (status) status.textContent = `Consultando ${model}…`;
+        let ctxPart = '';
+        if (extraCtx) {
+          ctxPart = `\n\nFragmento seleccionado:\n"""${extraCtx.slice(0, 6000)}"""`;
+        } else if (aiContextMode === 'doc') {
+          const doc = getActiveDoc();
+          const txt = (document.getElementById('docContent')?.innerText || '').trim().slice(0, 14000);
+          if (doc && txt) ctxPart = `\n\nContexto de la nota actual ("${doc.title}"):\n"""${txt}"""`;
+        }
+        const fullPrompt = `Responde en español claro, preciso y estructurado (ideal para estudio universitario/clínico).\n\nSolicitud: ${q}${ctxPart}`;
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
+          });
+          if (!res.ok) {
+            let detail = `Error HTTP ${res.status}`;
+            try { const errJ = await res.json(); if (errJ?.error?.message) detail = errJ.error.message; } catch {}
+            throw new Error(detail);
+          }
+          const data = await res.json();
+          const ans = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'No se recibió texto de respuesta.';
+          appendAiMessage('ai', ans);
+          if (status) status.textContent = `Listo (${model}).`;
+        } catch (err) {
+          const msg = err?.message || 'Error de conexión o llave inválida.';
+          appendAiMessage('ai', `⚠️ No se pudo consultar Gemini: ${msg}`);
+          if (status) status.textContent = 'Error al consultar la API.';
+        } finally {
+          aiBusy = false;
+        }
+      }
+      function setAiContextMode(mode) {
+        aiContextMode = mode === 'free' ? 'free' : 'doc';
+        const bDoc = document.getElementById('aiCtxDocBtn');
+        const bFree = document.getElementById('aiCtxFreeBtn');
+        if (bDoc && bFree) {
+          bDoc.className = `flex-1 py-1 rounded-lg ${aiContextMode === 'doc' ? 'font-bold bg-violet-600 text-white' : 'font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`;
+          bFree.className = `flex-1 py-1 rounded-lg ${aiContextMode === 'free' ? 'font-bold bg-violet-600 text-white' : 'font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`;
+        }
+      }
+      document.getElementById('btnAiAssist')?.addEventListener('click', () => {
+        const dr = document.getElementById('aiDrawer'); if (!dr) return;
+        const willOpen = dr.classList.contains('hidden');
+        dr.classList.toggle('hidden', !willOpen);
+        if (willOpen) {
+          updateAiKeyUI();
+          if (!getAiKey()) { const det = document.getElementById('aiSettingsDetails'); if (det) det.open = true; }
+        }
+      });
+      document.getElementById('aiCloseBtn')?.addEventListener('click', () => document.getElementById('aiDrawer')?.classList.add('hidden'));
+      document.getElementById('aiSaveKeyBtn')?.addEventListener('click', () => {
+        const k = (document.getElementById('aiKeyInput')?.value || '').trim();
+        const m = getAiModel();
+        try {
+          if (k) localStorage.setItem(AI_KEY_STORAGE, k);
+          localStorage.setItem(AI_MODEL_STORAGE, m);
+        } catch {}
+        updateAiKeyUI();
+        if (k) { document.getElementById('aiSettingsDetails').open = false; toast('Llave de Gemini guardada localmente.', 'success'); }
+        else toast('Pega una llave válida antes de guardar.', 'info');
+      });
+      document.getElementById('aiClearKeyBtn')?.addEventListener('click', () => {
+        try { localStorage.removeItem(AI_KEY_STORAGE); } catch {}
+        const inp = document.getElementById('aiKeyInput'); if (inp) inp.value = '';
+        updateAiKeyUI(); toast('Llave eliminada de este navegador.', 'info');
+      });
+      document.getElementById('aiCtxDocBtn')?.addEventListener('click', () => setAiContextMode('doc'));
+      document.getElementById('aiCtxFreeBtn')?.addEventListener('click', () => setAiContextMode('free'));
+      document.getElementById('aiSendBtn')?.addEventListener('click', () => askGemini(document.getElementById('aiPromptInput')?.value || ''));
+      document.getElementById('aiPromptInput')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askGemini(e.target.value || ''); }
+      });
+      document.querySelectorAll('[data-ai-quick]').forEach(btn => btn.addEventListener('click', () => {
+        const kind = btn.dataset.aiQuick;
+        if (kind === 'resumir') askGemini('Haz un resumen estructurado y conciso con viñetas de los puntos clave.');
+        else if (kind === 'facil') askGemini('Explícame este tema en lenguaje simple con analogías claras, sin perder rigor técnico.');
+        else if (kind === 'preguntas') askGemini('Genera 5 preguntas tipo examen de opción múltiple con su respuesta correcta y breve justificación.');
+        else if (kind === 'seleccion') {
+          const sel = (window.getSelection()?.toString() || '').trim();
+          if (!sel) { toast('Selecciona un texto en la nota primero.', 'info'); return; }
+          askGemini('Explica detalladamente este fragmento y su importancia clínica/académica.', sel);
+        }
+      }));
+
       /* Inicialización */
       purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
     })();
@@ -3512,36 +3774,128 @@
     const SUPABASE_KEY = 'sb_publishable_T-I15qDAIH2ev1hOwvFuHw_iDLkCXQt';
     const IMG_BUCKET = 'studyvault-images';
     const authBtn = document.getElementById('sv-auth-btn'), authLabel = document.getElementById('sv-auth-label'), syncDot = document.getElementById('sv-sync-dot'), authModal = document.getElementById('svAuthModal'), formView = document.getElementById('svAuthFormView'), connView = document.getElementById('svAuthConnectedView'), connEmail = document.getElementById('svConnectedEmail'), lastSyncEl = document.getElementById('svLastSyncText'), imgSyncEl = document.getElementById('svImgSyncStatus'), msgEl = document.getElementById('svAuthMsg'), emailInp = document.getElementById('svEmail'), passInp = document.getElementById('svPass'), submitBtn = document.getElementById('svSubmitAuth');
+    const PENDING_SYNC_KEY = 'studyvault_pending_sync';
     let supabase = null, isSignup = false, session = null, syncTimer = null, pendingUpload = false, syncInFlight = false;
-    const setSyncUI = (s, t = '') => { syncDot.className = `w-2 h-2 rounded-full ${s==='syncing'?'bg-amber-400 animate-pulse':s==='ok'?'bg-emerald-500':s==='error'?'bg-rose-500':'bg-slate-400'}`; authLabel.textContent = s==='syncing'?'Sincronizando…':s==='ok'?(session?.user?.email?.split('@')[0]||'OK'):s==='error'?'Error':'Nube'; if (t && lastSyncEl) lastSyncEl.textContent = t; };
-    const updateModalView = () => { formView.classList.toggle('hidden', !!session?.user); connView.classList.toggle('hidden', !session?.user); if (session?.user) connEmail.textContent = session.user.email; else setSyncUI('offline'); };
+    const getPendingSync = () => { try { return JSON.parse(localStorage.getItem(PENDING_SYNC_KEY) || 'null'); } catch { return null; } };
+    const setPendingSync = (uid) => { try { localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify({ uid: uid || session?.user?.id || 'local', ts: Date.now() })); } catch {} };
+    const clearPendingSync = () => { try { localStorage.removeItem(PENDING_SYNC_KEY); } catch {} };
+    const setSyncUI = (s, t = '') => {
+      const dotCls = s==='syncing' ? 'bg-amber-400 animate-pulse' : s==='ok' ? 'bg-emerald-500' : s==='pending' ? 'bg-amber-500' : s==='error' ? 'bg-rose-500' : 'bg-slate-400';
+      syncDot.className = `w-2 h-2 rounded-full ${dotCls}`;
+      authLabel.textContent = s==='syncing' ? 'Sincronizando…' : s==='ok' ? (session?.user?.email?.split('@')[0]||'OK') : s==='pending' ? 'Pendiente' : s==='netoff' ? 'Offline · local' : s==='error' ? 'Error' : 'Nube';
+      if (t && lastSyncEl) lastSyncEl.textContent = t;
+    };
+    const updateModalView = () => {
+      formView.classList.toggle('hidden', !!session?.user);
+      connView.classList.toggle('hidden', !session?.user);
+      if (session?.user) {
+        connEmail.textContent = session.user.email;
+        if (!navigator.onLine) setSyncUI('netoff', 'Sin conexión: trabajando en local');
+        else if (getPendingSync()) setSyncUI('pending', 'Cambios locales pendientes de subir');
+      } else {
+        setSyncUI(!navigator.onLine ? 'netoff' : getPendingSync() ? 'pending' : 'offline');
+      }
+    };
     document.getElementById('svTabLogin').addEventListener('click', () => { isSignup = false; submitBtn.textContent = 'Entrar'; });
     document.getElementById('svTabSignup').addEventListener('click', () => { isSignup = true; submitBtn.textContent = 'Crear cuenta'; });
     document.getElementById('svAuthCloseBtn').addEventListener('click', () => authModal.classList.add('hidden'));
     authBtn.addEventListener('click', () => { updateModalView(); authModal.classList.remove('hidden'); });
     submitBtn.addEventListener('click', async () => { if (!supabase) return; const res = isSignup ? await supabase.auth.signUp({ email: emailInp.value.trim(), password: passInp.value }) : await supabase.auth.signInWithPassword({ email: emailInp.value.trim(), password: passInp.value }); if (res.error) msgEl.textContent = res.error.message; else authModal.classList.add('hidden'); });
-    document.getElementById('svBtnLogout').addEventListener('click', async () => { if (supabase) await supabase.auth.signOut(); authModal.classList.add('hidden'); });
-    async function guardarEnNube(force = false) {
-      if (!supabase || !session?.user || syncInFlight) return; syncInFlight = true; setSyncUI('syncing');
-      try { const snap = window.StudyVaultCloud.getState(), ts = Number(snap.metaUpdatedAt || 0) || Date.now(); const { error } = await supabase.from('studyvault_state').upsert({ user_id: session.user.id, state_json: { ...snap, metaUpdatedAt: ts, isUntouchedDefault: false }, updated_at: new Date(ts).toISOString() }, { onConflict: 'user_id' }); if (error) setSyncUI('error', error.message); else { pendingUpload = false; setSyncUI('ok', `Sincronizado: ${new Date().toLocaleTimeString('es-CO')}`); if (force) window.StudyVaultCloud.toast('Sincronizado.', 'success'); } } finally { syncInFlight = false; }
+    document.getElementById('svBtnLogout').addEventListener('click', async () => {
+      clearTimeout(syncTimer); pendingUpload = false;
+      if (supabase) await supabase.auth.signOut();
+      authModal.classList.add('hidden');
+    });
+    async function guardarEnNube(force = false, fromReconnect = false) {
+      if (!supabase || !session?.user || syncInFlight) return;
+      if (!navigator.onLine) {
+        pendingUpload = true;
+        setPendingSync(session.user.id);
+        setSyncUI('netoff', 'Sin conexión: cambios guardados localmente');
+        return;
+      }
+      syncInFlight = true; setSyncUI('syncing');
+      try {
+        const snap = window.StudyVaultCloud.getState(), ts = Number(snap.metaUpdatedAt || 0) || Date.now();
+        const { error } = await supabase.from('studyvault_state').upsert({ user_id: session.user.id, state_json: { ...snap, metaUpdatedAt: ts, isUntouchedDefault: false }, updated_at: new Date(ts).toISOString() }, { onConflict: 'user_id' });
+        if (error) {
+          pendingUpload = true;
+          setPendingSync(session.user.id);
+          setSyncUI(!navigator.onLine ? 'netoff' : 'pending', error.message || 'Pendiente de sincronizar');
+        } else {
+          pendingUpload = false;
+          clearPendingSync();
+          setSyncUI('ok', `Sincronizado: ${new Date().toLocaleTimeString('es-CO')}`);
+          if (fromReconnect) window.StudyVaultCloud.toast('Conexión restaurada: cambios sincronizados ✓', 'success');
+          else if (force) window.StudyVaultCloud.toast('Sincronizado.', 'success');
+        }
+      } catch {
+        pendingUpload = true;
+        setPendingSync(session.user.id);
+        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', 'Sin conexión: pendiente de subir');
+      } finally { syncInFlight = false; }
     }
     async function cargarDesdeNube(force = false, forcePull = false) {
-      if (!supabase || !session?.user || syncInFlight) return; syncInFlight = true; setSyncUI('syncing');
+      if (!supabase || !session?.user || syncInFlight) return;
+      if (!navigator.onLine) { setSyncUI('netoff', 'Sin conexión: trabajando en local'); return; }
+      const pend = getPendingSync();
+      if (!forcePull && pend && (!pend.uid || pend.uid === session.user.id)) {
+        await guardarEnNube(force, false);
+        return;
+      }
+      syncInFlight = true; setSyncUI('syncing');
       try {
         const { data, error } = await supabase.from('studyvault_state').select('state_json, updated_at').eq('user_id', session.user.id).maybeSingle();
-        if (error) { setSyncUI('error', error.message); return; }
+        if (error) { setSyncUI(!navigator.onLine ? 'netoff' : 'error', error.message); return; }
         if (!data?.state_json) { syncInFlight = false; await guardarEnNube(force); return; }
         const remoteTs = Number(data.state_json.metaUpdatedAt || Date.parse(data.updated_at || 0));
-        if (forcePull || window.StudyVaultCloud.isLocalUntouched() || remoteTs > window.StudyVaultCloud.getLocalMetaTimestamp()) { await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs); setSyncUI('ok', 'Descargado de la nube'); }
-        else setSyncUI('ok', 'Al día');
+        if (forcePull || window.StudyVaultCloud.isLocalUntouched() || remoteTs > window.StudyVaultCloud.getLocalMetaTimestamp()) {
+          await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs);
+          clearPendingSync();
+          setSyncUI('ok', 'Descargado de la nube');
+        } else setSyncUI('ok', 'Al día');
+      } catch {
+        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', 'Sin conexión: trabajando en local');
       } finally { syncInFlight = false; }
     }
     document.getElementById('svBtnForceSync').addEventListener('click', () => cargarDesdeNube(true, false));
     document.getElementById('svBtnPullCloud').addEventListener('click', () => cargarDesdeNube(false, true));
-    window.StudyVaultCloud.onSave(() => { if (!session?.user) return; pendingUpload = true; clearTimeout(syncTimer); syncTimer = setTimeout(() => guardarEnNube(false), 1200); });
+    window.StudyVaultCloud.onSave(() => {
+      if (!session?.user) return;
+      pendingUpload = true;
+      setPendingSync(session.user.id);
+      if (!navigator.onLine) { setSyncUI('netoff', 'Sin conexión: guardado en local'); return; }
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => guardarEnNube(false), 1200);
+    });
+    window.addEventListener('offline', () => {
+      clearTimeout(syncTimer);
+      setSyncUI('netoff', 'Offline · local');
+    });
+    window.addEventListener('online', () => {
+      if (session?.user && (pendingUpload || getPendingSync())) {
+        guardarEnNube(false, true);
+      } else if (session?.user) {
+        cargarDesdeNube(false, false);
+      } else {
+        setSyncUI(getPendingSync() ? 'pending' : 'offline', 'Conexión restaurada');
+      }
+    });
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
     (async () => {
       updateModalView();
-      try { const mod = await import('https://esm.sh/@supabase/supabase-js@2'); supabase = mod.createClient(SUPABASE_URL, SUPABASE_KEY); supabase.auth.onAuthStateChange((ev, s) => { session = s; updateModalView(); if (s && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) setTimeout(() => cargarDesdeNube(false, false), 250); }); } catch {}
+      try { const mod = await import('https://esm.sh/@supabase/supabase-js@2'); supabase = mod.createClient(SUPABASE_URL, SUPABASE_KEY); supabase.auth.onAuthStateChange((ev, s) => {
+        session = s; updateModalView();
+        if (s && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) {
+          const pend = getPendingSync();
+          if (navigator.onLine && pend) setTimeout(() => guardarEnNube(false, true), 250);
+          else setTimeout(() => cargarDesdeNube(false, false), 250);
+        }
+      }); } catch {}
     })();
   </script>
 </body></html>
