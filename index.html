@@ -380,70 +380,59 @@
       #docInkLayer { pointer-events: none !important; display: block !important; }
     }
 
-    /* === Tema Sepia cálido editorial === */
-    html.sepia body { background: #efe8d8 !important; color: #3b3026 !important; }
-    html.sepia header {
-      background: #f4ede0 !important;
-      border-bottom: 1px solid #dfd3bd !important;
-      color: #3b3026 !important;
+    /* === 5 modos de ajuste de imagen (estilo Google Docs) === */
+    .sv-img-wrap[data-wrap-mode="inline"] {
+      display: inline-block !important;
+      float: none !important;
+      clear: none !important;
+      vertical-align: middle !important;
+      margin: 2px 6px !important;
+      position: relative;
+      z-index: 2;
     }
-    html.sepia #sidebar, html.sepia #notesDrawer, html.sepia #dualNotePane {
-      background: #f4ede0 !important;
-      border-color: #dfd3bd !important;
-      color: #3b3026 !important;
+    .sv-img-wrap[data-wrap-mode="wrap"] {
+      shape-outside: margin-box;
+      position: relative;
+      z-index: 2;
     }
-    html.sepia #editBannerWrap, html.sepia #formatBar, html.sepia #editBanner {
-      background-color: #f4ede0 !important;
-      border-color: #dfd3bd !important;
-      color: #3b3026 !important;
+    .sv-img-wrap[data-wrap-mode="break"] {
+      display: block !important;
+      float: none !important;
+      clear: both !important;
+      margin: 12px auto !important;
+      text-align: center !important;
+      position: relative;
+      z-index: 2;
     }
-    html.sepia #docViewport {
-      background: #fbf6eb !important;
-      border: 1px solid #dfd3bd !important;
-      color: #3b3026 !important;
-      box-shadow: 0 2px 6px rgba(59, 48, 38, 0.06), 0 12px 30px -12px rgba(59, 48, 38, 0.14) !important;
+    .sv-img-wrap[data-wrap-mode="behind"] {
+      position: relative !important;
+      z-index: 0 !important;
+      opacity: 0.92;
     }
-    html.sepia .doc-columns h1, html.sepia .doc-columns h2, html.sepia .doc-columns h3, html.sepia .doc-columns h4 { color: #2d2219; }
-    html.sepia .doc-columns .gd-sec-title { color: #1d4e66; border-bottom-color: #2f6f8f; }
-    html.sepia .doc-columns th { background: rgba(47, 111, 143, 0.1); color: #1d4e66; border-color: #d6c8ad; }
-    html.sepia .doc-columns td { border-color: #d6c8ad; }
-    html.sepia #notePopover { background: #fbf6eb !important; color: #3b3026 !important; border-color: #d6c8ad !important; }
-    html.sepia #inkToolbar { background: #f4ede0 !important; color: #3b3026 !important; border-bottom: 1px solid #dfd3bd !important; }
-    html.sepia #pomoAlarmModal .sv-alarm-card { background: #fbf6eb !important; color: #3b3026 !important; }
-    html.sepia #hoverTooltip { background: #2d2219 !important; color: #fbf6eb !important; border-color: #5a4635 !important; }
-    html.sepia .sv-tt-fade { background: linear-gradient(to bottom, transparent, #2d2219) !important; }
-
-    /* === Botón flotante rápido Lápiz / Cursor (#inkQuickFab) === */
-    #inkQuickFab {
+    .sv-img-wrap[data-wrap-mode="front"] {
+      position: relative !important;
+      z-index: 8 !important;
+    }
+    #imgWrapMenu {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.28);
+    }
+    .dark #imgWrapMenu {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border: 1px solid #334155 !important;
+    }
+    #tblColGuide {
       position: fixed;
-      right: 18px;
-      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-      z-index: 40;
-      width: 44px;
-      height: 44px;
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      background: #ffffff;
-      color: #1e293b;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.1);
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      width: 2px;
+      background: #2563eb;
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35);
+      pointer-events: none;
+      z-index: 80;
     }
-    #inkQuickFab:hover { transform: scale(1.06); }
-    #inkQuickFab:active { transform: scale(0.95); }
-    .dark #inkQuickFab { background: #1e293b; color: #f1f5f9; border-color: #475569; }
-    html.sepia #inkQuickFab { background: #fbf6eb; color: #3b3026; border-color: #cbbba0; }
-    #inkQuickFab.ink-on {
-      background: #2563eb !important;
-      color: #ffffff !important;
-      border-color: #1d4ed8 !important;
-      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.55);
-    }
-    @media print { #inkQuickFab { display: none !important; } }
+    @media print { #tblColGuide, #imgWrapMenu { display: none !important; } }
   </style>
 </head>
 <body class="bg-[#f4f6fa] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 flex flex-col h-screen">
@@ -921,12 +910,21 @@
     <button data-ialign="left" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600 font-semibold">◧ Izq</button>
     <button data-ialign="center" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600 font-semibold">⬒ Centro</button>
     <button data-ialign="right" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600 font-semibold">◨ Der</button>
+    <button id="imgWrapBtn" type="button" title="Modos de ajuste de imagen (estilo Google Docs)" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-blue-600 font-semibold whitespace-nowrap">Ajuste ▾</button>
     <button id="imgPinBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold">📌 Fijar</button>
     <button id="imgOccludeBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-violet-600 font-semibold">🧩 Ocluir</button>
     <button id="imgAnnotateBtn" type="button" title="Escribir, señalar o subrayar encima con Apple Pencil" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 font-semibold">✏️ Anotar / Dibujar</button>
     <button id="imgResizeZoom" class="px-1.5 py-0.5 rounded bg-brand-600 hover:bg-brand-500">🔍</button>
     <span class="w-full sm:w-auto text-[10px] text-slate-400 px-1 whitespace-nowrap">↑↓ mover bloque · ←→ rodear texto · Doble clic lupa</span>
     <button id="imgResizeClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
+  </div>
+
+  <div id="imgWrapMenu" class="hidden fixed z-[55] rounded-xl py-1 w-48 text-xs animate-in">
+    <button type="button" data-wrap-opt="inline" class="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span>Intercalar</span><span class="sv-wrap-chk font-bold text-blue-600"></span></button>
+    <button type="button" data-wrap-opt="wrap" class="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span>Ajustar texto</span><span class="sv-wrap-chk font-bold text-blue-600"></span></button>
+    <button type="button" data-wrap-opt="break" class="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span>Separar texto</span><span class="sv-wrap-chk font-bold text-blue-600"></span></button>
+    <button type="button" data-wrap-opt="behind" class="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span>Detrás del texto</span><span class="sv-wrap-chk font-bold text-blue-600"></span></button>
+    <button type="button" data-wrap-opt="front" class="w-full px-3 py-1.5 text-left flex items-center justify-between hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span>Delante del texto</span><span class="sv-wrap-chk font-bold text-blue-600"></span></button>
   </div>
 
   <div id="tableEditBar" class="hidden fixed z-50 bg-slate-900 text-white rounded-xl shadow-float px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap text-[11px] animate-in max-w-[95vw]">
@@ -1125,7 +1123,7 @@
       </div>
     </div>
   </div>
-  <button id="inkQuickFab" type="button" title="Cambiar rápido entre Lápiz y Cursor" aria-label="Alternar modo lápiz y cursor" aria-pressed="false">☝️</button>
+  <div id="tblColGuide" class="hidden"></div>
   <div id="toastWrap" class="fixed bottom-4 left-4 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
   <script>
@@ -1311,7 +1309,7 @@
                 if (['src','alt','width','height','data-idb-img'].includes(name)) continue;
               }
               if (tag === 'MARK' && ['data-note-id','data-color'].includes(name)) continue;
-              if (tag === 'FIGURE' && ['data-pinned','data-align','data-occlusions'].includes(name)) continue;
+              if (tag === 'FIGURE' && ['data-pinned','data-align','data-occlusions','data-wrap-mode'].includes(name)) continue;
               if (tag === 'IMG' && name === 'data-occlusions') continue;
               if ((tag === 'DIV' || tag === 'SPAN') && ['data-occ-idx','data-wiki'].includes(name)) continue;
               if ((tag === 'TD' || tag === 'TH') && ['colspan','rowspan'].includes(name)) continue;
@@ -1481,6 +1479,7 @@
         if (!merged.pomo || merged.pomo.todayKey !== today) merged.pomo = { todayKey: today, minutes: 0, cycles: 0 };
         if (isUntouched) { merged.metaUpdatedAt = 0; merged.isUntouchedDefault = true; }
         else { merged.isUntouchedDefault = false; if (!merged.metaUpdatedAt || Number(merged.metaUpdatedAt) <= 0) merged.metaUpdatedAt = Math.max(Date.now(), ...merged.docs.map(d => d.updatedAt || 0)); }
+        merged.theme = merged.theme === 'dark' ? 'dark' : 'light';
         merged.activeTagFilter = null;
         return merged;
       }
@@ -1799,18 +1798,13 @@
         } catch { return false; }
       }
 
-      function nextThemeMode(cur) {
-        return cur === 'light' ? 'sepia' : cur === 'sepia' ? 'dark' : 'light';
-      }
       function applyTheme() {
-        const t = (state.theme === 'dark' || state.theme === 'sepia') ? state.theme : 'light';
-        state.theme = t;
-        document.documentElement.classList.toggle('dark', t === 'dark');
-        document.documentElement.classList.toggle('sepia', t === 'sepia');
-        const next = nextThemeMode(t);
+        const isDark = state.theme === 'dark';
+        if (state.theme !== 'dark' && state.theme !== 'light') state.theme = 'light';
+        document.documentElement.classList.toggle('dark', isDark);
         const iconEl = document.getElementById('themeIcon'), textEl = document.getElementById('themeText');
-        if (iconEl) iconEl.textContent = next === 'sepia' ? '📜' : next === 'dark' ? '🌙' : '☀️';
-        if (textEl) textEl.textContent = next === 'sepia' ? 'Sepia' : next === 'dark' ? 'Oscuro' : 'Claro';
+        if (iconEl) iconEl.textContent = isDark ? '☀️' : '🌙';
+        if (textEl) textEl.textContent = isDark ? 'Claro' : 'Oscuro';
       }
       function applyTypography() {
         document.documentElement.style.setProperty('--doc-font-size', state.fontSize + 'px');
@@ -2050,7 +2044,7 @@
         const dc = document.getElementById('docContent');
         if (dc && dc._svSaveT) { clearTimeout(dc._svSaveT); dc._svSaveT = null; }
         isDocDirty = false; stopTTS(); clearFindHighlights();
-        ['notePopover','selectionBar','imgResizeBar','tableEditBar'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        ['notePopover','selectionBar','imgResizeBar','imgWrapMenu','tableEditBar'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
         if (!state.docs.some(d => d.id === docId)) docId = state.docs[0].id;
         state.activeDocId = docId; const doc = getActiveDoc(); if (!doc) return;
         doc.notes = Array.isArray(doc.notes) ? doc.notes : []; doc.tags = Array.isArray(doc.tags) ? doc.tags : [];
@@ -2085,7 +2079,66 @@
       }
 
       /* ----------------------- Redimensionar imágenes ----------------------- */
+      function hideFloatingEditorBars() {
+        document.getElementById('imgResizeBar')?.classList.add('hidden');
+        document.getElementById('imgWrapMenu')?.classList.add('hidden');
+        document.getElementById('tableEditBar')?.classList.add('hidden');
+        activeResizeImg = null;
+        activeEditTable = null;
+        activeEditCell = null;
+      }
+      function hideImgResizeBarOnly() {
+        document.getElementById('imgResizeBar')?.classList.add('hidden');
+        document.getElementById('imgWrapMenu')?.classList.add('hidden');
+        activeResizeImg = null;
+        if (typeof deselectDocImage === 'function') deselectDocImage();
+      }
+      function hideTableEditBarOnly() {
+        document.getElementById('tableEditBar')?.classList.add('hidden');
+        activeEditTable = null;
+        activeEditCell = null;
+      }
+      function getFigWrapMode(fig) {
+        if (!fig) return 'break';
+        if (fig.dataset.wrapMode) return fig.dataset.wrapMode;
+        if (fig.classList.contains('sv-float-left') || fig.classList.contains('sv-float-right')) return 'wrap';
+        return 'break';
+      }
+      function applyImgWrapMode(mode) {
+        if (!activeResizeImg) return;
+        const fig = activeResizeImg.closest('.sv-img-wrap'); if (!fig) return;
+        const valid = ['inline', 'wrap', 'break', 'behind', 'front'];
+        const m = valid.includes(mode) ? mode : 'break';
+        clearImgManualOffset(fig);
+        fig.dataset.wrapMode = m;
+        fig.classList.remove('sv-float-left', 'sv-float-right', 'sv-float-center');
+        const curPct = parseInt(fig.style.width || activeResizeImg.style.width, 10) || 45;
+        if (m === 'wrap') {
+          const side = fig.dataset.align === 'right' ? 'right' : 'left';
+          fig.dataset.align = side;
+          fig.classList.add(side === 'right' ? 'sv-float-right' : 'sv-float-left');
+          activeResizeImg.style.width = '100%';
+          fig.style.width = `${Math.min(60, curPct > 65 ? 45 : curPct)}%`;
+        } else if (m === 'inline') {
+          fig.dataset.align = 'inline';
+          fig.style.width = `${Math.min(48, curPct > 55 ? 28 : curPct)}%`;
+          activeResizeImg.style.width = '100%';
+        } else if (m === 'break') {
+          fig.dataset.align = 'center';
+          fig.classList.add('sv-float-center');
+          fig.style.width = '';
+          activeResizeImg.style.width = `${curPct}%`;
+        } else if (m === 'behind' || m === 'front') {
+          fig.classList.add('sv-float-center');
+          fig.style.width = '';
+          activeResizeImg.style.width = `${curPct}%`;
+        }
+        document.getElementById('imgWrapMenu')?.classList.add('hidden');
+        syncActiveDocFromDOM();
+        openImgResizeBar(activeResizeImg);
+      }
       function openImgResizeBar(imgEl) {
+        hideTableEditBarOnly();
         activeResizeImg = imgEl;
         const fig = imgEl.closest('.sv-img-wrap');
         const curPct = parseInt(fig && (fig.classList.contains('sv-float-left') || fig.classList.contains('sv-float-right')) ? fig.style.width : imgEl.style.width, 10) || 75;
@@ -2093,6 +2146,11 @@
         document.getElementById('imgResizeRange').value = curPct; document.getElementById('imgResizeVal').textContent = `${curPct}%`;
         const isPinned = fig && fig.dataset.pinned === '1';
         document.getElementById('imgPinBtn').textContent = isPinned ? '📌 Fijada' : '📌 Fijar';
+        const curMode = getFigWrapMode(fig);
+        document.querySelectorAll('#imgWrapMenu [data-wrap-opt]').forEach(btn => {
+          const chk = btn.querySelector('.sv-wrap-chk');
+          if (chk) chk.textContent = btn.dataset.wrapOpt === curMode ? '✓' : '';
+        });
         bar.classList.remove('hidden');
         const r = imgEl.getBoundingClientRect();
         bar.style.top = `${Math.max(58, Math.min(window.innerHeight - 64, r.top - 54))}px`;
@@ -2126,7 +2184,22 @@
       document.querySelectorAll('#imgResizeBar [data-ialign]').forEach(b => b.addEventListener('click', () => applyAlignImg(b.dataset.ialign)));
       document.getElementById('imgPinBtn').addEventListener('click', () => { if (!activeResizeImg) return; const fig = activeResizeImg.closest('.sv-img-wrap'); if (!fig) return; const p = fig.dataset.pinned === '1'; fig.dataset.pinned = p ? '0' : '1'; fig.classList.toggle('sv-img-pinned', !p); syncActiveDocFromDOM(); openImgResizeBar(activeResizeImg); });
       document.getElementById('imgResizeZoom').addEventListener('click', () => { if (activeResizeImg) showLightbox(activeResizeImg.src); });
-      document.getElementById('imgResizeClose').addEventListener('click', () => { document.getElementById('imgResizeBar').classList.add('hidden'); activeResizeImg = null; deselectDocImage(); });
+      document.getElementById('imgWrapBtn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const menu = document.getElementById('imgWrapMenu');
+        if (!menu) return;
+        const open = menu.classList.contains('hidden');
+        if (!open) { menu.classList.add('hidden'); return; }
+        const r = e.currentTarget.getBoundingClientRect();
+        menu.classList.remove('hidden');
+        menu.style.top = `${Math.min(window.innerHeight - 190, r.bottom + 6)}px`;
+        menu.style.left = `${Math.max(10, Math.min(window.innerWidth - 200, r.left))}px`;
+      });
+      document.querySelectorAll('#imgWrapMenu [data-wrap-opt]').forEach(btn => btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyImgWrapMode(btn.dataset.wrapOpt);
+      }));
+      document.getElementById('imgResizeClose').addEventListener('click', hideImgResizeBarOnly);
 
       /* ----------------------- Anotaciones / Subrayados / Popover (RESTAURADO) ----------------------- */
       function buildColorDots(containerId, activeColor, onPick) {
@@ -2353,9 +2426,10 @@
       docContent.addEventListener('mouseup', captureEditorRange);
       docContent.addEventListener('touchend', captureEditorRange);
       docContent.addEventListener('input', () => {
-        if (!isEditing) return; isDocDirty = true; updateWordCount(); setSavedStatus('saving');
-        clearTimeout(docContent._svSaveT); docContent._svSaveT = setTimeout(syncActiveDocFromDOM, 380);
-        clearTimeout(window._svUndoTimer); window._svUndoTimer = setTimeout(pushUndoState, 500);
+        if (!isEditing) return; isDocDirty = true; setSavedStatus('saving');
+        clearTimeout(docContent._svWcT); docContent._svWcT = setTimeout(updateWordCount, 400);
+        clearTimeout(docContent._svSaveT); docContent._svSaveT = setTimeout(syncActiveDocFromDOM, 650);
+        clearTimeout(window._svUndoTimer); window._svUndoTimer = setTimeout(pushUndoState, 700);
       });
 
       let selTimer = null;
@@ -2417,6 +2491,7 @@
       /* ----------------------- 1. BARRA FLOTANTE DE TABLAS ----------------------- */
       let activeEditTable = null, activeEditCell = null;
       function openTableEditBar(table, cell) {
+        hideImgResizeBarOnly();
         activeEditTable = table; activeEditCell = cell;
         const bar = document.getElementById('tableEditBar'); if (!bar) return;
         bar.classList.remove('hidden');
@@ -2425,11 +2500,31 @@
         bar.style.left = `${Math.max(10, Math.min(window.innerWidth - bw - 10, r.left))}px`;
       }
       docContent.addEventListener('click', (e) => {
-        if (!isEditing) { document.getElementById('tableEditBar')?.classList.add('hidden'); return; }
+        if (!isEditing) { hideFloatingEditorBars(); return; }
         const cell = e.target.closest('td, th'), table = e.target.closest('table');
+        const img = e.target.closest('img');
+        if (img && docContent.contains(img)) return;
         if (table && docContent.contains(table)) openTableEditBar(table, cell);
-        else document.getElementById('tableEditBar')?.classList.add('hidden');
+        else { hideTableEditBarOnly(); hideImgResizeBarOnly(); }
       });
+      document.addEventListener('click', (e) => {
+        const t = e.target;
+        if (!t) return;
+        if (!t.closest?.('#imgResizeBar, #imgWrapMenu, .sv-img-wrap, img')) {
+          if (!document.getElementById('imgResizeBar')?.classList.contains('hidden')) hideImgResizeBarOnly();
+        }
+        if (!t.closest?.('#tableEditBar, table')) {
+          if (!document.getElementById('tableEditBar')?.classList.contains('hidden')) hideTableEditBarOnly();
+        }
+        if (!t.closest?.('#imgWrapMenu, #imgWrapBtn')) {
+          document.getElementById('imgWrapMenu')?.classList.add('hidden');
+        }
+      });
+      document.getElementById('docScroll')?.addEventListener('scroll', () => {
+        document.getElementById('imgWrapMenu')?.classList.add('hidden');
+        if (!document.getElementById('imgResizeBar')?.classList.contains('hidden')) hideImgResizeBarOnly();
+        if (!document.getElementById('tableEditBar')?.classList.contains('hidden')) hideTableEditBarOnly();
+      }, { passive: true });
       document.getElementById('tableEditClose')?.addEventListener('click', () => { document.getElementById('tableEditBar').classList.add('hidden'); activeEditTable = null; activeEditCell = null; });
       document.querySelectorAll('#tableEditBar [data-tbl]').forEach(btn => btn.addEventListener('click', () => {
         if (!activeEditTable) return; pushUndoState();
@@ -2450,29 +2545,75 @@
       }));
       document.querySelectorAll('#tableEditBar [data-tblw]').forEach(btn => btn.addEventListener('click', () => { if (!activeEditTable) return; pushUndoState(); activeEditTable.style.width = btn.dataset.tblw; syncActiveDocFromDOM(); }));
 
-      /* ----------------------- 2. ARRASTRAR BORDES DE COLUMNAS (TIPO GOOGLE DOCS) ----------------------- */
+      /* ----------------------- 2. ARRASTRAR BORDES DE COLUMNAS (60 FPS + GUÍA AZUL) ----------------------- */
       let colResizing = null;
+      let colGuideRaf = null;
+      let colResizeSaveTimer = null;
+      const tblColGuideEl = document.getElementById('tblColGuide');
+      const COL_HIT_PX = 8;
+      const COL_MIN_PX = 56;
+
       docContent.addEventListener('mousemove', (e) => {
-        if (!isEditing) return;
-        if (colResizing) {
-          colResizing.cell.style.width = `${Math.max(40, colResizing.startW + (e.clientX - colResizing.startX))}px`;
-          return;
-        }
-        const cell = e.target.closest('th, td'); if (!cell) return;
+        if (!isEditing || colResizing) return;
+        const cell = e.target.closest('th, td');
+        if (!cell) { docContent.style.cursor = ''; return; }
         const r = cell.getBoundingClientRect();
-        cell.style.cursor = Math.abs(r.right - e.clientX) <= 6 ? 'col-resize' : '';
+        cell.style.cursor = Math.abs(r.right - e.clientX) <= COL_HIT_PX ? 'col-resize' : '';
       });
-      docContent.addEventListener('mousedown', (e) => {
+
+      function startColResize(e) {
         if (!isEditing) return;
         const cell = e.target.closest('th, td'); if (!cell) return;
         const r = cell.getBoundingClientRect();
-        if (Math.abs(r.right - e.clientX) <= 6) {
-          e.preventDefault(); pushUndoState();
-          colResizing = { cell, startX: e.clientX, startW: r.width };
-          const table = cell.closest('table'); if (table) table.style.tableLayout = 'fixed';
+        if (Math.abs(r.right - e.clientX) > COL_HIT_PX) return;
+        const table = cell.closest('table'); if (!table) return;
+        e.preventDefault(); e.stopPropagation();
+        pushUndoState();
+        const tRect = table.getBoundingClientRect();
+        const colIdx = cell.cellIndex;
+        colResizing = { table, colIdx, startX: e.clientX, startW: r.width, minX: r.left + COL_MIN_PX, curX: e.clientX };
+        document.body.style.userSelect = 'none';
+        document.body.style.cursor = 'col-resize';
+        if (tblColGuideEl) {
+          tblColGuideEl.style.top = `${Math.max(0, tRect.top)}px`;
+          tblColGuideEl.style.height = `${Math.max(20, tRect.height)}px`;
+          tblColGuideEl.style.left = `${e.clientX}px`;
+          tblColGuideEl.classList.remove('hidden');
         }
-      });
-      window.addEventListener('mouseup', () => { if (colResizing) { colResizing = null; syncActiveDocFromDOM(); } });
+      }
+      function moveColResize(e) {
+        if (!colResizing) return;
+        colResizing.curX = Math.max(colResizing.minX, e.clientX);
+        if (colGuideRaf) return;
+        colGuideRaf = requestAnimationFrame(() => {
+          colGuideRaf = null;
+          if (!colResizing) return;
+          if (tblColGuideEl) tblColGuideEl.style.left = `${colResizing.curX}px`;
+        });
+      }
+      function endColResize() {
+        if (!colResizing) return;
+        const { table, colIdx, startX, startW, curX } = colResizing;
+        colResizing = null;
+        if (colGuideRaf) { cancelAnimationFrame(colGuideRaf); colGuideRaf = null; }
+        document.body.style.userSelect = '';
+        document.body.style.cursor = '';
+        tblColGuideEl?.classList.add('hidden');
+        const newW = Math.max(COL_MIN_PX, Math.round(startW + (curX - startX)));
+        if (table && table.rows) {
+          table.style.tableLayout = 'fixed';
+          for (let r = 0; r < table.rows.length; r++) {
+            const c = table.rows[r].cells[colIdx];
+            if (c) c.style.width = `${newW}px`;
+          }
+        }
+        clearTimeout(colResizeSaveTimer);
+        colResizeSaveTimer = setTimeout(() => { colResizeSaveTimer = null; syncActiveDocFromDOM(); }, 180);
+      }
+      docContent.addEventListener('pointerdown', startColResize);
+      window.addEventListener('pointermove', moveColResize);
+      window.addEventListener('pointerup', endColResize);
+      window.addEventListener('pointercancel', endColResize);
 
       /* ----------------------- 3. TAMAÑO DE TEXTO SELECCIONADO ----------------------- */
       document.getElementById('selFontSizeEdit')?.addEventListener('change', (e) => {
@@ -3279,7 +3420,7 @@
       document.getElementById('btnToggleNotes').addEventListener('click', () => setNotesOpen(document.getElementById('notesDrawer').classList.contains('hidden')));
       document.getElementById('btnCloseNotes').addEventListener('click', () => setNotesOpen(false));
       document.getElementById('btnAddManualNote').addEventListener('click', createManualAnnotation);
-      document.getElementById('btnToggleTheme').addEventListener('click', () => { state.theme = nextThemeMode(state.theme); applyTheme(); saveState({ isPrefOnly: true }); });
+      document.getElementById('btnToggleTheme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState({ isPrefOnly: true }); });
       document.querySelectorAll('.col-btn').forEach(b => b.addEventListener('click', () => { state.cols = Number(b.dataset.cols); applyTypography(); saveState({ isPrefOnly: true }); }));
       document.getElementById('btnFontDec').addEventListener('click', () => { state.fontSize = Math.max(9, state.fontSize - 1); applyTypography(); saveState({ isPrefOnly: true }); });
       document.getElementById('btnFontInc').addEventListener('click', () => { state.fontSize = Math.min(22, state.fontSize + 1); applyTypography(); saveState({ isPrefOnly: true }); });
@@ -3551,7 +3692,7 @@
         }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('findBar').classList.remove('hidden'); document.getElementById('findInput').focus(); return; }
-        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
+        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','imgWrapMenu','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
         if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !e.target.isContentEditable) document.body.classList.toggle('focus-mode');
       });
 
@@ -4039,7 +4180,7 @@
         inkState.width = w;
         inkState.height = h;
         inkState.dpr = dpr;
-        if (docInkLayer.width !== targetW || docInkLayer.height !== targetH) {
+        if (Math.abs(docInkLayer.width - targetW) >= Math.round(6 * dpr) || Math.abs(docInkLayer.height - targetH) >= Math.round(6 * dpr)) {
           docInkLayer.width = targetW;
           docInkLayer.height = targetH;
           docInkLayer.style.width = `${w}px`;
@@ -4067,17 +4208,13 @@
         docInkLayer?.classList.toggle('ink-active', inkState.active);
         docInkLayer?.classList.toggle('ink-pencil-only', inkState.active && inkState.pencilOnly);
         inkToolbarEl?.classList.toggle('hidden', !inkState.active);
-        ['btnDrawCanvas', 'btnDrawInline', 'inkQuickFab'].forEach(id => {
+        ['btnDrawCanvas', 'btnDrawInline'].forEach(id => {
           const b = document.getElementById(id);
           if (!b) return;
           b.classList.toggle('ink-on', inkState.active);
           b.setAttribute('aria-pressed', inkState.active ? 'true' : 'false');
         });
-        const fab = document.getElementById('inkQuickFab');
-        if (fab) {
-          fab.textContent = inkState.active ? '✏️' : '☝️';
-          fab.title = inkState.active ? 'Modo Lápiz activo (toca para volver a Cursor)' : 'Modo Cursor activo (toca para activar Lápiz)';
-        }
+
         if (inkState.active) {
           ['notePopover', 'selectionBar', 'imgResizeBar', 'tableEditBar'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
           resizeDocInkLayer();
@@ -4189,7 +4326,6 @@
         });
       }
 
-      document.getElementById('inkQuickFab')?.addEventListener('click', () => setInkMode(!inkState.active));
       document.getElementById('btnDrawCanvas')?.addEventListener('click', () => setInkMode(!inkState.active));
       document.getElementById('btnDrawInline')?.addEventListener('click', () => setInkMode(!inkState.active));
       document.getElementById('inkDoneBtn')?.addEventListener('click', () => setInkMode(false));
