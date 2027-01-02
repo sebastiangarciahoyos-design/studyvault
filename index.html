@@ -452,7 +452,7 @@
         </div>
         <div class="relative">
           <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[11px] pointer-events-none">🔎</span>
-          <input id="librarySearch" type="text" placeholder="Buscar apuntes o etiquetas..." class="w-full pl-7 pr-7 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500/35">
+          <input id="librarySearch" type="text" autocomplete="off" spellcheck="false" placeholder="Buscar apuntes o etiquetas..." class="w-full pl-7 pr-7 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500/35">
           <button id="btnClearLibSearch" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-[11px]">✕</button>
         </div>
         <div id="quickTagsBar" class="flex gap-1 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -899,9 +899,9 @@
         <summary class="cursor-pointer font-bold text-[11px] text-slate-700 dark:text-slate-200 select-none">⚙️ Configurar llave de Gemini (solo 1 vez)</summary>
         <div class="mt-2 space-y-2">
           <div class="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">
-            Se guarda solo en este navegador (<code class="text-[10px]">localStorage</code>). Obtén una gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline font-semibold">Google AI Studio</a>.
+            Se guarda solo en este navegador (<code class="text-[10px]">localStorage</code>). Obtén tu llave en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline font-semibold">Google AI Studio</a>. Las llaves nuevas empiezan por <strong>AQ.</strong> — abre el detalle de tu llave y pulsa <strong>Copy key</strong> (no copies la versión corta/enmascarada de la lista).
           </div>
-          <input id="aiKeyInput" type="password" autocomplete="off" placeholder="Pega tu API key (AIza...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11.5px] focus:outline-none focus:ring-2 focus:ring-violet-500/40">
+          <input id="aiKeyInput" type="password" autocomplete="off" placeholder="Pega tu API key (empieza por AQ. ...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11.5px] focus:outline-none focus:ring-2 focus:ring-violet-500/40">
           <div class="grid grid-cols-2 gap-1.5">
             <select id="aiModelSelect" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
               <option value="gemini-2.5-flash">gemini-2.5-flash</option>
@@ -910,10 +910,12 @@
             </select>
             <input id="aiModelCustom" type="text" placeholder="Otro modelo (opc.)" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
           </div>
-          <div class="flex gap-1.5">
-            <button id="aiSaveKeyBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-[11px] transition">Guardar llave</button>
-            <button id="aiClearKeyBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold text-[11px]">Borrar</button>
+          <div class="flex gap-1.5 flex-wrap">
+            <button id="aiSaveKeyBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-[11px] transition whitespace-nowrap">Guardar</button>
+            <button id="aiTestKeyBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg border border-violet-300 dark:border-violet-700 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/50 font-bold text-[11px] transition whitespace-nowrap">Probar conexión</button>
+            <button id="aiClearKeyBtn" type="button" class="px-2 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold text-[11px]">Borrar</button>
           </div>
+          <div id="aiTestResult" class="hidden text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words"></div>
         </div>
       </details>
 
@@ -1293,6 +1295,7 @@
         if (!merged.pomo || merged.pomo.todayKey !== today) merged.pomo = { todayKey: today, minutes: 0, cycles: 0 };
         if (isUntouched) { merged.metaUpdatedAt = 0; merged.isUntouchedDefault = true; }
         else { merged.isUntouchedDefault = false; if (!merged.metaUpdatedAt || Number(merged.metaUpdatedAt) <= 0) merged.metaUpdatedAt = Math.max(Date.now(), ...merged.docs.map(d => d.updatedAt || 0)); }
+        merged.activeTagFilter = null;
         return merged;
       }
       function loadState() {
@@ -1394,6 +1397,8 @@
             try { localStorage.setItem(STICKY_STORAGE_KEY, JSON.stringify(mergedArr)); } catch {}
             if (typeof renderStickyNotes === 'function') renderStickyNotes();
           }
+          next.activeTagFilter = null;
+          const lsEl = document.getElementById('librarySearch'); if (lsEl) { lsEl.value = ''; document.getElementById('btnClearLibSearch')?.classList.add('hidden'); }
           state = next; try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
           applyTheme(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); if (typeof syncDualAfterStateChange === 'function') syncDualAfterStateChange(); if (typeof renderStickyNotes === 'function') renderStickyNotes();
           return true;
@@ -1662,6 +1667,7 @@
       function renderLibrary() {
         const searchVal = (document.getElementById('librarySearch').value || '').toLowerCase().trim();
         const allTags = [...new Set(state.docs.flatMap(d => d.tags || []))];
+        if (state.activeTagFilter && !allTags.includes(state.activeTagFilter)) state.activeTagFilter = null;
         const tagBar = document.getElementById('quickTagsBar');
         tagBar.innerHTML = allTags.map(t => `<button data-tag="${esc(t)}" class="px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${state.activeTagFilter===t?'bg-brand-600 text-white':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">#${esc(t)}</button>`).join('');
         tagBar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state.activeTagFilter = state.activeTagFilter === b.dataset.tag ? null : b.dataset.tag; renderLibrary(); }));
@@ -1671,9 +1677,12 @@
         const rootFolders = state.folders.filter(f => !f.parentId || !validIds.has(f.parentId));
         const rootDocs = filtered.filter(d => !d.folderId || !validIds.has(d.folderId));
         const list = document.getElementById('libraryList');
-        list.innerHTML = rootFolders.map(f => renderFolderBranch(f, filtered, 0)).join('') +
+        const hasFilter = !!(state.activeTagFilter || searchVal);
+        const filterBanner = hasFilter ? `<div class="mb-1.5 px-2 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 flex items-center justify-between gap-2 text-[10.5px] text-amber-800 dark:text-amber-300"><span class="truncate">Filtro activo (${filtered.length}/${state.docs.length})</span><button type="button" data-clear-lib-filter="1" class="font-bold underline shrink-0 hover:text-amber-950 dark:hover:text-white">Limpiar filtro</button></div>` : '';
+        list.innerHTML = filterBanner + rootFolders.map(f => renderFolderBranch(f, filtered, 0)).join('') +
           `<div data-root-drop="1" class="sv-root-drop rounded-xl p-1.5 mt-1 border border-dashed ${rootDocs.length?'border-slate-200 dark:border-slate-800':'border-transparent'}"><div class="text-[10px] font-bold text-slate-400 uppercase px-1.5 mb-1 flex justify-between"><span>Sin carpeta (${rootDocs.length})</span><button data-root-newnote="1" class="text-emerald-600 dark:text-emerald-400 font-bold hover:underline normal-case">+ Nota</button></div><div class="space-y-1 min-h-[18px]">${rootDocs.map(renderDocRow).join('')}</div></div>`;
 
+        list.querySelectorAll('[data-clear-lib-filter]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); state.activeTagFilter = null; const s = document.getElementById('librarySearch'); if (s) s.value = ''; document.getElementById('btnClearLibSearch')?.classList.add('hidden'); renderLibrary(); }));
         list.querySelectorAll('[data-ftog]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); const f = state.folders.find(x => x.id === el.dataset.ftog); if (f) { f.collapsed = !f.collapsed; saveState(); renderLibrary(); } }));
         list.querySelectorAll('[data-fnote]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); createNewNoteInFolder(el.dataset.fnote); }));
         list.querySelectorAll('[data-root-newnote]').forEach(el => el.addEventListener('click', (e) => { e.stopPropagation(); createNewNoteInFolder(null); }));
@@ -1699,7 +1708,7 @@
         }));
         list.querySelectorAll('[data-doc-id]').forEach(row => {
           row.addEventListener('click', (e) => { if (e.target.closest('button')) return; openDocument(row.dataset.docId); if (!isDesktop()) setSidebarOpen(false); });
-          row.addEventListener('dragstart', (e) => { e.stopPropagation(); dragPayload = { type: 'doc', id: row.dataset.docId }; e.dataTransfer.effectAllowed = 'move'; requestAnimationFrame(() => row.classList.add('sv-dragging')); });
+          row.addEventListener('dragstart', (e) => { if (e.target.closest('button')) { e.preventDefault(); return; } e.stopPropagation(); dragPayload = { type: 'doc', id: row.dataset.docId }; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', row.dataset.docId); } catch (_) {} requestAnimationFrame(() => row.classList.add('sv-dragging')); });
           row.addEventListener('dragend', () => { row.classList.remove('sv-dragging'); dragPayload = null; clearDropHighlights(); });
           row.addEventListener('dragover', (e) => { if (!dragPayload || dragPayload.type !== 'doc' || dragPayload.id === row.dataset.docId) return; e.preventDefault(); e.stopPropagation(); const r = row.getBoundingClientRect(); clearDropHighlights(); row.classList.add((e.clientY - r.top) > r.height/2 ? 'sv-drop-after' : 'sv-drop-before'); });
           row.addEventListener('drop', (e) => { if (!dragPayload || dragPayload.type !== 'doc' || dragPayload.id === row.dataset.docId) return; e.preventDefault(); e.stopPropagation(); const r = row.getBoundingClientRect(); const isAfter = (e.clientY - r.top) > r.height/2; const id = dragPayload.id; dragPayload = null; clearDropHighlights(); moveDocToFolder(id, row.dataset.docFolder || null, row.dataset.docId, isAfter); });
@@ -3580,7 +3589,7 @@
       let aiContextMode = 'doc'; // 'doc' | 'free'
       let aiBusy = false;
 
-      function getAiKey() { try { return (localStorage.getItem(AI_KEY_STORAGE) || '').trim(); } catch { return ''; } }
+      function getAiKey() { try { return (localStorage.getItem(AI_KEY_STORAGE) || '').replace(/\s+/g, ''); } catch { return ''; } }
       function getAiModel() {
         const custom = document.getElementById('aiModelCustom')?.value.trim();
         if (custom) return custom;
@@ -3687,16 +3696,16 @@
         }
         const fullPrompt = `Responde en español claro, preciso y estructurado (ideal para estudio universitario/clínico).\n\nSolicitud: ${q}${ctxPart}`;
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
           const res = await fetch(url, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
           });
           if (!res.ok) {
-            let detail = `Error HTTP ${res.status}`;
+            let detail = '';
             try { const errJ = await res.json(); if (errJ?.error?.message) detail = errJ.error.message; } catch {}
-            throw new Error(detail);
+            throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
           }
           const data = await res.json();
           const ans = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'No se recibió texto de respuesta.';
@@ -3730,7 +3739,7 @@
       });
       document.getElementById('aiCloseBtn')?.addEventListener('click', () => document.getElementById('aiDrawer')?.classList.add('hidden'));
       document.getElementById('aiSaveKeyBtn')?.addEventListener('click', () => {
-        const k = (document.getElementById('aiKeyInput')?.value || '').trim();
+        const k = (document.getElementById('aiKeyInput')?.value || '').replace(/\s+/g, '');
         const m = getAiModel();
         try {
           if (k) localStorage.setItem(AI_KEY_STORAGE, k);
@@ -3740,9 +3749,44 @@
         if (k) { document.getElementById('aiSettingsDetails').open = false; toast('Llave de Gemini guardada localmente.', 'success'); }
         else toast('Pega una llave válida antes de guardar.', 'info');
       });
+      document.getElementById('aiTestKeyBtn')?.addEventListener('click', async () => {
+        const resBox = document.getElementById('aiTestResult');
+        const k = ((document.getElementById('aiKeyInput')?.value || '').replace(/\s+/g, '')) || getAiKey();
+        const m = getAiModel();
+        if (!resBox) return;
+        resBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200', 'dark:bg-emerald-950/50', 'dark:text-emerald-300', 'dark:bg-rose-950/50', 'dark:text-rose-300');
+        if (!k) {
+          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          resBox.textContent = '⚠️ Pega primero tu API key (empieza por AQ.) y vuelve a probar.';
+          return;
+        }
+        resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        resBox.textContent = `Probando conexión con ${m}…`;
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'Responde solo: OK' }] }] })
+          });
+          if (!res.ok) {
+            let detail = '';
+            try { const errJ = await res.json(); if (errJ?.error?.message) detail = errJ.error.message; } catch {}
+            throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+          }
+          const data = await res.json();
+          const ans = (data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'OK').trim();
+          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          resBox.textContent = `✓ Conexión exitosa con ${m}: "${ans.slice(0, 60)}"`;
+        } catch (err) {
+          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          resBox.textContent = `✗ Falló la conexión: ${err?.message || 'Error de red o CORS.'}`;
+        }
+      });
       document.getElementById('aiClearKeyBtn')?.addEventListener('click', () => {
         try { localStorage.removeItem(AI_KEY_STORAGE); } catch {}
         const inp = document.getElementById('aiKeyInput'); if (inp) inp.value = '';
+        const resBox = document.getElementById('aiTestResult'); if (resBox) resBox.classList.add('hidden');
         updateAiKeyUI(); toast('Llave eliminada de este navegador.', 'info');
       });
       document.getElementById('aiCtxDocBtn')?.addEventListener('click', () => setAiContextMode('doc'));
@@ -3764,7 +3808,7 @@
       }));
 
       /* Inicialización */
-      purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
+      state.activeTagFilter = null; { const _ls = document.getElementById('librarySearch'); if (_ls) { _ls.value = ''; document.getElementById('btnClearLibSearch')?.classList.add('hidden'); } } purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
     })();
   </script>
 
