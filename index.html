@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>StudyVault Pro — Centro de Estudio Universitario</title>
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="theme-color" content="#2563eb">
   <link rel="manifest" href="./manifest.json">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -15,9 +15,9 @@
           fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
           colors: {
             brand: {
-              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
-              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
-              800: '#3730a3', 900: '#312e81'
+              50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd',
+              400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8',
+              800: '#3730a3', 900: '#1e3a8a'
             }
           },
           boxShadow: {
@@ -196,10 +196,6 @@
     .sv-tt-footer { color: #cbd5e1 !important; border-top: 1px solid #1e293b !important; }
     #notePopover { min-width: 320px; min-height: 280px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); background: #ffffff !important; color: #0f172a; }
     .dark #notePopover { background: #0f172a !important; color: #f1f5f9; }
-    #aiDrawer { background: #ffffff !important; color: #0f172a !important; border-left: 1px solid #cbd5e1 !important; box-shadow: -12px 0 36px rgba(2,6,23,0.22); }
-    .dark #aiDrawer { background: #0f172a !important; color: #f1f5f9 !important; border-left: 1px solid #334155 !important; }
-    .sv-ai-msg-ai { background: #f1f5f9; color: #0f172a; border: 1px solid #e2e8f0; }
-    .dark .sv-ai-msg-ai { background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
     #pomoAlarmModal .sv-alarm-card { background: #ffffff !important; color: #0f172a; }
     .dark #pomoAlarmModal .sv-alarm-card { background: #0f172a !important; color: #f1f5f9; }
     #notePopover.sv-pop-expanded { position: fixed !important; inset: 18px !important; width: auto !important; height: auto !important; max-width: 1080px !important; max-height: calc(100vh - 36px) !important; margin: 0 auto !important; border-radius: 18px !important; z-index: 65 !important; }
@@ -249,7 +245,7 @@
 
     @media print {
       html, body { height: auto !important; overflow: visible !important; background: #ffffff !important; color: #0f172a !important; }
-      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #aiDrawer, #pomoAlarmModal, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
+      header, aside, #editBannerWrap, #formatBar, #editBanner, #slashMenu, #docBacklinksWrap, #ttsBar, #findBar, #splitPdfPane, #splitResizer, #dualNotePane, #dualResizer, #stickyLayer, #stickyToolbar, #inkToolbar, #pomoAlarmModal, #selectionBar, #hoverTooltip, #imgResizeBar, #tableEditBar, #notePopover, #pomoWidget, #pomoMiniBar, #modalOverlay, #svAuthModal, #lightbox, #toastWrap, #readingRuler, #sidebarBackdrop, #notesBackdrop, #docMetaBar { display: none !important; }
       main, #docScroll { overflow: visible !important; height: auto !important; padding: 0 !important; background: #fff !important; }
       #docViewport { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       .editing-active { outline: none !important; }
@@ -258,9 +254,199 @@
       .print-glossary-block { display: block !important; page-break-before: always; margin-top: 20px; }
     }
     .print-title-block, .print-glossary-block { display: none; }
+
+    /* === Refinamiento estético clínico / editorial (Linear / Notion / GoodNotes) === */
+    body { background: #f4f6fa; color: #0f172a; }
+    .dark body, body.dark { background: #0b1120; color: #e2e8f0; }
+    html.dark body { background: #0b1120 !important; color: #e2e8f0 !important; }
+    header {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .dark header {
+      background: rgba(17, 24, 39, 0.92) !important;
+      border-bottom: 1px solid #1f2d42 !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    #sidebar {
+      background: #ffffff !important;
+      border-right: 1px solid #e2e8f0 !important;
+    }
+    .dark #sidebar {
+      background: #0f172a !important;
+      border-right: 1px solid #1f2d42 !important;
+    }
+    #editBannerWrap, #formatBar, #editBanner {
+      background-color: rgba(255, 255, 255, 0.94);
+      border-color: #e2e8f0;
+    }
+    .dark #editBannerWrap, .dark #formatBar, .dark #editBanner {
+      background-color: rgba(17, 24, 39, 0.94);
+      border-color: #1f2d42;
+    }
+    #docViewport {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 18px !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 10px 30px -10px rgba(15, 23, 42, 0.07) !important;
+    }
+    .dark #docViewport {
+      background: #111827 !important;
+      border: 1px solid #1f2d42 !important;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 14px 36px -12px rgba(0, 0, 0, 0.5) !important;
+    }
+    .doc-columns .gd-sec-title {
+      color: #1e3a8a;
+      border-bottom: 1.5px solid #2563eb;
+      padding-bottom: 3px;
+      letter-spacing: 0.035em;
+    }
+    .dark .doc-columns .gd-sec-title { color: #93c5fd; border-bottom-color: #3b82f6; }
+    .doc-columns th { background: rgba(37, 99, 235, 0.07); color: #1e3a8a; border-color: #cbd5e1; }
+    .dark .doc-columns th { background: rgba(59, 130, 246, 0.16); color: #dbeafe; border-color: #334155; }
+    .sv-clinical-box {
+      border: 1px solid rgba(239, 68, 68, 0.22);
+      border-left: 4px solid #dc2626;
+      background: #fef2f2;
+      padding: 9px 13px;
+      margin: 8px 0 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .dark .sv-clinical-box { border-color: rgba(248, 113, 113, 0.22); border-left-color: #ef4444; background: rgba(127, 29, 29, 0.24); }
+    .sv-clinical-box.vigente { border-color: rgba(22, 163, 74, 0.24); border-left-color: #16a34a; background: #f0fdf4; }
+    .dark .sv-clinical-box.vigente { border-color: rgba(74, 222, 128, 0.2); border-left-color: #22c55e; background: rgba(20, 83, 45, 0.24); }
+    .sv-clinical-box.dosis { border-color: rgba(37, 99, 235, 0.24); border-left-color: #2563eb; background: #eff6ff; }
+    .dark .sv-clinical-box.dosis { border-color: rgba(96, 165, 250, 0.22); border-left-color: #3b82f6; background: rgba(30, 58, 138, 0.24); }
+    .sv-clinical-box.norma { border-color: rgba(217, 119, 6, 0.26); border-left-color: #d97706; background: #fffbeb; }
+    .dark .sv-clinical-box.norma { border-color: rgba(251, 191, 36, 0.2); border-left-color: #f59e0b; background: rgba(120, 53, 15, 0.24); }
+
+    /* === Tinta directa sobre documento / Apple Pencil (GoodNotes / OneNote) === */
+    #docViewport { position: relative !important; }
+    #docInkLayer {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 15;
+      pointer-events: none;
+      background: transparent;
+      border-radius: 18px;
+    }
+    #docInkLayer.ink-active {
+      pointer-events: auto;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #docInkLayer.ink-active.ink-pencil-only {
+      touch-action: pan-y pinch-zoom;
+    }
+    #inkToolbar {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.12);
+    }
+    .dark #inkToolbar {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-bottom: 1px solid #334155 !important;
+    }
+    .sv-ink-tool-btn.active {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+    .sv-ink-color-dot {
+      width: 22px; height: 22px; border-radius: 9999px;
+      border: 2px solid rgba(15, 23, 42, 0.18);
+      cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+      flex-shrink: 0;
+    }
+    .sv-ink-color-dot:hover { transform: scale(1.12); }
+    .sv-ink-color-dot.active {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb;
+    }
+    .dark .sv-ink-color-dot.active { box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #60a5fa; }
+    #btnDrawCanvas.ink-on, #btnDrawInline.ink-on {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+    @media print {
+      #docInkLayer { pointer-events: none !important; display: block !important; }
+    }
+
+    /* === Tema Sepia cálido editorial === */
+    html.sepia body { background: #efe8d8 !important; color: #3b3026 !important; }
+    html.sepia header {
+      background: #f4ede0 !important;
+      border-bottom: 1px solid #dfd3bd !important;
+      color: #3b3026 !important;
+    }
+    html.sepia #sidebar, html.sepia #notesDrawer, html.sepia #dualNotePane {
+      background: #f4ede0 !important;
+      border-color: #dfd3bd !important;
+      color: #3b3026 !important;
+    }
+    html.sepia #editBannerWrap, html.sepia #formatBar, html.sepia #editBanner {
+      background-color: #f4ede0 !important;
+      border-color: #dfd3bd !important;
+      color: #3b3026 !important;
+    }
+    html.sepia #docViewport {
+      background: #fbf6eb !important;
+      border: 1px solid #dfd3bd !important;
+      color: #3b3026 !important;
+      box-shadow: 0 2px 6px rgba(59, 48, 38, 0.06), 0 12px 30px -12px rgba(59, 48, 38, 0.14) !important;
+    }
+    html.sepia .doc-columns h1, html.sepia .doc-columns h2, html.sepia .doc-columns h3, html.sepia .doc-columns h4 { color: #2d2219; }
+    html.sepia .doc-columns .gd-sec-title { color: #1d4e66; border-bottom-color: #2f6f8f; }
+    html.sepia .doc-columns th { background: rgba(47, 111, 143, 0.1); color: #1d4e66; border-color: #d6c8ad; }
+    html.sepia .doc-columns td { border-color: #d6c8ad; }
+    html.sepia #notePopover { background: #fbf6eb !important; color: #3b3026 !important; border-color: #d6c8ad !important; }
+    html.sepia #inkToolbar { background: #f4ede0 !important; color: #3b3026 !important; border-bottom: 1px solid #dfd3bd !important; }
+    html.sepia #pomoAlarmModal .sv-alarm-card { background: #fbf6eb !important; color: #3b3026 !important; }
+    html.sepia #hoverTooltip { background: #2d2219 !important; color: #fbf6eb !important; border-color: #5a4635 !important; }
+    html.sepia .sv-tt-fade { background: linear-gradient(to bottom, transparent, #2d2219) !important; }
+
+    /* === Botón flotante rápido Lápiz / Cursor (#inkQuickFab) === */
+    #inkQuickFab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.24), 0 2px 6px rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    #inkQuickFab:hover { transform: scale(1.06); }
+    #inkQuickFab:active { transform: scale(0.95); }
+    .dark #inkQuickFab { background: #1e293b; color: #f1f5f9; border-color: #475569; }
+    html.sepia #inkQuickFab { background: #fbf6eb; color: #3b3026; border-color: #cbbba0; }
+    #inkQuickFab.ink-on {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+      box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.55);
+    }
+    @media print { #inkQuickFab { display: none !important; } }
   </style>
 </head>
-<body class="bg-slate-100/80 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col h-screen">
+<body class="bg-[#f4f6fa] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 flex flex-col h-screen">
 
   <div id="readingRuler"></div>
 
@@ -383,8 +569,8 @@
         <span>🗒️</span><span class="hidden xl:inline">Sticky</span><span id="stickyBadge" class="hidden px-1 rounded-full bg-amber-500 text-slate-950 text-[9px] font-extrabold tabular-nums leading-tight">0</span>
       </button>
 
-      <button id="btnAiAssist" type="button" title="Asistente IA rápido (Gemini)" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-violet-200 dark:border-violet-800/70 bg-violet-50/80 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 text-[11px] font-bold hover:bg-violet-100 dark:hover:bg-violet-900/50 transition whitespace-nowrap">
-        <span>🤖</span><span class="hidden xl:inline">IA</span>
+      <button id="btnDrawCanvas" type="button" title="Escribir y dibujar directo en el documento con Apple Pencil" aria-pressed="false" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-blue-200 dark:border-blue-800/70 bg-blue-50/90 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 text-[11px] font-bold hover:bg-blue-100 dark:hover:bg-blue-900/50 transition whitespace-nowrap">
+        <span>✏️</span><span class="hidden xl:inline">Lápiz</span>
       </button>
 
       <button id="btnCalendar" title="Calendario y Recordatorios" class="relative inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800/70 bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition whitespace-nowrap">
@@ -551,6 +737,7 @@
         <label class="px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold cursor-pointer whitespace-nowrap hover:bg-slate-50 transition">
           🖼️ Imagen <input id="docImgInput" type="file" accept="image/*" class="hidden">
         </label>
+        <button id="btnDrawInline" type="button" title="Activar tinta directa sobre el documento" aria-pressed="false" class="px-2 py-0.5 rounded-md border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-semibold whitespace-nowrap hover:bg-blue-100 transition">✏️ Lápiz</button>
         <button id="btnDictateDoc" class="px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-semibold whitespace-nowrap hover:bg-indigo-100 transition">🎙️ Dictar</button>
         <button id="btnOpenOrganizerInline" class="px-2 py-0.5 rounded-md border border-violet-200 dark:border-violet-800 bg-violet-50 dark:bg-violet-950/40 text-violet-700 dark:text-violet-300 font-semibold whitespace-nowrap hover:bg-violet-100 transition">✨ Organizar</button>
 
@@ -572,8 +759,63 @@
         </div>
       </div>
 
+      <!-- Barra compacta de tinta directa / Apple Pencil (GoodNotes / OneNote) -->
+      <div id="inkToolbar" class="hidden shrink-0 z-[25] px-3 py-1.5 flex flex-col gap-1.5 text-[11px] animate-in">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="inkToolPen" type="button" data-ink-tool="pen" title="Bolígrafo nítido y uniforme" class="sv-ink-tool-btn active px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">🖊️ Bolígrafo</button>
+            <button id="inkToolFountain" type="button" data-ink-tool="fountain" title="Pluma estilográfica variable con presión" class="sv-ink-tool-btn px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">✒️ Estilográfica</button>
+            <button id="inkToolPencil" type="button" data-ink-tool="pencil" title="Lápiz grafito suave translúcido" class="sv-ink-tool-btn px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">✏️ Grafito</button>
+            <button id="inkToolMarker" type="button" data-ink-tool="marker" title="Marcador / pincel grueso expresivo" class="sv-ink-tool-btn px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">🖌️ Marcador</button>
+            <button id="inkToolHL" type="button" data-ink-tool="highlighter" title="Resaltador translúcido para subrayar el documento" class="sv-ink-tool-btn px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">🖍️ Resaltador</button>
+            <button id="inkToolEraser" type="button" data-ink-tool="eraser" title="Borrador de trazos (no daña el texto ni las imágenes)" class="sv-ink-tool-btn px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap">🧽 Borrador</button>
+          </div>
+          <div class="w-px h-5 bg-slate-200 dark:bg-slate-700 shrink-0 mx-0.5"></div>
+          <button id="inkPencilOnlyBtn" type="button" aria-pressed="false" title="Rechazo de palma: ignora el dedo para apoyar la mano y hacer scroll" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold transition whitespace-nowrap shrink-0">✋ Solo lápiz</button>
+          <button id="inkUndoBtn" type="button" title="Deshacer último trazo" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0">↶ Deshacer</button>
+          <button id="inkRedoBtn" type="button" title="Rehacer trazo" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition whitespace-nowrap shrink-0">↷ Rehacer</button>
+          <button id="inkClearBtn" type="button" title="Limpiar toda la tinta de esta nota" class="px-2 py-1 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition whitespace-nowrap shrink-0">Limpiar tinta</button>
+          <span id="inkReflowHint" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-[10px] font-semibold whitespace-nowrap shrink-0">⚠ Layout cambiado <button id="inkReflowBtn" type="button" class="underline font-bold">↺ Reajustar</button></span>
+          <button id="inkDoneBtn" type="button" title="Volver al modo texto" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition whitespace-nowrap shrink-0">Listo (T)</button>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-1.5 shrink-0" id="inkColorPalette">
+            <button type="button" data-ink-color="#0f172a" title="Negro" class="sv-ink-color-dot active" style="background:#0f172a"></button>
+            <button type="button" data-ink-color="#475569" title="Grafito" class="sv-ink-color-dot" style="background:#475569"></button>
+            <button type="button" data-ink-color="#2563eb" title="Azul clínico" class="sv-ink-color-dot" style="background:#2563eb"></button>
+            <button type="button" data-ink-color="#0ea5e9" title="Celeste" class="sv-ink-color-dot" style="background:#0ea5e9"></button>
+            <button type="button" data-ink-color="#059669" title="Verde esmeralda" class="sv-ink-color-dot" style="background:#059669"></button>
+            <button type="button" data-ink-color="#dc2626" title="Rojo alarma" class="sv-ink-color-dot" style="background:#dc2626"></button>
+            <button type="button" data-ink-color="#ea580c" title="Naranja" class="sv-ink-color-dot" style="background:#ea580c"></button>
+            <button type="button" data-ink-color="#eab308" title="Amarillo" class="sv-ink-color-dot" style="background:#eab308"></button>
+            <button type="button" data-ink-color="#ec4899" title="Rosa" class="sv-ink-color-dot" style="background:#ec4899"></button>
+            <button type="button" data-ink-color="#7c3aed" title="Morado" class="sv-ink-color-dot" style="background:#7c3aed"></button>
+            <button type="button" data-ink-color="#78350f" title="Café" class="sv-ink-color-dot" style="background:#78350f"></button>
+            <button type="button" data-ink-color="#94a3b8" title="Gris claro" class="sv-ink-color-dot" style="background:#94a3b8"></button>
+            <input id="inkColorPicker" type="color" value="#0f172a" title="Color personalizado" class="w-6 h-6 rounded-full cursor-pointer border border-slate-300 dark:border-slate-600 p-0 bg-transparent shrink-0">
+          </div>
+          <div class="w-px h-5 bg-slate-200 dark:bg-slate-700 shrink-0"></div>
+          <div class="flex items-center gap-1 shrink-0">
+            <span class="text-slate-500 dark:text-slate-400 font-semibold mr-0.5">Grosor:</span>
+            <button type="button" data-ink-preset="2" title="Fino (2px)" class="sv-ink-size-btn px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-[10px]">S</button>
+            <button type="button" data-ink-preset="4" title="Medio (4px)" class="sv-ink-size-btn px-1.5 py-0.5 rounded border border-blue-500 bg-blue-600 text-white font-bold text-[10px]">M</button>
+            <button type="button" data-ink-preset="9" title="Grueso (9px)" class="sv-ink-size-btn px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-[10px]">L</button>
+            <button type="button" data-ink-preset="18" title="Extra grueso (18px)" class="sv-ink-size-btn px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-[10px]">XL</button>
+            <input id="inkSizeRange" type="range" min="1" max="32" value="4" class="w-24 accent-blue-600 cursor-pointer ml-1">
+            <span id="inkSizeLabel" class="font-bold tabular-nums w-8 text-right">4px</span>
+          </div>
+          <div class="w-px h-5 bg-slate-200 dark:bg-slate-700 shrink-0"></div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-slate-500 dark:text-slate-400 font-semibold">Opacidad:</span>
+            <input id="inkOpacityRange" type="range" min="15" max="100" value="100" class="w-20 accent-blue-600 cursor-pointer">
+            <span id="inkOpacityLabel" class="font-bold tabular-nums w-9 text-right">100%</span>
+          </div>
+        </div>
+      </div>
+
       <div id="docScroll" class="flex-1 overflow-y-auto p-3 sm:p-5 lg:p-6">
         <div id="docViewport" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-soft p-4 sm:p-7 min-h-full max-w-[1260px] mx-auto">
+          <canvas id="docInkLayer"></canvas>
           <div class="print-title-block">
             <h1 id="printDocTitle" style="font-size:18px;font-weight:800;margin:0;"></h1>
             <div id="printDocMeta" style="font-size:10px;color:#64748b;margin-top:2px;"></div>
@@ -681,6 +923,7 @@
     <button data-ialign="right" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-brand-600 font-semibold">◨ Der</button>
     <button id="imgPinBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-amber-600 font-semibold">📌 Fijar</button>
     <button id="imgOccludeBtn" class="px-1.5 py-0.5 rounded bg-slate-700 hover:bg-violet-600 font-semibold">🧩 Ocluir</button>
+    <button id="imgAnnotateBtn" type="button" title="Escribir, señalar o subrayar encima con Apple Pencil" class="px-1.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 font-semibold">✏️ Anotar / Dibujar</button>
     <button id="imgResizeZoom" class="px-1.5 py-0.5 rounded bg-brand-600 hover:bg-brand-500">🔍</button>
     <span class="w-full sm:w-auto text-[10px] text-slate-400 px-1 whitespace-nowrap">↑↓ mover bloque · ←→ rodear texto · Doble clic lupa</span>
     <button id="imgResizeClose" class="px-1 font-bold text-slate-400 hover:text-white">✕</button>
@@ -882,72 +1125,7 @@
       </div>
     </div>
   </div>
-
-  <!-- PANEL ASISTENTE IA RÁPIDO -->
-  <aside id="aiDrawer" class="hidden fixed inset-y-0 right-0 z-[62] w-[390px] max-w-[96vw] flex flex-col overflow-hidden animate-in">
-    <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="text-base">🤖</span>
-        <span class="font-extrabold text-sm tracking-tight">Asistente IA</span>
-        <span id="aiKeyDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0" title="Estado de API key"></span>
-      </div>
-      <button id="aiCloseBtn" type="button" title="Cerrar asistente IA" class="px-1.5 py-0.5 rounded hover:bg-slate-200 dark:hover:bg-slate-800 font-bold text-xs">✕</button>
-    </div>
-
-    <div class="p-3 space-y-2.5 border-b border-slate-200/80 dark:border-slate-800 shrink-0 text-xs">
-      <details id="aiSettingsDetails" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/40 px-2.5 py-1.5">
-        <summary class="cursor-pointer font-bold text-[11px] text-slate-700 dark:text-slate-200 select-none">⚙️ Configurar llave de Gemini (solo 1 vez)</summary>
-        <div class="mt-2 space-y-2">
-          <div class="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">
-            Se guarda solo en este navegador (<code class="text-[10px]">localStorage</code>). Obtén tu llave en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 underline font-semibold">Google AI Studio</a>. Las llaves nuevas empiezan por <strong>AQ.</strong> — abre el detalle de tu llave y pulsa <strong>Copy key</strong> (no copies la versión corta/enmascarada de la lista).
-          </div>
-          <input id="aiKeyInput" type="password" autocomplete="off" placeholder="Pega tu API key (empieza por AQ. ...)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11.5px] focus:outline-none focus:ring-2 focus:ring-violet-500/40">
-          <div class="grid grid-cols-2 gap-1.5">
-            <select id="aiModelSelect" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
-              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-            </select>
-            <input id="aiModelCustom" type="text" placeholder="Otro modelo (opc.)" class="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-[11px]">
-          </div>
-          <div class="flex gap-1.5 flex-wrap">
-            <button id="aiSaveKeyBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-[11px] transition whitespace-nowrap">Guardar</button>
-            <button id="aiTestKeyBtn" type="button" class="flex-1 py-1.5 px-2 rounded-lg border border-violet-300 dark:border-violet-700 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/50 font-bold text-[11px] transition whitespace-nowrap">Probar conexión</button>
-            <button id="aiClearKeyBtn" type="button" class="px-2 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 font-semibold text-[11px]">Borrar</button>
-          </div>
-          <div id="aiTestResult" class="hidden text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words"></div>
-        </div>
-      </details>
-
-      <div class="flex items-center gap-1.5 text-[11px]">
-        <span class="text-slate-500 font-semibold shrink-0">Contexto:</span>
-        <button id="aiCtxDocBtn" type="button" class="flex-1 py-1 rounded-lg font-bold bg-violet-600 text-white">Nota actual</button>
-        <button id="aiCtxFreeBtn" type="button" class="flex-1 py-1 rounded-lg font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Consulta libre</button>
-      </div>
-
-      <div class="grid grid-cols-2 gap-1.5 text-[11px]">
-        <button type="button" data-ai-quick="resumir" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">📝 Resumir</button>
-        <button type="button" data-ai-quick="facil" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">💡 Explicar fácil</button>
-        <button type="button" data-ai-quick="preguntas" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">❓ 5 preguntas</button>
-        <button type="button" data-ai-quick="seleccion" class="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-left truncate">🔎 Texto seleccionado</button>
-      </div>
-    </div>
-
-    <div id="aiMessages" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs">
-      <div class="text-[11px] text-slate-400 text-center py-6 leading-relaxed">
-        Usa los botones rápidos o escribe una pregunta abajo.<br>Tu llave se usa directo desde tu navegador hacia Gemini.
-      </div>
-    </div>
-
-    <div class="p-3 border-t border-slate-200 dark:border-slate-800 shrink-0 space-y-1.5">
-      <div class="flex gap-1.5 items-end">
-        <textarea id="aiPromptInput" rows="2" placeholder="Pregunta sobre tus apuntes o cualquier tema..." class="flex-1 px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 text-xs focus:outline-none focus:ring-2 focus:ring-violet-500/40 resize-none"></textarea>
-        <button id="aiSendBtn" type="button" class="px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shrink-0 transition">Preguntar</button>
-      </div>
-      <div id="aiStatusText" class="text-[10px] text-slate-400 min-h-[14px]"></div>
-    </div>
-  </aside>
-
+  <button id="inkQuickFab" type="button" title="Cambiar rápido entre Lápiz y Cursor" aria-label="Alternar modo lápiz y cursor" aria-pressed="false">☝️</button>
   <div id="toastWrap" class="fixed bottom-4 left-4 z-[70] flex flex-col gap-1.5 pointer-events-none"></div>
 
   <script>
@@ -1116,7 +1294,15 @@
             for (const attr of [...child.attributes]) {
               const name = attr.name.toLowerCase(), val = attr.value || '';
               if (name.startsWith('on') || name === 'srcdoc' || name === 'formaction') { child.removeAttribute(attr.name); continue; }
-              if (name === 'style') { if (/expression|javascript:|vbscript:|behavior|@import|url\s*\(/i.test(val)) child.removeAttribute(attr.name); continue; }
+              if (name === 'style') {
+                if (/expression|javascript:|vbscript:|behavior|@import|url\s*\(/i.test(val)) { child.removeAttribute(attr.name); continue; }
+                const cleanedStyle = val
+                  .replace(/\bposition\s*:\s*(?:fixed|absolute|sticky)\s*;?/gi, '')
+                  .replace(/\bz-index\s*:[^;]*;?/gi, '')
+                  .trim();
+                if (cleanedStyle) child.setAttribute('style', cleanedStyle); else child.removeAttribute(attr.name);
+                continue;
+              }
               if (name === 'class') { const s = val.replace(/[^a-zA-Z0-9_\-\s]/g, '').trim(); if (s) child.setAttribute('class', s); else child.removeAttribute(attr.name); continue; }
               if (tag === 'A' && name === 'href') { if (!SAFE_URL.test(val.trim())) child.removeAttribute(attr.name); else { child.setAttribute('rel','noopener noreferrer'); child.setAttribute('target','_blank'); } continue; }
               if (tag === 'FONT' && name === 'size') continue;
@@ -1359,10 +1545,52 @@
           else if (opts.isPrefOnly && !state.isUntouchedDefault && !opts.keepMetaTs) state.metaUpdatedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           setSavedStatus('saved');
-          if (!opts.silentCloud && (!opts.isPrefOnly || !state.isUntouchedDefault)) cloudCallbacks.forEach(fn => { try { fn(); } catch {} });
+          if (!opts.silentCloud && !opts.isPrefOnly) cloudCallbacks.forEach(fn => { try { fn(opts); } catch {} });
         } catch { setSavedStatus('error'); toast('Espacio local lleno. Descarga un respaldo JSON.', 'error'); }
       }
       const getActiveDoc = () => state.docs.find(d => d.id === state.activeDocId) || state.docs[0];
+
+      function mergeFoldersById(localFolders, remoteFolders) {
+        const map = new Map();
+        (Array.isArray(localFolders) ? localFolders : []).forEach(f => { if (f && f.id) map.set(f.id, f); });
+        (Array.isArray(remoteFolders) ? remoteFolders : []).forEach(f => {
+          if (!f || !f.id) return;
+          const prev = map.get(f.id);
+          if (!prev) map.set(f.id, f);
+          else map.set(f.id, { ...prev, ...f, collapsed: prev.collapsed });
+        });
+        return [...map.values()];
+      }
+      function mergeDocsByUpdatedAt(localDocs, remoteDocs, localTrash, remoteTrash) {
+        const trashTs = new Map();
+        [...(Array.isArray(localTrash) ? localTrash : []), ...(Array.isArray(remoteTrash) ? remoteTrash : [])].forEach(t => {
+          if (!t || !t.id) return;
+          const dt = Number(t.deletedAt || t.updatedAt || 0);
+          if (!trashTs.has(t.id) || dt > trashTs.get(t.id)) trashTs.set(t.id, dt);
+        });
+        const map = new Map();
+        (Array.isArray(localDocs) ? localDocs : []).forEach(d => { if (d && d.id) map.set(d.id, d); });
+        (Array.isArray(remoteDocs) ? remoteDocs : []).forEach(rd => {
+          if (!rd || !rd.id) return;
+          const ld = map.get(rd.id);
+          if (!ld) { map.set(rd.id, rd); return; }
+          const rTs = Number(rd.updatedAt || 0), lTs = Number(ld.updatedAt || 0);
+          map.set(rd.id, rTs >= lTs ? rd : ld);
+        });
+        const docs = [...map.values()].filter(d => {
+          const delTs = trashTs.get(d.id);
+          return !(delTs && delTs > Number(d.updatedAt || 0));
+        });
+        const trashMap = new Map();
+        [...(Array.isArray(localTrash) ? localTrash : []), ...(Array.isArray(remoteTrash) ? remoteTrash : [])].forEach(t => {
+          if (!t || !t.id) return;
+          const prev = trashMap.get(t.id);
+          if (!prev || Number(t.deletedAt || 0) >= Number(prev.deletedAt || 0)) trashMap.set(t.id, t);
+        });
+        const activeIds = new Set(docs.map(d => d.id));
+        const trash = [...trashMap.values()].filter(t => !activeIds.has(t.id));
+        return { docs, trash };
+      }
 
       window.StudyVaultCloud = {
         getState() { flushPendingSave(); return { ...JSON.parse(JSON.stringify(state)), calendarEvents: loadCalEvents(), stickyNotes: loadStickyNotes() }; },
@@ -1370,13 +1598,32 @@
         isLocalUntouched() { return !!state.isUntouchedDefault || Number(state.metaUpdatedAt || 0) === 0; },
         hasPendingLocalChanges() { return isDocDirty; },
         flushPendingSave() { flushPendingSave(); },
-        async applyRemoteState(remote, remoteMetaTs = null) {
+        mergeDocsByUpdatedAt,
+        mergeFoldersById,
+        async getReferencedImageIds() { try { return [...(await collectReferencedImageIds(false))]; } catch { return []; } },
+        async getLocalImageRecord(id) { try { return await idbGet('images', id); } catch { return null; } },
+        async putImageFromCloud(id, dataUrl) {
+          try {
+            await idbPut('images', { id, dataUrl, ts: Date.now() });
+            hydrateDocumentImages(docRenderToken);
+            return true;
+          } catch { return false; }
+        },
+        async applyRemoteState(remote, remoteMetaTs = null, opts = {}) {
           if (!remote || !Array.isArray(remote.docs) || !remote.docs.length) return false;
           if (!state.isUntouchedDefault && Number(state.metaUpdatedAt || 0) > 0) { try { await createSnapshot('Respaldo auto antes de sincronizar nube'); } catch {} }
-          const next = normalizeState({ ...remote, isUntouchedDefault: false });
+          const localClean = state.isUntouchedDefault ? { docs: [], folders: [], trash: [] } : state;
+          const mergedFolders = opts.replaceAll ? (remote.folders || []) : mergeFoldersById(localClean.folders, remote.folders);
+          const mergedDocRes = opts.replaceAll
+            ? { docs: remote.docs, trash: remote.trash || [] }
+            : mergeDocsByUpdatedAt(localClean.docs, remote.docs, localClean.trash, remote.trash);
+          const base = { ...remote, folders: mergedFolders, docs: mergedDocRes.docs, trash: mergedDocRes.trash, isUntouchedDefault: false };
+          const next = normalizeState(base);
           next.docs = next.docs.map(d => ({ ...d, html: sanitizeHtml(d.html || '') }));
           next.isUntouchedDefault = false;
-          if (remoteMetaTs && Number(remoteMetaTs) > 0) next.metaUpdatedAt = Number(remoteMetaTs);
+          const localTs = Number(state.metaUpdatedAt || 0);
+          const rTs = Number(remoteMetaTs || remote.metaUpdatedAt || 0);
+          next.metaUpdatedAt = opts.replaceAll ? (rTs || Date.now()) : Math.max(localTs, rTs, Date.now());
           if (Array.isArray(remote.calendarEvents)) {
             const localCal = loadCalEvents(), mergedMap = new Map();
             localCal.forEach(ev => { if (ev && ev.id) mergedMap.set(ev.id, ev); });
@@ -1552,11 +1799,18 @@
         } catch { return false; }
       }
 
+      function nextThemeMode(cur) {
+        return cur === 'light' ? 'sepia' : cur === 'sepia' ? 'dark' : 'light';
+      }
       function applyTheme() {
-        const isDark = state.theme === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
-        document.getElementById('themeText').textContent = isDark ? 'Claro' : 'Oscuro';
+        const t = (state.theme === 'dark' || state.theme === 'sepia') ? state.theme : 'light';
+        state.theme = t;
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        document.documentElement.classList.toggle('sepia', t === 'sepia');
+        const next = nextThemeMode(t);
+        const iconEl = document.getElementById('themeIcon'), textEl = document.getElementById('themeText');
+        if (iconEl) iconEl.textContent = next === 'sepia' ? '📜' : next === 'dark' ? '🌙' : '☀️';
+        if (textEl) textEl.textContent = next === 'sepia' ? 'Sepia' : next === 'dark' ? 'Oscuro' : 'Claro';
       }
       function applyTypography() {
         document.documentElement.style.setProperty('--doc-font-size', state.fontSize + 'px');
@@ -1572,6 +1826,7 @@
           btn.classList.toggle('text-brand-600', active); btn.classList.toggle('dark:text-brand-400', active);
           btn.classList.toggle('shadow-sm', active); btn.classList.toggle('text-slate-500', !active);
         });
+        if (typeof onDocLayoutChangedForInk === 'function') onDocLayoutChangedForInk();
       }
       const docMastery = (doc) => { const n = doc.notes || []; return n.length ? Math.round((n.filter(x => x.mastered).length / n.length) * 100) : 0; };
 
@@ -1806,6 +2061,8 @@
         dc.contentEditable = isEditing ? 'true' : 'false';
         dc.classList.toggle('editing-active', isEditing);
         applyTypography(); renderActiveDocMeta(); renderNotesDrawer(); renderLibrary(); updateWordCount(); hydrateDocumentImages(docRenderToken); renderAllDocOcclusions(); if (!isEditing) decorateWikiLinksInDOM(); renderDocBacklinks(); updateTodayReviewBadge();
+        doc.inkStrokes = Array.isArray(doc.inkStrokes) ? doc.inkStrokes : [];
+        if (typeof resetAndRenderDocInk === 'function') resetAndRenderDocInk();
         if (typeof onMainDocChangedForDual === 'function') onMainDocChangedForDual();
         if (typeof renderStickyNotes === 'function') renderStickyNotes();
       }
@@ -2515,11 +2772,104 @@
         const a = document.createElement('a'); a.href = URL.createObjectURL(await zip.generateAsync({ type: 'blob' })); a.download = 'StudyVault_PWA_Kit.zip'; a.click();
       }
       function openShortcutsModal() { openModal('⌨️ Atajos', `<div class="grid grid-cols-2 gap-2 text-xs"><div><b>Ctrl+Z</b> Deshacer (50 pasos)</div><div><b>Ctrl+K</b> Comandos</div><div><b>Ctrl+F</b> Buscar</div><div><b>F</b> Modo enfoque</div></div>`, `<button data-close-modal class="px-3 py-1.5 rounded-lg bg-brand-600 text-white">OK</button>`); }
+      function stripHtmlPlain(h) {
+        return String(h || '').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
+      }
+      function makeSearchSnippet(text, query, radius = 46) {
+        const plain = String(text || '');
+        const idx = plain.toLowerCase().indexOf(query.toLowerCase());
+        if (idx === -1) return esc(plain.slice(0, radius * 2));
+        const start = Math.max(0, idx - radius);
+        const end = Math.min(plain.length, idx + query.length + radius);
+        const before = (start > 0 ? '…' : '') + esc(plain.slice(start, idx));
+        const match = `<mark class="bg-amber-200 dark:bg-amber-700/70 text-slate-950 dark:text-white rounded px-0.5 font-semibold">${esc(plain.slice(idx, idx + query.length))}</mark>`;
+        const after = esc(plain.slice(idx + query.length, end)) + (end < plain.length ? '…' : '');
+        return before + match + after;
+      }
+      function buildGlobalSearchResults(q, cmds) {
+        const term = String(q || '').trim();
+        const ql = term.toLowerCase();
+        const results = [];
+        cmds.filter(c => !ql || c.lbl.toLowerCase().includes(ql)).forEach(c => {
+          results.push({ type: 'cmd', badge: 'Comando', title: c.lbl, meta: '', snippetHtml: '', run: c.run });
+        });
+        const folderName = (fid) => state.folders.find(f => f.id === fid)?.name || 'Sin carpeta';
+        for (const d of (state.docs || [])) {
+          const titleHit = !ql || (d.title || '').toLowerCase().includes(ql);
+          const tagHit = ql && Array.isArray(d.tags) && d.tags.some(t => String(t).toLowerCase().includes(ql));
+          let bodyHit = false, bodySnippet = '';
+          if (ql.length >= 2) {
+            const plain = stripHtmlPlain(d.html || '');
+            if (plain.toLowerCase().includes(ql)) {
+              bodyHit = true;
+              bodySnippet = makeSearchSnippet(plain, term);
+            }
+          }
+          if (titleHit || tagHit || bodyHit) {
+            results.push({
+              type: 'doc',
+              badge: 'Nota',
+              title: d.title || 'Sin título',
+              meta: folderName(d.folderId),
+              snippetHtml: bodyHit ? bodySnippet : (Array.isArray(d.tags) && d.tags.length ? esc(d.tags.map(t => '#' + t).join(' ')) : ''),
+              run: () => {
+                openDocument(d.id);
+                if (bodyHit && term) {
+                  document.getElementById('findBar')?.classList.remove('hidden');
+                  const fi = document.getElementById('findInput'); if (fi) fi.value = term;
+                  setTimeout(() => { if (typeof runFind === 'function') runFind(term); }, 80);
+                }
+              }
+            });
+          }
+          if (ql.length >= 2 && Array.isArray(d.notes)) {
+            for (const n of d.notes) {
+              const tStr = String(n.term || '');
+              const txtStr = String(n.text || '');
+              if (tStr.toLowerCase().includes(ql) || txtStr.toLowerCase().includes(ql)) {
+                results.push({
+                  type: 'note',
+                  badge: 'Anotación',
+                  title: tStr || 'Anotación',
+                  meta: `${d.title || 'Sin título'} · ${folderName(d.folderId)}`,
+                  snippetHtml: txtStr.toLowerCase().includes(ql) ? makeSearchSnippet(txtStr, term) : makeSearchSnippet(tStr, term),
+                  run: () => {
+                    openDocument(d.id);
+                    setTimeout(() => {
+                      if (typeof jumpToMark === 'function') jumpToMark(n.id);
+                      const mk = document.querySelector(`#docContent mark.sv-mark[data-note-id="${n.id}"]`);
+                      if (typeof openNotePopover === 'function') openNotePopover(n.id, mk || document.getElementById('docViewport'));
+                    }, 90);
+                  }
+                });
+              }
+            }
+          }
+        }
+        return results.slice(0, 60);
+      }
       function openCommandPalette() {
-        openModal('⌘ Comandos', `<input id="cmdSearch" type="text" placeholder="Buscar..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950" /><div id="cmdList" class="mt-2 space-y-1 max-h-60 overflow-y-auto"></div>`);
-        const cmds = [{ lbl: '📄+ Nueva nota', run: () => createNewNoteInFolder(getActiveDoc()?.folderId||null) }, { lbl: '🎓 Estudiar Avanzado', run: openAdvancedStudyModal }, { lbl: '🗂️ Flashcards', run: openFlashcardsModal }, { lbl: '✨ Organizar', run: openOrganizerModal }];
-        const draw = (q='') => { const it = [...cmds.filter(c=>c.lbl.toLowerCase().includes(q.toLowerCase())), ...state.docs.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())).map(d=>({lbl:`↗ ${d.title}`,run:()=>openDocument(d.id)}))]; const w=document.getElementById('cmdList'); w.innerHTML=it.map((x,i)=>`<button data-ci="${i}" class="w-full text-left px-3 py-1.5 rounded hover:bg-brand-50 dark:hover:bg-slate-800">${esc(x.lbl)}</button>`).join(''); w.querySelectorAll('[data-ci]').forEach(b=>b.addEventListener('click',()=>{closeModal();it[Number(b.dataset.ci)].run();})); };
-        draw(); document.getElementById('cmdSearch').addEventListener('input', e => draw(e.target.value));
+        openModal('⌘ Comandos y búsqueda global', `<input id="cmdSearch" type="text" placeholder="Buscar comando, nota, contenido o anotación (2+ letras)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs" /><div id="cmdList" class="mt-2.5 space-y-1 max-h-72 overflow-y-auto"></div>`);
+        const cmds = [
+          { lbl: '📄+ Nueva nota', run: () => createNewNoteInFolder(getActiveDoc()?.folderId||null) },
+          { lbl: '✏️ Lápiz / Tinta directa', run: () => setInkMode(!inkState.active) },
+          { lbl: '🎓 Estudiar Avanzado', run: openAdvancedStudyModal },
+          { lbl: '🗂️ Flashcards', run: openFlashcardsModal },
+          { lbl: '✨ Organizar', run: openOrganizerModal },
+        ];
+        const draw = (q='') => {
+          const it = buildGlobalSearchResults(q, cmds);
+          const w = document.getElementById('cmdList');
+          if (!w) return;
+          if (!it.length) { w.innerHTML = '<div class="text-center text-slate-400 text-xs py-6">Sin coincidencias.</div>'; return; }
+          const badgeCls = (tp) => tp === 'note' ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300' : tp === 'doc' ? 'bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          w.innerHTML = it.map((x, i) => `<button data-ci="${i}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-slate-800/80 transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700"><div class="flex items-center justify-between gap-2"><span class="font-bold text-xs truncate">${esc(x.title)}</span><span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold shrink-0 ${badgeCls(x.type)}">${x.badge}</span></div>${x.meta ? `<div class="text-[10px] text-slate-500 truncate mt-0.5">📁 ${esc(x.meta)}</div>` : ''}${x.snippetHtml ? `<div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug line-clamp-2">${x.snippetHtml}</div>` : ''}</button>`).join('');
+          w.querySelectorAll('[data-ci]').forEach(b => b.addEventListener('click', () => { closeModal(); it[Number(b.dataset.ci)].run(); }));
+        };
+        draw();
+        const inp = document.getElementById('cmdSearch');
+        inp?.addEventListener('input', e => draw(e.target.value));
+        setTimeout(() => inp?.focus(), 20);
       }
 
       /* ----------------------- Pomodoro + Alarma ----------------------- */
@@ -2929,7 +3279,7 @@
       document.getElementById('btnToggleNotes').addEventListener('click', () => setNotesOpen(document.getElementById('notesDrawer').classList.contains('hidden')));
       document.getElementById('btnCloseNotes').addEventListener('click', () => setNotesOpen(false));
       document.getElementById('btnAddManualNote').addEventListener('click', createManualAnnotation);
-      document.getElementById('btnToggleTheme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState({ isPrefOnly: true }); });
+      document.getElementById('btnToggleTheme').addEventListener('click', () => { state.theme = nextThemeMode(state.theme); applyTheme(); saveState({ isPrefOnly: true }); });
       document.querySelectorAll('.col-btn').forEach(b => b.addEventListener('click', () => { state.cols = Number(b.dataset.cols); applyTypography(); saveState({ isPrefOnly: true }); }));
       document.getElementById('btnFontDec').addEventListener('click', () => { state.fontSize = Math.max(9, state.fontSize - 1); applyTypography(); saveState({ isPrefOnly: true }); });
       document.getElementById('btnFontInc').addEventListener('click', () => { state.fontSize = Math.min(22, state.fontSize + 1); applyTypography(); saveState({ isPrefOnly: true }); });
@@ -3188,11 +3538,20 @@
             return;
           }
         }
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) { if (inField) return; if (doUndo()) e.preventDefault(); return; }
-        if ((e.ctrlKey || e.metaKey) && ((e.key.toLowerCase() === 'y' && !e.shiftKey) || (e.key.toLowerCase() === 'z' && e.shiftKey))) { if (inField) return; if (doRedo()) e.preventDefault(); return; }
+        const inSubEditor = !!(e.target && (e.target.closest?.('#dualNoteEditor') || e.target.closest?.('#popEditor')));
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+          if (inField || inSubEditor) return;
+          if (typeof inkState !== 'undefined' && inkState.active) { if (undoInkStroke()) e.preventDefault(); return; }
+          if (doUndo()) e.preventDefault(); return;
+        }
+        if ((e.ctrlKey || e.metaKey) && ((e.key.toLowerCase() === 'y' && !e.shiftKey) || (e.key.toLowerCase() === 'z' && e.shiftKey))) {
+          if (inField || inSubEditor) return;
+          if (typeof inkState !== 'undefined' && inkState.active) { if (redoInkStroke()) e.preventDefault(); return; }
+          if (doRedo()) e.preventDefault(); return;
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('findBar').classList.remove('hidden'); document.getElementById('findInput').focus(); return; }
-        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','aiDrawer','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
+        if (e.key === 'Escape') { stopPomoAlarm(); deselectDocImage(); closeSlashMenu(); closeAllDropdowns(); closeModal(); ['svAuthModal','notePopover','selectionBar','imgResizeBar','tableEditBar','lightbox'].forEach(id => document.getElementById(id)?.classList.add('hidden')); return; }
         if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !inField && !e.target.isContentEditable) document.body.classList.toggle('focus-mode');
       });
 
@@ -3583,229 +3942,333 @@
         if (img) openImgResizeBar(img);
       });
 
-      /* ----------------------- Asistente IA Rápido (Gemini REST) ----------------------- */
-      const AI_KEY_STORAGE = 'studyvault_gemini_key_v1';
-      const AI_MODEL_STORAGE = 'studyvault_gemini_model_v1';
-      let aiContextMode = 'doc'; // 'doc' | 'free'
-      let aiBusy = false;
+      /* ----------------------- Tinta directa sobre documento / Apple Pencil (doc.inkStrokes) ----------------------- */
+      const docInkLayer = document.getElementById('docInkLayer');
+      const docInkCtx = docInkLayer ? docInkLayer.getContext('2d') : null;
+      const docViewportEl = document.getElementById('docViewport');
+      const inkToolbarEl = document.getElementById('inkToolbar');
+      const inkState = {
+        active: false,
+        tool: 'pen', // 'pen' | 'fountain' | 'pencil' | 'marker' | 'highlighter' | 'eraser'
+        color: '#0f172a',
+        size: 4,
+        opacity: 1,
+        pencilOnly: false,
+        activeStroke: null,
+        undone: [],
+        width: 800,
+        height: 1000,
+        dpr: 1,
+      };
 
-      function getAiKey() { try { return (localStorage.getItem(AI_KEY_STORAGE) || '').replace(/\s+/g, ''); } catch { return ''; } }
-      function getAiModel() {
-        const custom = document.getElementById('aiModelCustom')?.value.trim();
-        if (custom) return custom;
-        const sel = document.getElementById('aiModelSelect')?.value;
-        if (sel) return sel;
-        try { return localStorage.getItem(AI_MODEL_STORAGE) || 'gemini-2.5-flash'; } catch { return 'gemini-2.5-flash'; }
+      function getDocInkStrokes() {
+        const doc = getActiveDoc();
+        if (!doc) return [];
+        if (!Array.isArray(doc.inkStrokes)) doc.inkStrokes = [];
+        return doc.inkStrokes;
       }
-      function updateAiKeyUI() {
-        const has = !!getAiKey();
-        const dot = document.getElementById('aiKeyDot');
-        if (dot) dot.className = `w-2 h-2 rounded-full shrink-0 ${has ? 'bg-emerald-500' : 'bg-amber-400'}`;
-        const inp = document.getElementById('aiKeyInput');
-        if (inp && document.activeElement !== inp) inp.value = getAiKey();
-        try {
-          const savedM = localStorage.getItem(AI_MODEL_STORAGE);
-          const sel = document.getElementById('aiModelSelect');
-          const cust = document.getElementById('aiModelCustom');
-          if (savedM && sel) {
-            if ([...sel.options].some(o => o.value === savedM)) sel.value = savedM;
-            else if (cust) cust.value = savedM;
-          }
-        } catch {}
+
+      function strokeMetricsForTool(tool, size, pressure) {
+        const pr = pressure > 0 ? pressure : 0.5;
+        if (tool === 'pen') return { width: Math.max(1, size), alpha: 1, cap: 'round' };
+        if (tool === 'fountain') return { width: Math.max(0.8, size * (0.28 + pr * 1.45)), alpha: 0.96, cap: 'round' };
+        if (tool === 'pencil') return { width: Math.max(0.8, size * (0.55 + pr * 0.75)), alpha: Math.min(0.82, 0.36 + pr * 0.44), cap: 'round' };
+        if (tool === 'marker') return { width: Math.max(2, size * (1.8 + pr * 0.8)), alpha: 0.88, cap: 'round' };
+        if (tool === 'highlighter') return { width: Math.max(4, size * 2.8), alpha: 0.35, cap: 'square' };
+        if (tool === 'eraser') return { width: Math.max(4, size * 2.8), alpha: 1, cap: 'round' };
+        return { width: Math.max(1, size), alpha: 1, cap: 'round' };
       }
-      function formatAiTextHtml(raw) {
-        let h = esc(String(raw || ''));
-        h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-        h = h.replace(/`([^`]+)`/g, '<code class="px-1 py-0.2 rounded bg-black/10 text-[11px]">$1</code>');
-        h = h.replace(/\r?\n/g, '<br>');
-        return h;
-      }
-      function appendAiMessage(role, content) {
-        const wrap = document.getElementById('aiMessages');
-        if (!wrap) return null;
-        if (wrap.children.length === 1 && wrap.children[0].textContent.includes('Usa los botones rápidos')) wrap.innerHTML = '';
-        const box = document.createElement('div');
-        if (role === 'user') {
-          box.className = 'ml-6 px-3 py-2 rounded-xl bg-violet-600 text-white text-[11.5px] leading-snug whitespace-pre-wrap';
-          box.textContent = content;
-        } else {
-          box.className = 'sv-ai-msg-ai mr-2 px-3 py-2.5 rounded-xl text-[11.5px] leading-relaxed space-y-2';
-          const bodyDiv = document.createElement('div');
-          bodyDiv.innerHTML = formatAiTextHtml(content);
-          const act = document.createElement('div');
-          act.className = 'flex items-center gap-1 pt-1.5 border-t border-slate-200/70 dark:border-slate-700 flex-wrap text-[10px]';
-          const btnCopy = document.createElement('button');
-          btnCopy.type = 'button'; btnCopy.textContent = '📋 Copiar';
-          btnCopy.className = 'px-2 py-0.5 rounded-md bg-white/80 dark:bg-slate-800 border border-slate-200 dark:border-slate-600 font-semibold hover:bg-slate-100';
-          btnCopy.addEventListener('click', async () => {
-            try { await navigator.clipboard.writeText(content); toast('Respuesta copiada.', 'success'); } catch { toast('No se pudo copiar.', 'error'); }
-          });
-          const btnIns = document.createElement('button');
-          btnIns.type = 'button'; btnIns.textContent = '→ Insertar en nota';
-          btnIns.className = 'px-2 py-0.5 rounded-md bg-violet-600 hover:bg-violet-700 text-white font-bold';
-          btnIns.addEventListener('click', () => {
-            pushUndoState();
-            const html = `<div class="sv-clinical-box" style="border-left-color:#7c3aed;background:rgba(139,92,246,0.09)"><p><strong>🤖 Asistente IA:</strong><br>${formatAiTextHtml(content)}</p></div><p></p>`;
-            insertHtmlAtCursorOrEnd(html, false);
-            syncActiveDocFromDOM();
-            toast('Respuesta insertada en la nota.', 'success');
-          });
-          const btnStk = document.createElement('button');
-          btnStk.type = 'button'; btnStk.textContent = '+ Crear Sticky';
-          btnStk.className = 'px-2 py-0.5 rounded-md bg-amber-300 hover:bg-amber-400 text-slate-950 font-bold';
-          btnStk.addEventListener('click', () => {
-            const list = loadStickyNotes();
-            const off = (list.length % 6) * 24;
-            list.push({ id: uid('stk'), text: String(content).slice(0, 1200), color: 'purple', x: Math.max(12, window.innerWidth - 270 - off), y: Math.max(60, 86 + off), minimized: false, docId: state.activeDocId || null, updatedAt: Date.now() });
-            stickyVisible = true;
-            saveStickyNotes(list);
-            renderStickyNotes();
-            toast('Sticky creada con la respuesta.', 'success');
-          });
-          act.appendChild(btnCopy); act.appendChild(btnIns); act.appendChild(btnStk);
-          box.appendChild(bodyDiv); box.appendChild(act);
-        }
-        wrap.appendChild(box);
-        wrap.scrollTop = wrap.scrollHeight;
-        return box;
-      }
-      async function askGemini(promptText, extraCtx = '') {
-        if (aiBusy) return;
-        const key = getAiKey();
-        const status = document.getElementById('aiStatusText');
-        if (!key) {
-          const det = document.getElementById('aiSettingsDetails'); if (det) det.open = true;
-          if (status) status.textContent = '⚠️ Configura tu API key de Gemini primero.';
-          toast('Agrega tu llave de Gemini para usar la IA.', 'error');
+
+      function renderInkStroke(ctx, stroke, w, h) {
+        if (!stroke || !Array.isArray(stroke.pts) || !stroke.pts.length) return;
+        ctx.save();
+        const isEraser = stroke.tool === 'eraser';
+        const userAlpha = typeof stroke.alpha === 'number' ? stroke.alpha : 1;
+        const pts = stroke.pts;
+        const refScale = stroke.refW ? Math.max(0.4, Math.min(2.2, w / stroke.refW)) : 1;
+        const sz = (stroke.size || 4) * refScale;
+        const m0 = strokeMetricsForTool(stroke.tool, sz, pts[0].p);
+        ctx.globalCompositeOperation = isEraser ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = isEraser ? '#000000' : (stroke.color || '#0f172a');
+        ctx.fillStyle = isEraser ? '#000000' : (stroke.color || '#0f172a');
+        ctx.lineCap = m0.cap;
+        ctx.lineJoin = 'round';
+
+        if (pts.length === 1) {
+          ctx.globalAlpha = isEraser ? 1 : m0.alpha * userAlpha;
+          ctx.beginPath();
+          ctx.arc(pts[0].x * w, pts[0].y * h, Math.max(0.8, m0.width / 2), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
           return;
         }
-        const q = String(promptText || '').trim();
-        if (!q) return;
-        const model = getAiModel();
-        appendAiMessage('user', q);
-        const inp = document.getElementById('aiPromptInput'); if (inp) inp.value = '';
-        aiBusy = true;
-        if (status) status.textContent = `Consultando ${model}…`;
-        let ctxPart = '';
-        if (extraCtx) {
-          ctxPart = `\n\nFragmento seleccionado:\n"""${extraCtx.slice(0, 6000)}"""`;
-        } else if (aiContextMode === 'doc') {
-          const doc = getActiveDoc();
-          const txt = (document.getElementById('docContent')?.innerText || '').trim().slice(0, 14000);
-          if (doc && txt) ctxPart = `\n\nContexto de la nota actual ("${doc.title}"):\n"""${txt}"""`;
-        }
-        const fullPrompt = `Responde en español claro, preciso y estructurado (ideal para estudio universitario/clínico).\n\nSolicitud: ${q}${ctxPart}`;
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-            body: JSON.stringify({ contents: [{ parts: [{ text: fullPrompt }] }] })
-          });
-          if (!res.ok) {
-            let detail = '';
-            try { const errJ = await res.json(); if (errJ?.error?.message) detail = errJ.error.message; } catch {}
-            throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[i - 1], p1 = pts[i];
+          const m = strokeMetricsForTool(stroke.tool, sz, p1.p);
+          ctx.globalAlpha = isEraser ? 1 : m.alpha * userAlpha;
+          ctx.lineWidth = m.width;
+          ctx.beginPath();
+          ctx.moveTo(p0.x * w, p0.y * h);
+          if (i < pts.length - 1) {
+            const p2 = pts[i + 1];
+            ctx.quadraticCurveTo(p1.x * w, p1.y * h, ((p1.x + p2.x) / 2) * w, ((p1.y + p2.y) / 2) * h);
+          } else {
+            ctx.lineTo(p1.x * w, p1.y * h);
           }
-          const data = await res.json();
-          const ans = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'No se recibió texto de respuesta.';
-          appendAiMessage('ai', ans);
-          if (status) status.textContent = `Listo (${model}).`;
-        } catch (err) {
-          const msg = err?.message || 'Error de conexión o llave inválida.';
-          appendAiMessage('ai', `⚠️ No se pudo consultar Gemini: ${msg}`);
-          if (status) status.textContent = 'Error al consultar la API.';
-        } finally {
-          aiBusy = false;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function redrawDocInk() {
+        if (!docInkLayer || !docInkCtx) return;
+        const { width: w, height: h, dpr } = inkState;
+        docInkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        docInkCtx.clearRect(0, 0, w, h);
+        const strokes = getDocInkStrokes();
+        for (const s of strokes) renderInkStroke(docInkCtx, s, w, h);
+        if (inkState.activeStroke) renderInkStroke(docInkCtx, inkState.activeStroke, w, h);
+      }
+
+      function resizeDocInkLayer() {
+        if (!docInkLayer || !docViewportEl) return;
+        const w = Math.max(1, docViewportEl.scrollWidth || docViewportEl.clientWidth || 1);
+        const h = Math.max(1, docViewportEl.scrollHeight || docViewportEl.clientHeight || 1);
+        const dpr = Math.max(1, Math.min(2.5, window.devicePixelRatio || 1));
+        const targetW = Math.round(w * dpr), targetH = Math.round(h * dpr);
+        inkState.width = w;
+        inkState.height = h;
+        inkState.dpr = dpr;
+        if (docInkLayer.width !== targetW || docInkLayer.height !== targetH) {
+          docInkLayer.width = targetW;
+          docInkLayer.height = targetH;
+          docInkLayer.style.width = `${w}px`;
+          docInkLayer.style.height = `${h}px`;
+        }
+        redrawDocInk();
+      }
+
+      function updateInkUndoRedoUI() {
+        const u = document.getElementById('inkUndoBtn'), r = document.getElementById('inkRedoBtn');
+        if (u) u.disabled = getDocInkStrokes().length === 0;
+        if (r) r.disabled = inkState.undone.length === 0;
+      }
+
+      function resetAndRenderDocInk() {
+        inkState.activeStroke = null;
+        inkState.undone = [];
+        resizeDocInkLayer();
+        updateInkUndoRedoUI();
+      }
+
+      function setInkMode(on) {
+        inkState.active = !!on;
+        inkState.activeStroke = null;
+        docInkLayer?.classList.toggle('ink-active', inkState.active);
+        docInkLayer?.classList.toggle('ink-pencil-only', inkState.active && inkState.pencilOnly);
+        inkToolbarEl?.classList.toggle('hidden', !inkState.active);
+        ['btnDrawCanvas', 'btnDrawInline', 'inkQuickFab'].forEach(id => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.classList.toggle('ink-on', inkState.active);
+          b.setAttribute('aria-pressed', inkState.active ? 'true' : 'false');
+        });
+        const fab = document.getElementById('inkQuickFab');
+        if (fab) {
+          fab.textContent = inkState.active ? '✏️' : '☝️';
+          fab.title = inkState.active ? 'Modo Lápiz activo (toca para volver a Cursor)' : 'Modo Cursor activo (toca para activar Lápiz)';
+        }
+        if (inkState.active) {
+          ['notePopover', 'selectionBar', 'imgResizeBar', 'tableEditBar'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+          resizeDocInkLayer();
+          updateInkUndoRedoUI();
+          toast('Modo lápiz activo: escribe directo sobre el documento.', 'info');
         }
       }
-      function setAiContextMode(mode) {
-        aiContextMode = mode === 'free' ? 'free' : 'doc';
-        const bDoc = document.getElementById('aiCtxDocBtn');
-        const bFree = document.getElementById('aiCtxFreeBtn');
-        if (bDoc && bFree) {
-          bDoc.className = `flex-1 py-1 rounded-lg ${aiContextMode === 'doc' ? 'font-bold bg-violet-600 text-white' : 'font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`;
-          bFree.className = `flex-1 py-1 rounded-lg ${aiContextMode === 'free' ? 'font-bold bg-violet-600 text-white' : 'font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}`;
-        }
+
+      let inkSaveTimer = null;
+      let inkLastLayoutKey = '';
+      function round4(n) { return Math.round(n * 10000) / 10000; }
+      function round3(n) { return Math.round(n * 1000) / 1000; }
+      function shouldAppendInkPoint(pts, nextPt, minDist = 0.0025) {
+        if (!pts || !pts.length) return true;
+        const prev = pts[pts.length - 1];
+        const dx = nextPt.x - prev.x, dy = nextPt.y - prev.y;
+        return (dx * dx + dy * dy) >= (minDist * minDist);
       }
-      document.getElementById('btnAiAssist')?.addEventListener('click', () => {
-        const dr = document.getElementById('aiDrawer'); if (!dr) return;
-        const willOpen = dr.classList.contains('hidden');
-        dr.classList.toggle('hidden', !willOpen);
-        if (willOpen) {
-          updateAiKeyUI();
-          if (!getAiKey()) { const det = document.getElementById('aiSettingsDetails'); if (det) det.open = true; }
+      function scheduleInkSave() {
+        if (inkSaveTimer) clearTimeout(inkSaveTimer);
+        inkSaveTimer = setTimeout(() => { inkSaveTimer = null; saveState(); }, 400);
+      }
+      function onDocLayoutChangedForInk() {
+        const key = `${state.fontSize}|${state.cols}`;
+        const doc = getActiveDoc();
+        const hasInk = doc && Array.isArray(doc.inkStrokes) && doc.inkStrokes.length > 0;
+        if (inkLastLayoutKey && inkLastLayoutKey !== key && hasInk) {
+          document.getElementById('inkReflowHint')?.classList.remove('hidden');
+          if (typeof resizeDocInkLayer === 'function') resizeDocInkLayer();
         }
-      });
-      document.getElementById('aiCloseBtn')?.addEventListener('click', () => document.getElementById('aiDrawer')?.classList.add('hidden'));
-      document.getElementById('aiSaveKeyBtn')?.addEventListener('click', () => {
-        const k = (document.getElementById('aiKeyInput')?.value || '').replace(/\s+/g, '');
-        const m = getAiModel();
-        try {
-          if (k) localStorage.setItem(AI_KEY_STORAGE, k);
-          localStorage.setItem(AI_MODEL_STORAGE, m);
-        } catch {}
-        updateAiKeyUI();
-        if (k) { document.getElementById('aiSettingsDetails').open = false; toast('Llave de Gemini guardada localmente.', 'success'); }
-        else toast('Pega una llave válida antes de guardar.', 'info');
-      });
-      document.getElementById('aiTestKeyBtn')?.addEventListener('click', async () => {
-        const resBox = document.getElementById('aiTestResult');
-        const k = ((document.getElementById('aiKeyInput')?.value || '').replace(/\s+/g, '')) || getAiKey();
-        const m = getAiModel();
-        if (!resBox) return;
-        resBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200', 'dark:bg-emerald-950/50', 'dark:text-emerald-300', 'dark:bg-rose-950/50', 'dark:text-rose-300');
-        if (!k) {
-          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
-          resBox.textContent = '⚠️ Pega primero tu API key (empieza por AQ.) y vuelve a probar.';
-          return;
-        }
-        resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-        resBox.textContent = `Probando conexión con ${m}…`;
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
-            body: JSON.stringify({ contents: [{ parts: [{ text: 'Responde solo: OK' }] }] })
-          });
-          if (!res.ok) {
-            let detail = '';
-            try { const errJ = await res.json(); if (errJ?.error?.message) detail = errJ.error.message; } catch {}
-            throw new Error(`HTTP ${res.status}${detail ? ': ' + detail : ''}`);
+        inkLastLayoutKey = key;
+      }
+      function getInkNormPoint(e) {
+        const rect = docInkLayer.getBoundingClientRect();
+        const rawP = typeof e.pressure === 'number' && e.pressure > 0 ? e.pressure : (e.pointerType === 'pen' ? 0.35 : 0.5);
+        return {
+          x: round4(Math.max(0, Math.min(1, (e.clientX - rect.left) / (rect.width || 1)))),
+          y: round4(Math.max(0, Math.min(1, (e.clientY - rect.top) / (rect.height || 1)))),
+          p: round3(Math.max(0.05, Math.min(1, rawP))),
+        };
+      }
+
+      if (docInkLayer) {
+        docInkLayer.addEventListener('pointerdown', (e) => {
+          if (!inkState.active) return;
+          if (inkState.pencilOnly && e.pointerType === 'touch') return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          e.preventDefault();
+          try { docInkLayer.setPointerCapture(e.pointerId); } catch {}
+          inkState.undone = [];
+          inkState.activeStroke = {
+            tool: inkState.tool,
+            color: inkState.color,
+            size: inkState.size,
+            alpha: inkState.opacity,
+            refW: inkState.width || 800,
+            pts: [getInkNormPoint(e)],
+          };
+          redrawDocInk();
+        });
+        docInkLayer.addEventListener('pointermove', (e) => {
+          if (!inkState.active || !inkState.activeStroke) return;
+          if (inkState.pencilOnly && e.pointerType === 'touch') return;
+          e.preventDefault();
+          const list = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [e];
+          for (const ev of (list.length ? list : [e])) {
+            const np = getInkNormPoint(ev);
+            if (shouldAppendInkPoint(inkState.activeStroke.pts, np)) inkState.activeStroke.pts.push(np);
           }
-          const data = await res.json();
-          const ans = (data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || 'OK').trim();
-          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
-          resBox.textContent = `✓ Conexión exitosa con ${m}: "${ans.slice(0, 60)}"`;
-        } catch (err) {
-          resBox.className = 'text-[10.5px] rounded-lg px-2 py-1.5 leading-snug break-words bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
-          resBox.textContent = `✗ Falló la conexión: ${err?.message || 'Error de red o CORS.'}`;
+          redrawDocInk();
+        });
+        const finishInkStroke = (e) => {
+          if (!inkState.activeStroke) return;
+          const stroke = inkState.activeStroke;
+          inkState.activeStroke = null;
+          try { if (e && e.pointerId != null) docInkLayer.releasePointerCapture(e.pointerId); } catch {}
+          if (stroke.pts.length) {
+            const doc = getActiveDoc();
+            if (doc) {
+              if (!Array.isArray(doc.inkStrokes)) doc.inkStrokes = [];
+              doc.inkStrokes.push(stroke);
+              doc.updatedAt = Date.now();
+              scheduleInkSave();
+            }
+          }
+          updateInkUndoRedoUI();
+          redrawDocInk();
+        };
+        docInkLayer.addEventListener('pointerup', finishInkStroke);
+        docInkLayer.addEventListener('pointercancel', finishInkStroke);
+      }
+
+      if (typeof ResizeObserver === 'function' && docViewportEl) {
+        let inkResizeRaf = null;
+        new ResizeObserver(() => {
+          if (inkResizeRaf) cancelAnimationFrame(inkResizeRaf);
+          inkResizeRaf = requestAnimationFrame(resizeDocInkLayer);
+        }).observe(docViewportEl);
+      }
+      window.addEventListener('resize', resizeDocInkLayer);
+
+      function syncInkSizeUI(sz) {
+        inkState.size = Math.max(1, Math.min(32, Number(sz) || 4));
+        const rng = document.getElementById('inkSizeRange'); if (rng) rng.value = String(inkState.size);
+        const lbl = document.getElementById('inkSizeLabel'); if (lbl) lbl.textContent = `${inkState.size}px`;
+        document.querySelectorAll('[data-ink-preset]').forEach(b => {
+          const active = Number(b.dataset.inkPreset) === inkState.size;
+          b.className = `sv-ink-size-btn px-1.5 py-0.5 rounded border font-bold text-[10px] ${active ? 'border-blue-500 bg-blue-600 text-white' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800'}`;
+        });
+      }
+
+      document.getElementById('inkQuickFab')?.addEventListener('click', () => setInkMode(!inkState.active));
+      document.getElementById('btnDrawCanvas')?.addEventListener('click', () => setInkMode(!inkState.active));
+      document.getElementById('btnDrawInline')?.addEventListener('click', () => setInkMode(!inkState.active));
+      document.getElementById('inkDoneBtn')?.addEventListener('click', () => setInkMode(false));
+
+      // En #imgResizeBar: "✏️ Anotar / Dibujar" activa el modo tinta directa sobre la imagen en el documento
+      document.getElementById('imgAnnotateBtn')?.addEventListener('click', () => {
+        const targetImg = activeResizeImg;
+        setInkMode(true);
+        if (targetImg && typeof targetImg.scrollIntoView === 'function') {
+          targetImg.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       });
-      document.getElementById('aiClearKeyBtn')?.addEventListener('click', () => {
-        try { localStorage.removeItem(AI_KEY_STORAGE); } catch {}
-        const inp = document.getElementById('aiKeyInput'); if (inp) inp.value = '';
-        const resBox = document.getElementById('aiTestResult'); if (resBox) resBox.classList.add('hidden');
-        updateAiKeyUI(); toast('Llave eliminada de este navegador.', 'info');
-      });
-      document.getElementById('aiCtxDocBtn')?.addEventListener('click', () => setAiContextMode('doc'));
-      document.getElementById('aiCtxFreeBtn')?.addEventListener('click', () => setAiContextMode('free'));
-      document.getElementById('aiSendBtn')?.addEventListener('click', () => askGemini(document.getElementById('aiPromptInput')?.value || ''));
-      document.getElementById('aiPromptInput')?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); askGemini(e.target.value || ''); }
-      });
-      document.querySelectorAll('[data-ai-quick]').forEach(btn => btn.addEventListener('click', () => {
-        const kind = btn.dataset.aiQuick;
-        if (kind === 'resumir') askGemini('Haz un resumen estructurado y conciso con viñetas de los puntos clave.');
-        else if (kind === 'facil') askGemini('Explícame este tema en lenguaje simple con analogías claras, sin perder rigor técnico.');
-        else if (kind === 'preguntas') askGemini('Genera 5 preguntas tipo examen de opción múltiple con su respuesta correcta y breve justificación.');
-        else if (kind === 'seleccion') {
-          const sel = (window.getSelection()?.toString() || '').trim();
-          if (!sel) { toast('Selecciona un texto en la nota primero.', 'info'); return; }
-          askGemini('Explica detalladamente este fragmento y su importancia clínica/académica.', sel);
-        }
+
+      document.querySelectorAll('[data-ink-tool]').forEach(btn => btn.addEventListener('click', () => {
+        inkState.tool = btn.dataset.inkTool || 'pen';
+        document.querySelectorAll('[data-ink-tool]').forEach(b => b.classList.toggle('active', b === btn));
       }));
+      document.querySelectorAll('[data-ink-color]').forEach(btn => btn.addEventListener('click', () => {
+        const c = btn.dataset.inkColor || '#0f172a';
+        inkState.color = c;
+        const cp = document.getElementById('inkColorPicker'); if (cp) cp.value = c;
+        document.querySelectorAll('[data-ink-color]').forEach(b => b.classList.toggle('active', b === btn));
+      }));
+      document.getElementById('inkColorPicker')?.addEventListener('input', (e) => {
+        inkState.color = e.target.value;
+        document.querySelectorAll('[data-ink-color]').forEach(b => b.classList.remove('active'));
+      });
+      document.querySelectorAll('[data-ink-preset]').forEach(btn => btn.addEventListener('click', () => syncInkSizeUI(btn.dataset.inkPreset)));
+      document.getElementById('inkSizeRange')?.addEventListener('input', (e) => syncInkSizeUI(e.target.value));
+      document.getElementById('inkOpacityRange')?.addEventListener('input', (e) => {
+        const pct = Math.max(15, Math.min(100, Number(e.target.value) || 100));
+        inkState.opacity = pct / 100;
+        const lbl = document.getElementById('inkOpacityLabel'); if (lbl) lbl.textContent = `${pct}%`;
+      });
+      document.getElementById('inkPencilOnlyBtn')?.addEventListener('click', (e) => {
+        inkState.pencilOnly = !inkState.pencilOnly;
+        const b = e.currentTarget;
+        b.setAttribute('aria-pressed', inkState.pencilOnly ? 'true' : 'false');
+        b.classList.toggle('active', inkState.pencilOnly);
+        docInkLayer?.classList.toggle('ink-pencil-only', inkState.active && inkState.pencilOnly);
+        toast(inkState.pencilOnly ? 'Solo lápiz: apoya la palma y haz scroll con el dedo.' : 'Lápiz y dedo habilitados.', 'info');
+      });
+      function undoInkStroke() {
+        const doc = getActiveDoc(); if (!doc || !Array.isArray(doc.inkStrokes) || !doc.inkStrokes.length) return false;
+        inkState.undone.push(doc.inkStrokes.pop());
+        doc.updatedAt = Date.now();
+        scheduleInkSave();
+        updateInkUndoRedoUI();
+        redrawDocInk();
+        return true;
+      }
+      function redoInkStroke() {
+        const doc = getActiveDoc(); if (!doc || !inkState.undone.length) return false;
+        if (!Array.isArray(doc.inkStrokes)) doc.inkStrokes = [];
+        doc.inkStrokes.push(inkState.undone.pop());
+        doc.updatedAt = Date.now();
+        scheduleInkSave();
+        updateInkUndoRedoUI();
+        redrawDocInk();
+        return true;
+      }
+      document.getElementById('inkUndoBtn')?.addEventListener('click', undoInkStroke);
+      document.getElementById('inkRedoBtn')?.addEventListener('click', redoInkStroke);
+      document.getElementById('inkReflowBtn')?.addEventListener('click', () => {
+        document.getElementById('inkReflowHint')?.classList.add('hidden');
+        resizeDocInkLayer();
+        toast('Capa de tinta reajustada.', 'info');
+      });
+      document.getElementById('inkClearBtn')?.addEventListener('click', () => {
+        const doc = getActiveDoc(); if (!doc || !Array.isArray(doc.inkStrokes) || !doc.inkStrokes.length) return;
+        if (!confirm('¿Borrar toda la tinta dibujada en esta nota?')) return;
+        inkState.undone = [];
+        doc.inkStrokes = [];
+        doc.updatedAt = Date.now();
+        saveState();
+        updateInkUndoRedoUI();
+        redrawDocInk();
+        toast('Tinta borrada de esta nota.', 'info');
+      });
 
       /* Inicialización */
       state.activeTagFilter = null; { const _ls = document.getElementById('librarySearch'); if (_ls) { _ls.value = ''; document.getElementById('btnClearLibSearch')?.classList.add('hidden'); } } purgeExpiredTrash(); applyTheme(); syncResponsiveDrawers(); openDocument(state.activeDocId, { skipFlush: true }); updatePomoUI(); updateCalendarBadge(); updateTodayReviewBadge(); renderStickyNotes();
@@ -3873,39 +4336,88 @@
           if (fromReconnect) window.StudyVaultCloud.toast('Conexión restaurada: cambios sincronizados ✓', 'success');
           else if (force) window.StudyVaultCloud.toast('Sincronizado.', 'success');
         }
-      } catch {
+      } catch (err) {
         pendingUpload = true;
         setPendingSync(session.user.id);
-        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', 'Sin conexión: pendiente de subir');
+        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', err?.message ? `Error de red: ${err.message}` : 'Sin conexión: pendiente de subir');
       } finally { syncInFlight = false; }
+    }
+    let imgSyncBusy = false;
+    async function syncImagesWithCloud() {
+      if (!supabase || !session?.user || !navigator.onLine || imgSyncBusy) return;
+      imgSyncBusy = true;
+      try {
+        const ids = await window.StudyVaultCloud.getReferencedImageIds();
+        if (!ids.length) { if (imgSyncEl) imgSyncEl.textContent = ''; return; }
+        let up = 0, down = 0;
+        for (const id of ids.slice(0, 40)) {
+          const path = `${session.user.id}/${id}.jpg`;
+          const rec = await window.StudyVaultCloud.getLocalImageRecord(id);
+          if (rec && rec.dataUrl) {
+            try {
+              const resp = await fetch(rec.dataUrl);
+              const blob = await resp.blob();
+              const { error } = await supabase.storage.from(IMG_BUCKET).upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+              if (!error) up++;
+            } catch {}
+          } else {
+            try {
+              const { data, error } = await supabase.storage.from(IMG_BUCKET).download(path);
+              if (!error && data) {
+                const reader = new FileReader();
+                const dataUrl = await new Promise((res, rej) => { reader.onload = () => res(reader.result); reader.onerror = rej; reader.readAsDataURL(data); });
+                if (dataUrl) { await window.StudyVaultCloud.putImageFromCloud(id, dataUrl); down++; }
+              }
+            } catch {}
+          }
+        }
+        if (imgSyncEl) {
+          if (up || down) imgSyncEl.textContent = `Imágenes sincronizadas (↑${up} ↓${down})`;
+          else imgSyncEl.textContent = 'Imágenes al día';
+        }
+      } catch (err) {
+        if (imgSyncEl) imgSyncEl.textContent = 'Imágenes en local (storage opcional)';
+      } finally { imgSyncBusy = false; }
     }
     async function cargarDesdeNube(force = false, forcePull = false) {
       if (!supabase || !session?.user || syncInFlight) return;
       if (!navigator.onLine) { setSyncUI('netoff', 'Sin conexión: trabajando en local'); return; }
-      const pend = getPendingSync();
-      if (!forcePull && pend && (!pend.uid || pend.uid === session.user.id)) {
-        await guardarEnNube(force, false);
-        return;
-      }
+      let shouldUploadAfter = false;
       syncInFlight = true; setSyncUI('syncing');
       try {
         const { data, error } = await supabase.from('studyvault_state').select('state_json, updated_at').eq('user_id', session.user.id).maybeSingle();
-        if (error) { setSyncUI(!navigator.onLine ? 'netoff' : 'error', error.message); return; }
-        if (!data?.state_json) { syncInFlight = false; await guardarEnNube(force); return; }
-        const remoteTs = Number(data.state_json.metaUpdatedAt || Date.parse(data.updated_at || 0));
-        if (forcePull || window.StudyVaultCloud.isLocalUntouched() || remoteTs > window.StudyVaultCloud.getLocalMetaTimestamp()) {
-          await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs);
-          clearPendingSync();
-          setSyncUI('ok', 'Descargado de la nube');
-        } else setSyncUI('ok', 'Al día');
-      } catch {
-        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', 'Sin conexión: trabajando en local');
+        if (error) { setSyncUI(!navigator.onLine ? 'netoff' : 'error', error.message || 'Error leyendo nube'); return; }
+        if (!data?.state_json) {
+          shouldUploadAfter = true;
+        } else {
+          const remoteTs = Number(data.state_json.metaUpdatedAt || Date.parse(data.updated_at || 0));
+          const localTs = window.StudyVaultCloud.getLocalMetaTimestamp();
+          const hasPend = !!getPendingSync();
+          if (forcePull) {
+            await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs, { replaceAll: false });
+            clearPendingSync();
+            setSyncUI('ok', 'Fusionado desde la nube');
+          } else if (window.StudyVaultCloud.isLocalUntouched() || remoteTs > localTs) {
+            await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs, { replaceAll: false });
+            if (hasPend && localTs > 0) shouldUploadAfter = true;
+            else { clearPendingSync(); setSyncUI('ok', 'Sincronizado (fusionado)'); }
+          } else if (hasPend || localTs > remoteTs || force) {
+            await window.StudyVaultCloud.applyRemoteState(data.state_json, remoteTs, { replaceAll: false });
+            shouldUploadAfter = true;
+          } else {
+            setSyncUI('ok', 'Al día');
+          }
+        }
+      } catch (err) {
+        setSyncUI(!navigator.onLine ? 'netoff' : 'pending', err?.message ? `Error de red: ${err.message}` : 'Sin conexión: trabajando en local');
       } finally { syncInFlight = false; }
+      if (shouldUploadAfter) await guardarEnNube(force, false);
+      syncImagesWithCloud();
     }
     document.getElementById('svBtnForceSync').addEventListener('click', () => cargarDesdeNube(true, false));
     document.getElementById('svBtnPullCloud').addEventListener('click', () => cargarDesdeNube(false, true));
-    window.StudyVaultCloud.onSave(() => {
-      if (!session?.user) return;
+    window.StudyVaultCloud.onSave((opts = {}) => {
+      if (!session?.user || opts?.isPrefOnly) return;
       pendingUpload = true;
       setPendingSync(session.user.id);
       if (!navigator.onLine) { setSyncUI('netoff', 'Sin conexión: guardado en local'); return; }
